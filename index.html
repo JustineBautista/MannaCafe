@@ -2299,9 +2299,13 @@ function drinkColor(d) {
   return getMeta(d.cat).color;
 }
 
+function photoKey(cat, name) { return `${cat}::${name}`; }
+function getPhoto(cat, name) { return photos[photoKey(cat, name)] || photos[name] || ""; }
+
 function cupVisual(d, sizeClass = "cup-art") {
-  if (photos[d.name]) {
-    return `<img class="zoomable" src="${esc(photos[d.name])}" alt="${esc(d.name)}" data-caption="${esc(d.name)} · ₱${d.price}">`;
+  const imgSrc = getPhoto(d.cat, d.name);
+  if (imgSrc) {
+    return `<img class="zoomable" src="${esc(imgSrc)}" alt="${esc(d.name)}" data-caption="${esc(d.name)} · ₱${d.price}">`;
   }
   const meta = getMeta(d.cat);
   return `<svg class="${sizeClass}" style="color:${esc(drinkColor(d))}" aria-hidden="true"><use href="#${meta.icon}"/></svg>`;
@@ -2850,7 +2854,7 @@ function applySheetCSV(text) {
         $("featurePoster").src = image;
         $("featurePoster").alt = `${title} — ₱${numericPrice}`;
         $("featurePoster").dataset.caption = `${title} · ₱${numericPrice}`;
-        photos[title] = image;
+        photos[cat ? photoKey(cat, title) : title] = image;
       }
       // Also make sure spotlight drink exists in menu if it has a valid price
       if (Number(price) > 0) {
@@ -2897,20 +2901,33 @@ function applySheetCSV(text) {
         }
       }
       updateStatus();
-    } else if (kind === "menu" && Number(price) > 0) {
+    } else if (kind === "image" || kind === "photo") {
+      if (!image) return;
+      const matches = findMatchingDrinks(title, details);
+      if (matches.length) {
+        matches.forEach(d => { photos[photoKey(d.cat, d.name)] = image; });
+      } else if (details) {
+        const cat = Object.keys(menu).find(c => c.toLowerCase() === details.toLowerCase()) || details;
+        photos[photoKey(cat, title)] = image;
+      } else {
+        photos[title] = image;
+      }
+    } else if (kind === "menu" && (Number(price) > 0 || image)) {
       const same = all.find(d => d.name.toLowerCase() === title.toLowerCase() && (!details || d.cat.toLowerCase() === details.toLowerCase()));
       const parsedTag = parseTag(colF);
       const soldOutSet = isSoldOutVal(colG);
       const availSet = isAvailableVal(colG);
-      if (image) photos[same ? same.name : title] = image;
       if (same) {
-        same.price = Number(price);
+        if (image) photos[photoKey(same.cat, same.name)] = image;
+        if (Number(price) > 0) same.price = Number(price);
         if (parsedTag !== undefined) same.tag = parsedTag;
         if (soldOutSet) same.soldOut = true;
         else if (availSet) same.soldOut = false;
         return;
       }
+      if (!(Number(price) > 0)) return;
       const cat = Object.keys(menu).find(c => c.toLowerCase() === details.toLowerCase()) || details || "New";
+      if (image) photos[photoKey(cat, title)] = image;
       if (!menu[cat]) {
         menu[cat] = [];
         categoryMeta[cat] = { color: "#b98563", icon: "cup-cold", sub: "Newly added" };

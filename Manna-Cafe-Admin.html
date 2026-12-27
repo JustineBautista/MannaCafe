@@ -117,7 +117,7 @@
   /* Action Picker Grid */
   .action-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 10px;
     margin-bottom: 22px;
   }
@@ -234,9 +234,210 @@
   .badge.announcement, .badge.spotlight { background: var(--gold-bg); color: #7a4a10; }
   .badge.text { background: #efe8f6; color: #4c2d6e; }
   .badge.hours { background: #e8eff5; color: #2b4660; }
+  .badge.image, .badge.photo { background: #e7f0fb; color: #224d7a; }
   .badge.remove { background: #eceae7; color: var(--muted); }
   .queue-item strong { font-size: 0.94rem; }
   .queue-item p { font-size: 0.8rem; color: var(--muted); margin-top: 2px; word-break: break-word; }
+  .queue-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    background: #f4ece0;
+    flex: none;
+  }
+
+  /* Item Photos Manager */
+  .photo-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--oat);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .photo-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    padding: 6px 13px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--roast);
+  }
+  .photo-stat-pill.pending {
+    background: var(--gold-bg);
+    border-color: #e7cb95;
+    color: #7a4a10;
+  }
+  .photo-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .photo-search {
+    width: 100%;
+    padding: 11px 15px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--paper);
+    font-size: 0.92rem;
+  }
+  .photo-search:focus {
+    outline: none;
+    border-color: var(--roast);
+    box-shadow: 0 0 0 3px rgba(231, 181, 92, 0.28);
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .filter-pill {
+    border: 1.5px solid var(--line);
+    background: var(--cream);
+    color: var(--roast);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    transition: all 0.14s;
+  }
+  .filter-pill:hover { border-color: var(--gold); }
+  .filter-pill.on {
+    background: var(--espresso);
+    color: var(--gold);
+    border-color: var(--espresso);
+  }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .photo-card {
+    background: var(--cream);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.16s, box-shadow 0.16s;
+  }
+  .photo-card.changed {
+    border-color: var(--gold);
+    box-shadow: 0 6px 18px rgba(209, 150, 57, 0.16);
+    background: #fffaf0;
+  }
+  .photo-thumb-box {
+    position: relative;
+    height: 150px;
+    border-radius: 12px;
+    background: #f4ece0;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 6px;
+  }
+  .photo-thumb-box img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .photo-placeholder {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.78rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .photo-placeholder .ico { font-size: 1.8rem; opacity: 0.6; }
+  .photo-chip {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    background: rgba(23, 18, 14, 0.78);
+    color: var(--cream);
+  }
+  .photo-chip.new { background: var(--forest); color: #fff; }
+  .photo-chip.link { background: #224d7a; color: #fff; }
+  .photo-chip.removed { background: var(--berry); color: #fff; }
+  .photo-chip.empty { background: rgba(255,255,255,0.88); color: var(--muted); border: 1px solid var(--line); }
+  .photo-card-meta h4 { font-size: 0.92rem; color: var(--espresso); line-height: 1.25; }
+  .photo-card-meta small { font-size: 0.74rem; color: var(--muted); }
+  .photo-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+  }
+  .photo-card-actions .btn {
+    padding: 7px 11px;
+    font-size: 0.74rem;
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .photo-card-actions .btn-icon-del {
+    flex: 0 0 auto;
+    padding: 7px 10px;
+  }
+  .inline-url-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+  }
+  .inline-url-box input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    font-size: 0.78rem;
+  }
+  .photo-save-bar {
+    position: sticky;
+    bottom: 14px;
+    z-index: 40;
+    margin-top: 18px;
+    background: var(--espresso);
+    color: var(--cream);
+    border: 1.5px solid var(--gold);
+    border-radius: var(--radius-lg);
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 14px 36px rgba(23, 18, 14, 0.32);
+  }
+  .photo-save-bar[hidden] { display: none; }
+  .photo-save-bar strong { color: var(--gold); }
 
   /* Steps */
   .steps-grid {
@@ -323,11 +524,18 @@
     border-radius: 0 10px 10px 0;
   }
 
+  @media (max-width: 900px) {
+    .action-grid { grid-template-columns: repeat(3, 1fr); }
+  }
   @media (max-width: 720px) {
     .form-grid, .steps-grid { grid-template-columns: 1fr; }
     .action-grid { grid-template-columns: repeat(2, 1fr); }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .card { padding: 18px; }
     .queue-item { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 480px) {
+    .photo-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -349,8 +557,9 @@
 <main class="wrap">
   <nav class="tabs" role="tablist" aria-label="Manager sections">
     <button class="tab-btn on" type="button" data-tab="builder">1. Make Updates</button>
-    <button class="tab-btn" type="button" data-tab="connect">2. Connect Google Sheet</button>
-    <button class="tab-btn" type="button" data-tab="checker">3. Test My Live Sheet</button>
+    <button class="tab-btn" type="button" data-tab="photos">2. Item Photos</button>
+    <button class="tab-btn" type="button" data-tab="connect">3. Connect Google Sheet</button>
+    <button class="tab-btn" type="button" data-tab="checker">4. Test My Live Sheet</button>
   </nav>
 
   <!-- TAB 1: VISUAL UPDATE BUILDER -->
@@ -365,6 +574,9 @@
         </button>
         <button class="act-card" type="button" data-mode="price">
           <span class="ico">💲</span><strong>Update Price / Badge</strong><small>Edit an existing drink</small>
+        </button>
+        <button class="act-card" type="button" data-mode="photo">
+          <span class="ico">🖼️</span><strong>Add / Change Photo</strong><small>Image for any drink</small>
         </button>
         <button class="act-card" type="button" data-mode="soldout">
           <span class="ico">🚫</span><strong>Mark Sold Out</strong><small>Greys out on the menu</small>
@@ -413,12 +625,67 @@
       </div>
 
       <div class="help-note">
-        <strong>Tip for photos:</strong> Upload any drink photo or poster to Google Drive → Right-click → <strong>Share</strong> → <strong>Anyone with the link (Viewer)</strong> → Copy link and paste it in the Photo box.
+        <strong>No Google Drive needed:</strong> Click <strong>📁 Upload Photo from Device</strong> (or open the <strong>2. Item Photos</strong> tab) to upload photos straight from your computer or phone. When you're done, click <strong>Download Updated index.html</strong> — your photos are built right into the website!
+      </div>
+      <div class="status-box" id="builderPhotoStatus"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ITEM PHOTOS MANAGER -->
+  <section class="tab-panel" id="tab-photos">
+    <div class="card">
+      <h2>Add or Change Photo for Each Item</h2>
+      <p class="lead">Upload a photo directly from your computer/phone <strong>or</strong> paste a Google Drive / image link for any drink. Uploaded photos are auto-resized so your website stays fast.</p>
+
+      <div class="form-box" style="margin-bottom:18px;">
+        <div class="field">
+          <label>Optional Step 1 — Load your current <code>index.html</code> (shows existing photos &amp; lets you save directly)</label>
+          <div class="drop-zone" id="photoDropZone">
+            <strong id="photoDropLabel">Click here to load index.html (or drag &amp; drop it)</strong>
+            <p style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Your file stays 100% on your computer — nothing is uploaded anywhere.</p>
+          </div>
+        </div>
+        <div class="status-box" id="photoStatus"></div>
+      </div>
+
+      <div class="photo-stats">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <span class="photo-stat-pill" id="photoCountPill">0 / 0 items have photos</span>
+          <span class="photo-stat-pill pending" id="photoPendingPill" hidden>0 unsaved change(s)</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-gold btn-sm" type="button" id="downloadPhotosHtmlBtn">⬇ Download Updated index.html</button>
+          <button class="btn btn-outline btn-sm" type="button" id="sendPhotoLinksBtn">📋 Add Link Photos to Sheet List</button>
+        </div>
+      </div>
+
+      <div class="photo-toolbar">
+        <input id="photoSearchInput" class="photo-search" type="search" placeholder="Search drink name or category…">
+        <div class="pill-row" id="photoFilterPills"></div>
+      </div>
+
+      <div class="photo-grid" id="photoGrid"></div>
+      <div class="empty-box" id="photoEmpty" hidden>No drinks match your search or filter.</div>
+
+      <div class="photo-save-bar" id="photoSaveBar" hidden>
+        <div><strong id="saveBarText">0 unsaved photo changes</strong> · Save to update your website file</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-outline btn-sm" type="button" id="undoPhotosBtn">Undo Changes</button>
+          <button class="btn btn-gold btn-sm" type="button" id="saveBarDownloadBtn">⬇ Download index.html</button>
+        </div>
+      </div>
+
+      <input type="file" id="itemPhotoFileInput" accept="image/*" hidden>
+
+      <div class="help-note">
+        <strong>Two easy ways to save:</strong>
+        <br>• <strong>Direct Upload (no Google Drive needed):</strong> Load <code>index.html</code> above, click <strong>Upload</strong> on any drink, then click <strong>Download Updated index.html</strong> and replace your old file.
+        <br>• <strong>Google Sheets Link:</strong> Click <strong>Paste Link</strong> on any drink with a shared Google Drive / HTTPS photo URL, then click <strong>Add Link Photos to Sheet List</strong> and paste into your Google Sheet.
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: EASY ONE-TIME GOOGLE SHEET CONNECTOR -->
+  <!-- TAB 3: EASY ONE-TIME GOOGLE SHEET CONNECTOR -->
   <section class="tab-panel" id="tab-connect">
     <div class="card">
       <h2>Connect Your Google Sheet (One Time Only)</h2>
@@ -465,7 +732,7 @@
     </div>
   </section>
 
-  <!-- TAB 3: LIVE SHEET TESTER -->
+  <!-- TAB 4: LIVE SHEET TESTER -->
   <section class="tab-panel" id="tab-checker">
     <div class="card">
       <h2>Test My Live Google Sheet</h2>
@@ -497,11 +764,46 @@ const LIVE_MENU = {
   "Fresh Lemonade (22oz)": ["Classic Lemonade|65","Yakult Lemonade|80","Cucumber Lemonade|75|B","Blueberry Lemonade|75|M","Lychee Lemonade|75","Green Apple Lemonade|75|B","Kiwi Lemonade|75"],
   "Non-Coffee": ["Blueberry Cloud|95","Strawberry Cloud|95|B","Iced Matcha Latte|95","Iced Strawberry Matcha|95","Iced Blueberry Matcha|95","Iced Chocolate|89|M","Mango Cloud|95","Mango Matcha|95","Iced Oreo Cocoa Cream|95"]
 };
-const CATEGORIES = Object.keys(LIVE_MENU);
-const ALL_DRINKS = Object.entries(LIVE_MENU).flatMap(([cat, items]) => items.map(raw => {
+let CATEGORIES = Object.keys(LIVE_MENU);
+let ALL_DRINKS = Object.entries(LIVE_MENU).flatMap(([cat, items]) => items.map(raw => {
   const [name, price, tag] = raw.split("|");
   return { cat, name, price: Number(price), tag: tag || "" };
 }));
+
+function rebuildMenuLists(menuObj) {
+  CATEGORIES = Object.keys(menuObj);
+  ALL_DRINKS = Object.entries(menuObj).flatMap(([cat, items]) => items.map(raw => {
+    const [name, price, tag] = raw.split("|");
+    return { cat, name, price: Number(price), tag: tag || "" };
+  }));
+}
+
+function photoKey(cat, name) { return `${cat}::${name}`; }
+
+// Safely locate a JS object literal assigned to `const <varName> = { ... };`
+function findObjectLiteral(src, varName) {
+  const re = new RegExp(`const\\s+${varName}\\s*=\\s*\\{`);
+  const match = re.exec(src);
+  if (!match) return null;
+  const start = match.index + match[0].length - 1;
+  let depth = 0, inStr = false, quote = "", escaped = false;
+  for (let i = start; i < src.length; i++) {
+    const ch = src[i];
+    if (inStr) {
+      if (escaped) { escaped = false; continue; }
+      if (ch === "\\") { escaped = true; continue; }
+      if (ch === quote) inStr = false;
+      continue;
+    }
+    if (ch === '"' || ch === "'") { inStr = true; quote = ch; continue; }
+    if (ch === "{") depth++;
+    else if (ch === "}") {
+      depth--;
+      if (depth === 0) return { start, end: i + 1, text: src.slice(start, i + 1) };
+    }
+  }
+  return null;
+}
 
 const TEXT_SLOTS = [
   { group: "Hero & Top", key: "hero_tagline", label: "Hero Tagline", sample: "God’s Provision in Every Cup" },
@@ -597,6 +899,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 
 // Action Mode Builder
 let mode = "new";
+let formUploadedDataUrl = "";
 function categoryOptionsHTML() {
   return CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("") +
     `<option value="__new__">+ New Category…</option>`;
@@ -640,9 +943,14 @@ function renderForm() {
           <option value="M">Must Try (M)</option>
         </select>
       </div>
-      <div class="field">
-        <label for="fImage">Photo Link from Google Drive (Optional)</label>
-        <input id="fImage" type="url" placeholder="https://drive.google.com/file/d/.../view">
+      <div class="field full">
+        <label>Item Photo (Optional — No Google Drive needed)</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button class="btn btn-dark btn-sm" type="button" id="fUploadBtn">📁 Upload Photo from Device</button>
+          <input id="fUploadFile" type="file" accept="image/*" hidden>
+          <span id="fUploadInfo" style="font-size:0.78rem;color:var(--muted);">Or paste an image URL below</span>
+        </div>
+        <input id="fImage" type="url" placeholder="Optional: https://... image link" style="margin-top:6px;">
         <img id="fPreview" class="img-preview" alt="Photo preview">
       </div>`;
   } else if (mode === "price") {
@@ -665,9 +973,34 @@ function renderForm() {
         </select>
       </div>
       <div class="field full">
-        <label for="fImage">New Photo Link (Optional)</label>
-        <input id="fImage" type="url" placeholder="Leave blank to keep current photo">
+        <label>New Photo (Optional — No Google Drive needed)</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button class="btn btn-dark btn-sm" type="button" id="fUploadBtn">📁 Upload Photo from Device</button>
+          <input id="fUploadFile" type="file" accept="image/*" hidden>
+          <span id="fUploadInfo" style="font-size:0.78rem;color:var(--muted);">Or paste an image URL below</span>
+        </div>
+        <input id="fImage" type="url" placeholder="Optional: leave blank to keep current photo" style="margin-top:6px;">
         <img id="fPreview" class="img-preview" alt="Photo preview">
+      </div>`;
+  } else if (mode === "photo") {
+    f.innerHTML = `
+      <div class="field full">
+        <label for="fPickDrink">Which drink do you want to add/change the photo for? *</label>
+        <select id="fPickDrink">${drinkOptionsHTML()}</select>
+      </div>
+      <div class="field full">
+        <label>Upload Photo from Computer or Phone (Recommended — No Google Drive needed)</label>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button class="btn btn-dark" type="button" id="fUploadBtn">📁 Choose Photo from Device</button>
+          <button class="btn btn-outline btn-sm" type="button" id="openPhotosTabBtn">Open All Drinks Photo Grid →</button>
+          <input id="fUploadFile" type="file" accept="image/*" hidden>
+        </div>
+        <span id="fUploadInfo" style="font-size:0.78rem;color:var(--muted);margin-top:4px;">Photos are auto-resized and saved directly inside your index.html.</span>
+        <img id="fPreview" class="img-preview" alt="Photo preview">
+      </div>
+      <div class="field full">
+        <label for="fImage">Or paste an image URL (Optional, for Google Sheets)</label>
+        <input id="fImage" type="url" placeholder="Optional: https://...">
       </div>`;
   } else if (mode === "soldout" || mode === "available" || mode === "remove") {
     const labelMap = {
@@ -779,13 +1112,45 @@ function renderForm() {
       $("fPrice").value = price;
     });
   }
+  formUploadedDataUrl = "";
   const imgInput = $("fImage");
   if (imgInput) {
     imgInput.addEventListener("input", () => {
       const prev = $("fPreview");
       const url = convertDriveUrl(imgInput.value);
-      if (url) { prev.src = url; prev.style.display = "block"; }
-      else { prev.style.display = "none"; }
+      if (url) {
+        formUploadedDataUrl = "";
+        if ($("fUploadInfo")) $("fUploadInfo").textContent = "Using pasted URL";
+        prev.src = url; prev.style.display = "block";
+      } else if (!formUploadedDataUrl) {
+        prev.style.display = "none";
+      }
+    });
+  }
+  const fUpBtn = $("fUploadBtn");
+  const fUpFile = $("fUploadFile");
+  if (fUpBtn && fUpFile) {
+    fUpBtn.addEventListener("click", () => fUpFile.click());
+    fUpFile.addEventListener("change", async () => {
+      const file = fUpFile.files[0];
+      fUpFile.value = "";
+      if (!file) return;
+      try {
+        const { dataUrl, kb } = await compressImageFile(file);
+        formUploadedDataUrl = dataUrl;
+        if ($("fImage")) $("fImage").value = "";
+        if ($("fPreview")) { $("fPreview").src = dataUrl; $("fPreview").style.display = "block"; }
+        if ($("fUploadInfo")) $("fUploadInfo").textContent = `✓ Ready: ${file.name} (${kb} KB) — saved directly in index.html`;
+        toast(`Photo ready (${kb} KB)!`);
+      } catch (err) {
+        toast(err.message || "Could not load that image.");
+      }
+    });
+  }
+  const openGridBtn = $("openPhotosTabBtn");
+  if (openGridBtn) {
+    openGridBtn.addEventListener("click", () => {
+      document.querySelector('[data-tab="photos"]').click();
     });
   }
   const hm = $("fHoursMode");
@@ -826,10 +1191,35 @@ $("updateForm").addEventListener("submit", e => {
   if (mode === "new") {
     const cat = $("fCat").value === "__new__" ? $("fNewCat").value.trim() : $("fCat").value;
     if (!cat) return toast("Please enter a category name.");
-    row = ["menu", $("fTitle").value.trim(), cat, String(Number($("fPrice").value)), $("fImage").value.trim(), $("fTag").value, $("fStatus").value];
+    const title = $("fTitle").value.trim();
+    if (formUploadedDataUrl) {
+      pendingPhotoEdits[photoKey(cat, title)] = formUploadedDataUrl;
+      renderPhotoManager();
+      updateBuilderPhotoStatus();
+    }
+    row = ["menu", title, cat, String(Number($("fPrice").value)), $("fImage").value.trim(), $("fTag").value, $("fStatus").value];
   } else if (mode === "price") {
     const [name, cat] = $("fPickDrink").value.split("||");
+    if (formUploadedDataUrl) {
+      pendingPhotoEdits[photoKey(cat, name)] = formUploadedDataUrl;
+      renderPhotoManager();
+      updateBuilderPhotoStatus();
+    }
     row = ["menu", name, cat, String(Number($("fPrice").value)), $("fImage").value.trim(), $("fTag").value, ""];
+  } else if (mode === "photo") {
+    const [name, cat] = $("fPickDrink").value.split("||");
+    if (formUploadedDataUrl) {
+      pendingPhotoEdits[photoKey(cat, name)] = formUploadedDataUrl;
+      formUploadedDataUrl = "";
+      renderPhotoManager();
+      updateBuilderPhotoStatus();
+      renderForm();
+      toast(`Photo saved for ${name}! Click "2. Item Photos" to download index.html.`);
+      return;
+    }
+    const imgUrl = $("fImage").value.trim();
+    if (!convertDriveUrl(imgUrl)) return toast("Upload a photo from your device or paste a valid https:// link.");
+    row = ["image", name, cat, "", imgUrl, "", ""];
   } else if (mode === "soldout" || mode === "available" || mode === "remove") {
     const [name, cat] = $("fPickDrink").value.split("||");
     row = [mode, name, cat, "", "", "", ""];
@@ -870,7 +1260,9 @@ function renderQueue() {
     if (tag) extras.push(`Tag: ${tag}`);
     if (status) extras.push(`Status: ${status}`);
     if (image) extras.push("Has photo link");
+    const previewUrl = convertDriveUrl(image);
     return `<div class="queue-item">
+      ${previewUrl ? `<img class="queue-thumb" src="${esc(previewUrl)}" alt="${esc(title)}">` : ""}
       <div class="queue-item-left">
         <div><span class="badge ${esc(type)}">${esc(type)}</span><strong>${esc(title)}</strong></div>
         <p>${esc(extras.join(" · "))}</p>
@@ -924,32 +1316,377 @@ $("downloadCsvBtn").addEventListener("click", () => {
   toast("Downloaded manna-cafe-updates.csv!");
 });
 
-// TAB 2: Zero-Code index.html Patcher
+// Shared index.html state (used by Tab 2 Item Photos & Tab 3 Connect Google Sheet)
 let loadedHtmlText = "";
+let basePhotos = {}; // photos parsed from loaded index.html
+let pendingPhotoEdits = {}; // map of `${cat}::${name}` -> new data URL / https URL / null (removed)
+let activePhotoCat = "All";
+let openUrlKey = "";
+let uploadTargetDrink = null;
+
+function setupDropZone(zoneEl, fileInputEl) {
+  zoneEl.addEventListener("click", () => fileInputEl.click());
+  zoneEl.addEventListener("dragover", e => { e.preventDefault(); zoneEl.classList.add("drag"); });
+  zoneEl.addEventListener("dragleave", () => zoneEl.classList.remove("drag"));
+  zoneEl.addEventListener("drop", e => {
+    e.preventDefault();
+    zoneEl.classList.remove("drag");
+    if (e.dataTransfer.files[0]) readHtmlFile(e.dataTransfer.files[0]);
+  });
+}
+
 const dz = $("dropZone");
+const pdz = $("photoDropZone");
 const fileInput = $("htmlFileInput");
-dz.addEventListener("click", () => fileInput.click());
-dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("drag"); });
-dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
-dz.addEventListener("drop", e => {
-  e.preventDefault();
-  dz.classList.remove("drag");
-  if (e.dataTransfer.files[0]) readHtmlFile(e.dataTransfer.files[0]);
-});
+setupDropZone(dz, fileInput);
+setupDropZone(pdz, fileInput);
 fileInput.addEventListener("change", () => {
   if (fileInput.files[0]) readHtmlFile(fileInput.files[0]);
+  fileInput.value = "";
 });
 
 function readHtmlFile(file) {
   const reader = new FileReader();
   reader.onload = () => {
-    loadedHtmlText = String(reader.result || "");
+    const text = String(reader.result || "");
+    const photosLit = findObjectLiteral(text, "photos");
+    const menuLit = findObjectLiteral(text, "menu");
+    if (!photosLit && !/const SHEET_URL = "[^"]*";/.test(text)) {
+      showStatus($("photoStatus"), "err", "That doesn't look like Manna Cafe's <strong>index.html</strong>. Please choose the right file.");
+      return;
+    }
+    loadedHtmlText = text;
+    if (menuLit) {
+      try {
+        const parsedMenu = JSON.parse(menuLit.text);
+        if (parsedMenu && typeof parsedMenu === "object") rebuildMenuLists(parsedMenu);
+      } catch (e) {}
+    }
+    basePhotos = {};
+    if (photosLit) {
+      try {
+        const parsedPhotos = JSON.parse(photosLit.text);
+        if (parsedPhotos && typeof parsedPhotos === "object") basePhotos = parsedPhotos;
+      } catch (e) {}
+    }
+    const loadedLabel = `✓ Loaded: ${file.name} (${ALL_DRINKS.length} drinks · ${Object.keys(basePhotos).length} saved photos)`;
     dz.classList.add("ready");
+    pdz.classList.add("ready");
     $("dropLabel").textContent = `✓ Loaded: ${file.name}`;
+    $("photoDropLabel").textContent = loadedLabel;
+    showStatus($("photoStatus"), "ok", `✓ Loaded <strong>${esc(file.name)}</strong>! Existing embedded photos are shown below. Add or replace photos, then click <strong>Download Updated index.html</strong>.`);
+    renderForm();
+    renderPhotoManager();
     toast("index.html loaded!");
   };
   reader.readAsText(file, "utf-8");
 }
+
+function getEffectivePhoto(cat, name) {
+  const k = photoKey(cat, name);
+  if (Object.prototype.hasOwnProperty.call(pendingPhotoEdits, k)) {
+    return pendingPhotoEdits[k] || "";
+  }
+  return basePhotos[k] || basePhotos[name] || "";
+}
+
+function getBasePhoto(cat, name) {
+  return basePhotos[photoKey(cat, name)] || basePhotos[name] || "";
+}
+
+function countDrinksWithSameName(name) {
+  return ALL_DRINKS.filter(d => d.name === name).length;
+}
+
+function buildUpdatedPhotosObject() {
+  const next = { ...basePhotos };
+  for (const [k, val] of Object.entries(pendingPhotoEdits)) {
+    const sep = k.indexOf("::");
+    const name = sep >= 0 ? k.slice(sep + 2) : k;
+    if (val === null) {
+      delete next[k];
+      if (countDrinksWithSameName(name) <= 1 && Object.prototype.hasOwnProperty.call(next, name)) {
+        delete next[name];
+      }
+    } else if (val) {
+      next[k] = val;
+    }
+  }
+  return next;
+}
+
+function formatPhotosJS(obj) {
+  const entries = Object.entries(obj);
+  if (!entries.length) return "{}";
+  return "{\n" + entries.map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n") + "\n}";
+}
+
+function applyPhotosToHtml(html) {
+  const lit = findObjectLiteral(html, "photos");
+  if (!lit) return null;
+  const merged = buildUpdatedPhotosObject();
+  return html.slice(0, lit.start) + formatPhotosJS(merged) + html.slice(lit.end);
+}
+
+function renderPhotoManager() {
+  const withPhotoCount = ALL_DRINKS.filter(d => Boolean(getEffectivePhoto(d.cat, d.name))).length;
+  const missingCount = ALL_DRINKS.length - withPhotoCount;
+  const pendingCount = Object.keys(pendingPhotoEdits).length;
+
+  $("photoCountPill").textContent = `${withPhotoCount} / ${ALL_DRINKS.length} items have photos`;
+  $("photoPendingPill").hidden = pendingCount === 0;
+  $("photoPendingPill").textContent = `${pendingCount} unsaved change${pendingCount === 1 ? "" : "s"}`;
+  $("photoSaveBar").hidden = pendingCount === 0;
+  $("saveBarText").textContent = `${pendingCount} unsaved photo change${pendingCount === 1 ? "" : "s"}`;
+  updateBuilderPhotoStatus();
+
+  const pills = [
+    { id: "All", label: `All (${ALL_DRINKS.length})` },
+    { id: "__missing__", label: `Missing Photo (${missingCount})` },
+    { id: "__has__", label: `Has Photo (${withPhotoCount})` },
+    ...CATEGORIES.map(c => ({ id: c, label: c }))
+  ];
+  $("photoFilterPills").innerHTML = pills.map(p =>
+    `<button type="button" class="filter-pill${activePhotoCat === p.id ? " on" : ""}" data-photo-cat="${esc(p.id)}">${esc(p.label)}</button>`
+  ).join("");
+
+  const q = $("photoSearchInput").value.trim().toLowerCase();
+  const list = ALL_DRINKS.filter(d => {
+    const has = Boolean(getEffectivePhoto(d.cat, d.name));
+    const catOk =
+      activePhotoCat === "All" ||
+      (activePhotoCat === "__missing__" ? !has :
+        activePhotoCat === "__has__" ? has : d.cat === activePhotoCat);
+    const qOk = !q || d.name.toLowerCase().includes(q) || d.cat.toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+
+  $("photoEmpty").hidden = list.length > 0;
+  $("photoGrid").innerHTML = list.map(d => {
+    const k = photoKey(d.cat, d.name);
+    const isPending = Object.prototype.hasOwnProperty.call(pendingPhotoEdits, k);
+    const pendingVal = pendingPhotoEdits[k];
+    const effective = getEffectivePhoto(d.cat, d.name);
+    const base = getBasePhoto(d.cat, d.name);
+
+    let chipClass = "empty", chipText = "No Photo";
+    if (isPending && pendingVal === null) { chipClass = "removed"; chipText = "Will Remove"; }
+    else if (isPending && pendingVal.startsWith("data:")) { chipClass = "new"; chipText = "New Upload"; }
+    else if (isPending) { chipClass = "link"; chipText = "New Link"; }
+    else if (effective) { chipClass = ""; chipText = base.startsWith("data:") ? "Saved Photo" : "Saved Link"; }
+
+    const isUrlOpen = openUrlKey === k;
+    return `<article class="photo-card${isPending ? " changed" : ""}">
+      <div class="photo-thumb-box">
+        <span class="photo-chip ${chipClass}">${chipText}</span>
+        ${effective
+          ? `<img src="${esc(effective)}" alt="${esc(d.name)}">`
+          : `<div class="photo-placeholder"><span class="ico">☕</span><span>No image yet</span></div>`}
+      </div>
+      <div class="photo-card-meta">
+        <h4>${esc(d.name)}</h4>
+        <small>${esc(d.cat)} · ₱${d.price}</small>
+      </div>
+      <div class="photo-card-actions">
+        <button class="btn btn-dark" type="button" data-upload-key="${esc(k)}">📁 Upload</button>
+        <button class="btn btn-outline" type="button" data-url-toggle="${esc(k)}">🔗 Link</button>
+        ${(effective || isPending)
+          ? `<button class="btn btn-danger btn-icon-del" type="button" data-photo-del="${esc(k)}" title="${isPending ? "Revert change" : "Remove photo"}">${isPending ? "↩" : "🗑"}</button>`
+          : ""}
+      </div>
+      ${isUrlOpen ? `<div class="inline-url-box">
+        <input type="url" id="inlineUrlInput" placeholder="https://drive.google.com/file/d/.../view" value="${esc(effective.startsWith("https://") ? effective : "")}">
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-gold btn-sm" style="flex:1;justify-content:center;" type="button" data-url-apply="${esc(k)}">Save Link</button>
+          <button class="btn btn-outline btn-sm" type="button" data-url-cancel="1">Cancel</button>
+        </div>
+      </div>` : ""}
+    </article>`;
+  }).join("");
+}
+
+function compressImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Could not read file."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Unsupported image format."));
+      img.onload = () => {
+        const MAX = 720;
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > MAX || h > MAX) {
+          if (w >= h) { h = Math.round(h * MAX / w); w = MAX; }
+          else { w = Math.round(w * MAX / h); h = MAX; }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#f4ece0";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        const kb = Math.round((dataUrl.length * 3 / 4) / 1024);
+        resolve({ dataUrl, kb });
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+$("photoSearchInput").addEventListener("input", renderPhotoManager);
+
+$("photoGrid").addEventListener("click", e => {
+  const up = e.target.closest("[data-upload-key]");
+  if (up) {
+    uploadTargetDrink = up.dataset.uploadKey;
+    $("itemPhotoFileInput").click();
+    return;
+  }
+  const tog = e.target.closest("[data-url-toggle]");
+  if (tog) {
+    openUrlKey = openUrlKey === tog.dataset.urlToggle ? "" : tog.dataset.urlToggle;
+    renderPhotoManager();
+    const inp = $("inlineUrlInput");
+    if (inp) inp.focus();
+    return;
+  }
+  if (e.target.closest("[data-url-cancel]")) {
+    openUrlKey = "";
+    renderPhotoManager();
+    return;
+  }
+  const app = e.target.closest("[data-url-apply]");
+  if (app) {
+    const k = app.dataset.urlApply;
+    const raw = ($("inlineUrlInput")?.value || "").trim();
+    const url = convertDriveUrl(raw);
+    if (!url) return toast("Please paste a valid https:// or Google Drive image link.");
+    pendingPhotoEdits[k] = url;
+    openUrlKey = "";
+    renderPhotoManager();
+    const name = k.slice(k.indexOf("::") + 2);
+    toast(`Link set for ${name}!`);
+    return;
+  }
+  const del = e.target.closest("[data-photo-del]");
+  if (del) {
+    const k = del.dataset.photoDel;
+    const sep = k.indexOf("::");
+    const cat = k.slice(0, sep), name = k.slice(sep + 2);
+    if (Object.prototype.hasOwnProperty.call(pendingPhotoEdits, k)) {
+      delete pendingPhotoEdits[k];
+      toast(`Reverted ${name}`);
+    } else if (getBasePhoto(cat, name)) {
+      pendingPhotoEdits[k] = null;
+      toast(`Marked ${name} photo for removal`);
+    }
+    renderPhotoManager();
+  }
+});
+
+$("photoFilterPills").addEventListener("click", e => {
+  const pill = e.target.closest("[data-photo-cat]");
+  if (!pill) return;
+  activePhotoCat = pill.dataset.photoCat;
+  renderPhotoManager();
+});
+
+$("itemPhotoFileInput").addEventListener("change", async () => {
+  const file = $("itemPhotoFileInput").files[0];
+  $("itemPhotoFileInput").value = "";
+  if (!file || !uploadTargetDrink) return;
+  const k = uploadTargetDrink;
+  uploadTargetDrink = null;
+  try {
+    const { dataUrl, kb } = await compressImageFile(file);
+    pendingPhotoEdits[k] = dataUrl;
+    openUrlKey = "";
+    renderPhotoManager();
+    const name = k.slice(k.indexOf("::") + 2);
+    toast(`Added photo for ${name} (${kb} KB)!`);
+  } catch (err) {
+    toast(err.message || "Could not load that image.");
+  }
+});
+
+function updateBuilderPhotoStatus() {
+  const el = $("builderPhotoStatus");
+  if (!el) return;
+  const count = Object.keys(pendingPhotoEdits).length;
+  if (!count) {
+    el.className = "status-box";
+    el.innerHTML = "";
+    return;
+  }
+  el.className = "status-box ok";
+  el.innerHTML = `<strong>${count} uploaded photo change${count === 1 ? "" : "s"} ready!</strong> No Google Drive needed — go to <strong>2. Item Photos</strong> to review and click <strong>Download Updated index.html</strong>.`;
+}
+
+function downloadUpdatedPhotosHtml() {
+  if (!loadedHtmlText) {
+    showStatus($("photoStatus"), "warn", "Please load your current <strong>index.html</strong> file above first, then click Download again. Your selected photos are still ready!");
+    $("photoDropZone").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  const updated = applyPhotosToHtml(loadedHtmlText);
+  if (!updated) {
+    showStatus($("photoStatus"), "err", "Could not find <code>const photos = { ... };</code> inside that file. Make sure you loaded Manna Cafe's <strong>index.html</strong>.");
+    return;
+  }
+  const savedCount = Object.keys(pendingPhotoEdits).length;
+  loadedHtmlText = updated;
+  basePhotos = buildUpdatedPhotosObject();
+  pendingPhotoEdits = {};
+  renderPhotoManager();
+
+  const blob = new Blob([updated], { type: "text/html;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showStatus($("photoStatus"), "ok", `✓ Downloaded updated <strong>index.html</strong> with ${savedCount ? savedCount + " new photo change(s)" : "your current photos"}! Replace your old index.html with this file.`);
+  toast("Downloaded updated index.html!");
+}
+
+$("downloadPhotosHtmlBtn").addEventListener("click", downloadUpdatedPhotosHtml);
+$("saveBarDownloadBtn").addEventListener("click", downloadUpdatedPhotosHtml);
+
+$("undoPhotosBtn").addEventListener("click", () => {
+  pendingPhotoEdits = {};
+  openUrlKey = "";
+  renderPhotoManager();
+  toast("Undid all unsaved photo changes");
+});
+
+$("sendPhotoLinksBtn").addEventListener("click", () => {
+  let added = 0;
+  for (const [k, val] of Object.entries(pendingPhotoEdits)) {
+    if (typeof val === "string" && val.startsWith("https://")) {
+      const sep = k.indexOf("::");
+      const cat = k.slice(0, sep), name = k.slice(sep + 2);
+      queue.push(["image", name, cat, "", val, "", ""]);
+      added++;
+    }
+  }
+  if (!added) {
+    return toast("No Google Drive / HTTPS links to add. (Uploaded files save via Download index.html!)");
+  }
+  saveQueue();
+  toast(`Added ${added} photo link row(s) to Tab 1!`);
+  document.querySelector('[data-tab="builder"]').click();
+});
+
+window.addEventListener("beforeunload", e => {
+  if (Object.keys(pendingPhotoEdits).length > 0) {
+    e.preventDefault();
+    e.returnValue = "";
+  }
+});
 
 function showStatus(el, kind, msg) {
   el.className = "status-box " + kind;
@@ -969,7 +1706,17 @@ $("patchBtn").addEventListener("click", () => {
   if (!re.test(loadedHtmlText)) {
     return showStatus(st, "err", "Could not find the Google Sheet setting inside that file. Make sure you chose Manna Cafe's <strong>index.html</strong>.");
   }
-  const updated = loadedHtmlText.replace(re, `const SHEET_URL = "${url}";`);
+  let updated = loadedHtmlText.replace(re, `const SHEET_URL = "${url}";`);
+  if (Object.keys(pendingPhotoEdits).length > 0) {
+    const withPhotos = applyPhotosToHtml(updated);
+    if (withPhotos) {
+      updated = withPhotos;
+      basePhotos = buildUpdatedPhotosObject();
+      pendingPhotoEdits = {};
+      renderPhotoManager();
+    }
+  }
+  loadedHtmlText = updated;
   try { localStorage.setItem("mannaAdminSheetUrl", url); } catch (e) {}
   $("checkUrlInput").value = url;
 
@@ -1019,7 +1766,8 @@ $("checkBtn").addEventListener("click", async () => {
     res.innerHTML = rows.map(row => {
       const [type, title, details, price, img, tag, status] = row.map(x => (x || "").trim());
       const parts = [details, price ? `₱${price}` : "", tag ? `Tag: ${tag}` : "", status ? `Status: ${status}` : "", img ? "Photo linked" : ""].filter(Boolean);
-      return `<div class="queue-item"><div class="queue-item-left"><span class="badge ${esc((type || "").toLowerCase())}">${esc(type || "row")}</span><strong>${esc(title || "(no title)")}</strong><p>${esc(parts.join(" · "))}</p></div></div>`;
+      const thumb = convertDriveUrl(img);
+      return `<div class="queue-item">${thumb ? `<img class="queue-thumb" src="${esc(thumb)}" alt="${esc(title || "")}">` : ""}<div class="queue-item-left"><span class="badge ${esc((type || "").toLowerCase())}">${esc(type || "row")}</span><strong>${esc(title || "(no title)")}</strong><p>${esc(parts.join(" · "))}</p></div></div>`;
     }).join("");
   } catch (err) {
     showStatus(st, "err", "Could not read that link. Make sure it is published via <strong>File → Share → Publish to web → CSV</strong> (and that you're connected to the internet).");
@@ -1029,6 +1777,7 @@ $("checkBtn").addEventListener("click", async () => {
 // Init
 renderForm();
 renderQueue();
+renderPhotoManager();
 </script>
 </body>
 </html>
