@@ -1011,7 +1011,7 @@
           <div class="field full">
             <label for="ghTokenInput">Fine-Grained GitHub Token (Contents: Read &amp; Write for MannaCafe only)</label>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <input id="ghTokenInput" type="password" autocomplete="off" placeholder="github_pat_..." style="flex:1;min-width:200px;">
+              <input id="ghTokenInput" name="gh-pat-token" type="password" autocomplete="new-password" data-lpignore="true" placeholder="github_pat_..." style="flex:1;min-width:200px;">
               <button class="btn btn-outline btn-sm" type="button" id="ghClearTokenBtn">Clear Token</button>
             </div>
             <small>Create at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens (select <strong>MannaCafe</strong> → Permissions → <strong>Contents: Read and write</strong>). Stored only in your browser.</small>
@@ -2782,6 +2782,11 @@ async function publishToGitHub(statusEl, overrideSheetUrl = null) {
     $("ghPublishBox").open = true;
     $("ghTokenInput").focus();
     return showStatus(statusEl, "warn", "Add your fine-grained GitHub token in <strong>2. Item Photos → Direct Live Publish Setup</strong> once, then click <strong>Publish Live</strong> again.");
+  }
+  if (!/^(github_pat_|ghp_)/.test(token)) {
+    $("ghPublishBox").open = true;
+    $("ghTokenInput").focus();
+    return showStatus(statusEl, "err", "That doesn't look like a GitHub token — it should start with <code>github_pat_</code> (or <code>ghp_</code>), not your GitHub password or username.");
   }
 
   const photoChanges = Object.keys(pendingPhotoEdits).length;
