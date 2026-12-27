@@ -2779,16 +2779,22 @@ function findMatchingDrinks(title, details) {
   return all.filter(d => d.name.toLowerCase() === t && (!c || d.cat.toLowerCase() === c));
 }
 
-function applySheetCSV(text) {
+function safeImg(url, allowDataUri = false) {
+  url = (url || "").trim();
+  if (allowDataUri && /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(url)) return url;
+  return photoLink(url);
+}
+
+function applyUpdateRows(rows, allowDataUri = false) {
   $("newsList").innerHTML = "";
   let hasNews = false;
 
-  readCSV(text).forEach(row => {
+  rows.forEach(row => {
     const type = clean(row[0]);
     const title = clean(row[1]);
     const details = clean(row[2]);
     const price = clean(row[3]);
-    const image = photoLink(row[4]);
+    const image = safeImg(row[4], allowDataUri);
     const colF = clean(row[5]);
     const colG = clean(row[6]);
     if (!title && type.toLowerCase() !== "hours") return;
@@ -2807,7 +2813,7 @@ function applySheetCSV(text) {
       }
     } else if (kind === "text") {
       const slot = title.toLowerCase().replace(/\s+/g, "_");
-      const imgUrl = image || photoLink(row[2]);
+      const imgUrl = image || safeImg(row[2], allowDataUri);
       if (slot === "messenger_url") {
         const safeUrl = photoLink(row[2] || row[4]);
         if (safeUrl) {
@@ -2960,10 +2966,24 @@ function applySheetCSV(text) {
   saveAndRenderCart();
 }
 
+// ===== Embedded updates published directly from Manna-Cafe-Admin.html =====
+const EMBEDDED_UPDATES = [];
+
+function applySheetCSV(text) {
+  applyUpdateRows([...EMBEDDED_UPDATES, ...readCSV(text)], true);
+}
+
+if (Array.isArray(EMBEDDED_UPDATES) && EMBEDDED_UPDATES.length) {
+  applyUpdateRows(EMBEDDED_UPDATES, true);
+}
+
 if (SHEET_URL) {
   fetch(SHEET_URL)
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(applySheetCSV)
+    .then(text => {
+      // External Google Sheet rows remain strictly restricted to https:// images
+      applyUpdateRows(readCSV(text), false);
+    })
     .catch(() => console.warn("Could not load updates."));
 }
 

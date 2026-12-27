@@ -114,6 +114,85 @@
   }
   .card .lead { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
 
+  /* Categorized Action Groups */
+  .action-groups {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .action-group {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px 14px 14px;
+  }
+  .action-group-title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--roast);
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .action-group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 9px;
+  }
+  .cat-section-head {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-top: 6px;
+    border-radius: 10px;
+    background: var(--oat);
+    border-left: 4px solid var(--gold);
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--espresso);
+  }
+  .cat-section-head:first-child { margin-top: 0; }
+  .cat-section-head small { font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+  .cat-section-head.grp-1 { border-left-color: #d99b38; }
+  .cat-section-head.grp-2 { border-left-color: #2f4632; }
+  .cat-section-head.grp-3 { border-left-color: #7c4a2b; }
+  .cat-section-head.grp-4 { border-left-color: #8e2c3d; }
+  .cat-section-head.grp-5 { border-left-color: #36506b; }
+  .slot-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .slot-type-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .type-mini-pill {
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+  }
+  .type-mini-pill.on {
+    background: var(--roast);
+    color: #fff;
+    border-color: var(--roast);
+  }
+
   /* Action Picker Grid */
   .action-grid {
     display: grid;
@@ -182,7 +261,8 @@
     border-radius: 12px;
     border: 1px solid var(--line);
     display: none;
-    background: #fff;
+    background: repeating-conic-gradient(#efe7da 0% 25%, #fffdf9 0% 50%) 0 0 / 16px 16px;
+    padding: 4px;
   }
   .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
   .btn {
@@ -342,13 +422,81 @@
     position: relative;
     height: 150px;
     border-radius: 12px;
-    background: #f4ece0;
+    background: repeating-conic-gradient(#efe7da 0% 25%, #f9f3ea 0% 50%) 0 0 / 16px 16px;
     border: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     padding: 6px;
+  }
+  .photo-thumb-box.is-empty {
+    background: #f4ece0;
+  }
+  .bg-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--cream);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px 15px;
+    margin-bottom: 16px;
+  }
+  .bg-bar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .bg-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--espresso);
+    cursor: pointer;
+    user-select: none;
+  }
+  .bg-toggle input { width: 17px; height: 17px; accent-color: var(--forest); cursor: pointer; }
+  .bg-mode-select {
+    padding: 6px 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--roast);
+  }
+  .bg-tol-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .bg-tol-wrap input[type="range"] { width: 90px; accent-color: var(--roast); }
+  .bg-progress {
+    width: 100%;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--roast);
+    background: var(--gold-bg);
+    border: 1px solid #e7cb95;
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: none;
+  }
+  .bg-progress.show { display: block; }
+  .bg-progress.ok { background: var(--forest-bg); border-color: #bcd4bd; color: var(--forest); }
+  .bg-progress.err { background: var(--berry-bg); border-color: #e5b8bf; color: var(--berry); }
+  .photo-card-actions .btn-cut {
+    flex: 0 0 auto;
+    padding: 7px 9px;
   }
   .photo-thumb-box img {
     max-width: 100%;
@@ -438,6 +586,165 @@
   }
   .photo-save-bar[hidden] { display: none; }
   .photo-save-bar strong { color: var(--gold); }
+  .publish-box {
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .publish-box summary {
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--espresso);
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .publish-box summary::-webkit-details-marker { display: none; }
+  .publish-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .publish-pill {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--gold-bg);
+    color: #7a4a10;
+  }
+  .publish-pill.ready { background: var(--forest-bg); color: var(--forest); }
+  @media (max-width: 720px) {
+    .publish-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Visual Website Text Picker */
+  .slot-picker { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; }
+  .slot-search {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--paper);
+    font-size: 0.88rem;
+  }
+  .slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 10px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 2px;
+  }
+  .slot-card {
+    text-align: left;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: border-color 0.14s, transform 0.14s, box-shadow 0.14s;
+  }
+  .slot-card:hover { border-color: var(--roast); transform: translateY(-1px); }
+  .slot-card.on {
+    border-color: var(--espresso);
+    background: #fffaf0;
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .slot-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .slot-group-tag {
+    font-size: 0.64rem;
+    font-weight: 800;
+    color: var(--roast);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .slot-type-pill {
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background: #efe8f6;
+    color: #4c2d6e;
+  }
+  .slot-type-pill.photo { background: #e7f0fb; color: #224d7a; }
+  .slot-type-pill.link { background: #e6efe6; color: var(--forest); }
+  .slot-card strong { font-size: 0.88rem; color: var(--espresso); line-height: 1.25; }
+  .slot-where { font-size: 0.72rem; color: var(--muted); }
+  .slot-current {
+    margin-top: 2px;
+    font-size: 0.74rem;
+    color: var(--ink);
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 5px 8px;
+    border-radius: 0 8px 8px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .slot-editor {
+    grid-column: 1 / -1;
+    background: var(--paper);
+    border: 1.5px solid var(--gold);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .slot-editor-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .slot-editor-head strong { font-size: 1rem; color: var(--espresso); }
+  .slot-editor-head small { font-size: 0.78rem; color: var(--muted); }
+  .before-after {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .ba-box {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+  }
+  .ba-box.after { background: var(--forest-bg); border-color: #bcd4bd; }
+  .ba-box span {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .ba-box.after span { color: var(--forest); }
+  @media (max-width: 720px) {
+    .before-after { grid-template-columns: 1fr; }
+    .slot-grid { max-height: 280px; }
+  }
 
   /* Steps */
   .steps-grid {
@@ -568,37 +875,52 @@
       <h2>What would you like to update today?</h2>
       <p class="lead">Tap an action below, fill in the simple fields, and click <strong>Add to Update List</strong>.</p>
 
-      <div class="action-grid" id="actionGrid">
-        <button class="act-card on" type="button" data-mode="new">
-          <span class="ico">➕</span><strong>Add New Drink</strong><small>New flavor or category</small>
-        </button>
-        <button class="act-card" type="button" data-mode="price">
-          <span class="ico">💲</span><strong>Update Price / Badge</strong><small>Edit an existing drink</small>
-        </button>
-        <button class="act-card" type="button" data-mode="photo">
-          <span class="ico">🖼️</span><strong>Add / Change Photo</strong><small>Image for any drink</small>
-        </button>
-        <button class="act-card" type="button" data-mode="soldout">
-          <span class="ico">🚫</span><strong>Mark Sold Out</strong><small>Greys out on the menu</small>
-        </button>
-        <button class="act-card" type="button" data-mode="available">
-          <span class="ico">✅</span><strong>Back in Stock</strong><small>Turn ordering back on</small>
-        </button>
-        <button class="act-card" type="button" data-mode="announcement">
-          <span class="ico">📢</span><strong>Announcement</strong><small>Promo or notice banner</small>
-        </button>
-        <button class="act-card" type="button" data-mode="spotlight">
-          <span class="ico">⭐</span><strong>Spotlight Drink</strong><small>Featured hero drink</small>
-        </button>
-        <button class="act-card" type="button" data-mode="hours">
-          <span class="ico">🕛</span><strong>Change Hours</strong><small>Holiday hours or closed</small>
-        </button>
-        <button class="act-card" type="button" data-mode="text">
-          <span class="ico">✏️</span><strong>Edit Website Text</strong><small>Tagline, story, address, photos</small>
-        </button>
-        <button class="act-card" type="button" data-mode="remove">
-          <span class="ico">🗑️</span><strong>Remove Drink</strong><small>Hide from the menu</small>
-        </button>
+      <div class="action-groups" id="actionGrid">
+        <div class="action-group">
+          <div class="action-group-title">☕ Menu &amp; Drinks</div>
+          <div class="action-group-grid">
+            <button class="act-card on" type="button" data-mode="new">
+              <span class="ico">➕</span><strong>Add New Drink</strong><small>New flavor or category</small>
+            </button>
+            <button class="act-card" type="button" data-mode="price">
+              <span class="ico">💲</span><strong>Update Price / Badge</strong><small>Edit an existing drink</small>
+            </button>
+            <button class="act-card" type="button" data-mode="photo">
+              <span class="ico">🖼️</span><strong>Add / Change Photo</strong><small>Image for any drink</small>
+            </button>
+            <button class="act-card" type="button" data-mode="soldout">
+              <span class="ico">🚫</span><strong>Mark Sold Out</strong><small>Greys out on the menu</small>
+            </button>
+            <button class="act-card" type="button" data-mode="available">
+              <span class="ico">✅</span><strong>Back in Stock</strong><small>Turn ordering back on</small>
+            </button>
+            <button class="act-card" type="button" data-mode="remove">
+              <span class="ico">🗑️</span><strong>Remove Drink</strong><small>Hide from the menu</small>
+            </button>
+          </div>
+        </div>
+        <div class="action-group">
+          <div class="action-group-title">📢 Promos, Spotlight &amp; Hours</div>
+          <div class="action-group-grid">
+            <button class="act-card" type="button" data-mode="announcement">
+              <span class="ico">📢</span><strong>Announcement</strong><small>Promo or notice banner</small>
+            </button>
+            <button class="act-card" type="button" data-mode="spotlight">
+              <span class="ico">⭐</span><strong>Spotlight Drink</strong><small>Featured hero drink</small>
+            </button>
+            <button class="act-card" type="button" data-mode="hours">
+              <span class="ico">🕛</span><strong>Change Hours</strong><small>Holiday hours or closed</small>
+            </button>
+          </div>
+        </div>
+        <div class="action-group">
+          <div class="action-group-title">✏️ Website Page Text &amp; Banners</div>
+          <div class="action-group-grid">
+            <button class="act-card" type="button" data-mode="text">
+              <span class="ico">✏️</span><strong>Edit Website Text</strong><small>Tagline, story, address, photos</small>
+            </button>
+          </div>
+        </div>
       </div>
 
       <form class="form-box" id="updateForm">
@@ -615,19 +937,23 @@
         <h2 style="margin:0;">Your Ready Updates (<span id="qCount">0</span>)</h2>
         <button class="btn btn-danger" type="button" id="clearQueueBtn">Clear List</button>
       </div>
-      <p class="lead">Click <strong>Copy for Google Sheets</strong>, then open your Google Sheet, click the next empty row in <strong>Column A</strong>, and press <strong>Ctrl + V</strong> (or Paste).</p>
+      <p class="lead">Click <strong>Publish All Live &amp; Open</strong> to push every update straight to your live website — <strong>no Google Sheets or Google Drive needed!</strong> (Or save locally into <code>index.html</code>.)</p>
 
       <div id="queueBox"></div>
 
       <div class="btn-row">
-        <button class="btn btn-gold" type="button" id="copySheetBtn">📋 Copy for Google Sheets</button>
-        <button class="btn btn-forest" type="button" id="downloadCsvBtn">⬇ Download as CSV</button>
+        <button class="btn btn-forest" type="button" id="publishAllBtn">🚀 Publish All Live &amp; Open</button>
+        <button class="btn btn-gold" type="button" id="saveAllLocalBtn">💾 Save All to index.html &amp; Open</button>
+        <button class="btn btn-outline btn-sm" type="button" id="copySheetBtn">📋 Copy for Google Sheets</button>
+        <button class="btn btn-outline btn-sm" type="button" id="downloadCsvBtn">⬇ Export CSV</button>
       </div>
 
-      <div class="help-note">
-        <strong>No Google Drive needed:</strong> Click <strong>📁 Upload Photo from Device</strong> (or open the <strong>2. Item Photos</strong> tab) to upload photos straight from your computer or phone. When you're done, click <strong>Download Updated index.html</strong> — your photos are built right into the website!
-      </div>
+      <div class="status-box" id="builderPublishStatus"></div>
       <div class="status-box" id="builderPhotoStatus"></div>
+
+      <div class="help-note">
+        <strong>Fully automated:</strong> Menu items, prices, sold out, back in stock, announcements, spotlight, hours, website text, and item photos all publish directly into <strong>index.html</strong>. Use Tab 2 (<strong>2. Item Photos</strong>) for bulk photo uploads with auto background removal and to set up your one-time GitHub token.
+      </div>
     </div>
   </section>
 
@@ -652,11 +978,76 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           <span class="photo-stat-pill" id="photoCountPill">0 / 0 items have photos</span>
           <span class="photo-stat-pill pending" id="photoPendingPill" hidden>0 unsaved change(s)</span>
+          <label class="bg-toggle" style="font-size:0.78rem;">
+            <input type="checkbox" id="autoOpenSiteToggle" checked>
+            <span>Open webpage after saving</span>
+          </label>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button class="btn btn-gold btn-sm" type="button" id="downloadPhotosHtmlBtn">⬇ Download Updated index.html</button>
-          <button class="btn btn-outline btn-sm" type="button" id="sendPhotoLinksBtn">📋 Add Link Photos to Sheet List</button>
+          <button class="btn btn-dark btn-sm" type="button" id="publishPhotosBtn">🚀 Publish Live &amp; Open</button>
+          <button class="btn btn-gold btn-sm" type="button" id="downloadPhotosHtmlBtn">💾 Save &amp; Open Site</button>
+          <button class="btn btn-outline btn-sm" type="button" id="sendPhotoLinksBtn">📋 Sheet Links</button>
         </div>
+      </div>
+
+      <details class="publish-box" id="ghPublishBox">
+        <summary>
+          <span>🚀 Direct Live Publish Setup (GitHub Pages — No manual download/replace)</span>
+          <span class="publish-pill" id="ghStatusBadge">Token needed</span>
+        </summary>
+        <div class="publish-grid">
+          <div class="field">
+            <label for="ghRepoInput">GitHub Repo (owner/name)</label>
+            <input id="ghRepoInput" type="text" value="JustineBautista/MannaCafe">
+          </div>
+          <div class="field">
+            <label for="ghBranchInput">Branch</label>
+            <input id="ghBranchInput" type="text" value="master">
+          </div>
+          <div class="field full">
+            <label for="ghLiveUrlInput">Live Website URL (auto-opens after publish)</label>
+            <input id="ghLiveUrlInput" type="url" value="https://justinebautista.github.io/MannaCafe/">
+          </div>
+          <div class="field full">
+            <label for="ghTokenInput">Fine-Grained GitHub Token (Contents: Read &amp; Write for MannaCafe only)</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="ghTokenInput" type="password" autocomplete="off" placeholder="github_pat_..." style="flex:1;min-width:200px;">
+              <button class="btn btn-outline btn-sm" type="button" id="ghClearTokenBtn">Clear Token</button>
+            </div>
+            <small>Create at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens (select <strong>MannaCafe</strong> → Permissions → <strong>Contents: Read and write</strong>). Stored only in your browser.</small>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;">
+          <label class="bg-toggle" style="font-size:0.8rem;">
+            <input type="checkbox" id="ghRememberToken" checked>
+            <span>Remember token on this browser</span>
+          </label>
+          <button class="btn btn-forest btn-sm" type="button" id="ghSaveSettingsBtn">Save Publish Settings</button>
+        </div>
+        <div class="status-box" id="ghPublishStatus"></div>
+      </details>
+
+      <div class="bg-bar" aria-label="Auto background removal settings">
+        <div class="bg-bar-controls">
+          <label class="bg-toggle">
+            <input type="checkbox" id="autoBgToggle" checked>
+            <span>✨ Auto-remove background</span>
+          </label>
+          <select id="bgMethodSelect" class="bg-mode-select" aria-label="Background removal method">
+            <option value="ai">AI Cutout (any photo)</option>
+            <option value="solid">Fast Solid-BG (offline)</option>
+          </select>
+          <label class="bg-tol-wrap" id="bgTolWrap" style="display:none;">
+            <span>Strength</span>
+            <input type="range" id="bgTolSlider" min="15" max="85" value="38">
+            <span id="bgTolVal">38</span>
+          </label>
+          <label class="bg-toggle">
+            <input type="checkbox" id="autoCropToggle" checked>
+            <span>Auto-crop drink</span>
+          </label>
+        </div>
+        <div id="bgProgress" class="bg-progress" role="status" aria-live="polite"></div>
       </div>
 
       <div class="photo-toolbar">
@@ -668,10 +1059,11 @@
       <div class="empty-box" id="photoEmpty" hidden>No drinks match your search or filter.</div>
 
       <div class="photo-save-bar" id="photoSaveBar" hidden>
-        <div><strong id="saveBarText">0 unsaved photo changes</strong> · Save to update your website file</div>
+        <div><strong id="saveBarText">0 unsaved photo changes</strong> · Push live or save directly to your site</div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button class="btn btn-outline btn-sm" type="button" id="undoPhotosBtn">Undo Changes</button>
-          <button class="btn btn-gold btn-sm" type="button" id="saveBarDownloadBtn">⬇ Download index.html</button>
+          <button class="btn btn-outline btn-sm" type="button" id="undoPhotosBtn">Undo</button>
+          <button class="btn btn-gold btn-sm" type="button" id="saveBarDownloadBtn">💾 Save &amp; Open</button>
+          <button class="btn btn-forest btn-sm" type="button" id="saveBarPublishBtn">🚀 Publish Live</button>
         </div>
       </div>
 
@@ -725,7 +1117,8 @@
         </div>
 
         <div class="btn-row">
-          <button class="btn btn-gold" type="button" id="patchBtn">⬇ Download Connected index.html</button>
+          <button class="btn btn-forest" type="button" id="patchPublishBtn">🚀 Publish Connected Site Live</button>
+          <button class="btn btn-gold" type="button" id="patchBtn">💾 Save &amp; Open index.html</button>
         </div>
         <div class="status-box" id="patchStatus"></div>
       </div>
@@ -780,9 +1173,10 @@ function rebuildMenuLists(menuObj) {
 
 function photoKey(cat, name) { return `${cat}::${name}`; }
 
-// Safely locate a JS object literal assigned to `const <varName> = { ... };`
-function findObjectLiteral(src, varName) {
-  const re = new RegExp(`const\\s+${varName}\\s*=\\s*\\{`);
+// Safely locate a JS object/array literal assigned to `const <varName> = { ... };` or `[ ... ];`
+function findLiteral(src, varName, openCh = "{", closeCh = "}") {
+  const escOpen = openCh === "[" ? "\\[" : "\\{";
+  const re = new RegExp(`const\\s+${varName}\\s*=\\s*${escOpen}`);
   const match = re.exec(src);
   if (!match) return null;
   const start = match.index + match[0].length - 1;
@@ -796,63 +1190,170 @@ function findObjectLiteral(src, varName) {
       continue;
     }
     if (ch === '"' || ch === "'") { inStr = true; quote = ch; continue; }
-    if (ch === "{") depth++;
-    else if (ch === "}") {
+    if (ch === openCh) depth++;
+    else if (ch === closeCh) {
       depth--;
       if (depth === 0) return { start, end: i + 1, text: src.slice(start, i + 1) };
     }
   }
   return null;
 }
+function findObjectLiteral(src, varName) { return findLiteral(src, varName, "{", "}"); }
+function findArrayLiteral(src, varName) { return findLiteral(src, varName, "[", "]"); }
 
 const TEXT_SLOTS = [
-  { group: "Hero & Top", key: "hero_tagline", label: "Hero Tagline", sample: "God’s Provision in Every Cup" },
-  { group: "Hero & Top", key: "hero_desc", label: "Hero Description", sample: "Small-batch coffee, creamy cloud drinks, and bright fruit lemonades…" },
-  { group: "Hero & Top", key: "hero_verse_preview", label: "Hero Verse Preview", sample: "“I will rain down bread from heaven for you…”" },
-  { group: "Hero & Top", key: "hero_location", label: "Hero Short Location", sample: "Kaysuyo Road, Alfonso" },
-  { group: "Hero & Top", key: "hero_price_from", label: "Hero Starting Price Text", sample: "Drinks from ₱65" },
-  { group: "Hero & Top", key: "hero_photo_title", label: "Storefront Photo Title", sample: "Under the string lights" },
-  { group: "Hero & Top", key: "hero_photo_sub", label: "Storefront Photo Subtitle", sample: "066 Purok 2, Kaysuyo Road, Alfonso" },
-  { group: "Hero & Top", key: "hero_photo", label: "Storefront Photo (Image)", sample: "Google Drive photo link", isImage: true },
-  { group: "Our Story (Exodus 16:4)", key: "story_eyebrow", label: "Story Top Label", sample: "The Story Behind Our Name" },
-  { group: "Our Story (Exodus 16:4)", key: "story_title", label: "Story Heading", sample: "Exodus 16:4 — Why “Manna”?" },
-  { group: "Our Story (Exodus 16:4)", key: "story_intro", label: "Story Intro Sentence", sample: "Every cup carries the name on our logo…" },
-  { group: "Our Story (Exodus 16:4)", key: "meaning1_title", label: "Story Card 1 Title", sample: "“What is it?”" },
-  { group: "Our Story (Exodus 16:4)", key: "meaning1_text", label: "Story Card 1 Text", sample: "In Hebrew, the word manna comes from man hu’…" },
-  { group: "Our Story (Exodus 16:4)", key: "meaning2_title", label: "Story Card 2 Title", sample: "Daily Provision" },
-  { group: "Our Story (Exodus 16:4)", key: "meaning2_text", label: "Story Card 2 Text", sample: "God didn’t give a year’s supply all at once…" },
-  { group: "Our Story (Exodus 16:4)", key: "meaning3_title", label: "Story Card 3 Title", sample: "From Our Crops to Your Cup" },
-  { group: "Our Story (Exodus 16:4)", key: "meaning3_text", label: "Story Card 3 Text", sample: "Inspired by that daily faithfulness…" },
-  { group: "Menu & Sections", key: "best_title", label: "Best Sellers Heading", sample: "Best Sellers" },
-  { group: "Menu & Sections", key: "best_desc", label: "Best Sellers Subtitle", sample: "The cups guests come back for again and again…" },
-  { group: "Menu & Sections", key: "menu_title", label: "Menu Heading", sample: "Our Menu" },
-  { group: "Menu & Sections", key: "menu_desc", label: "Menu Subtitle", sample: "Hot & iced coffees, velvety frappes…" },
-  { group: "Gallery & Moments", key: "moments_title", label: "Gallery Heading", sample: "Moments at Manna" },
-  { group: "Gallery & Moments", key: "moments_desc", label: "Gallery Subtitle", sample: "Layered berry clouds, iced lattes…" },
-  { group: "Gallery & Moments", key: "moment1_title", label: "Gallery Photo 1 Title", sample: "Weekend? Tara Manna!" },
-  { group: "Gallery & Moments", key: "moment1_desc", label: "Gallery Photo 1 Caption", sample: "Gather your favorites over iced coffee & matcha." },
-  { group: "Gallery & Moments", key: "moment1_photo", label: "Gallery Photo 1 (Image)", sample: "Google Drive photo link", isImage: true },
-  { group: "Gallery & Moments", key: "moment2_title", label: "Gallery Photo 2 Title", sample: "The Cloud Series" },
-  { group: "Gallery & Moments", key: "moment2_desc", label: "Gallery Photo 2 Caption", sample: "Strawberry, Mango & Blueberry — ₱95 each." },
-  { group: "Gallery & Moments", key: "moment2_photo", label: "Gallery Photo 2 (Image)", sample: "Google Drive photo link", isImage: true },
-  { group: "Basket, Visit & Footer", key: "basket_title", label: "Basket Heading", sample: "My Basket" },
-  { group: "Basket, Visit & Footer", key: "basket_desc", label: "Basket Subtitle", sample: "Review your drinks, add any sugar or ice preference…" },
-  { group: "Basket, Visit & Footer", key: "basket_hint", label: "Checkout Helper Note", sample: "Press Send inside Messenger to finish…" },
-  { group: "Basket, Visit & Footer", key: "visit_title", label: "Visit Us Headline", sample: "Drop by for a cup of grace." },
-  { group: "Basket, Visit & Footer", key: "visit_address", label: "Full Cafe Address", sample: "066 Purok 2, Kaysuyo Road, Alfonso, Cavite" },
-  { group: "Basket, Visit & Footer", key: "visit_messenger_note", label: "Order & Inquiries Note", sample: "Quickest confirmation via Facebook Messenger" },
-  { group: "Basket, Visit & Footer", key: "messenger_url", label: "Facebook Messenger Link", sample: "https://m.me/61587005597528" },
-  { group: "Basket, Visit & Footer", key: "footer_quote", label: "Footer Quote", sample: "“What is it?” — Bread from heaven for every day…" },
-  { group: "Basket, Visit & Footer", key: "footer_info", label: "Footer Address & Hours Line", sample: "066 Purok 2, Kaysuyo Road, Alfonso, Cavite · Open daily 12:00 NN – 9:30 PM" }
+  { group: "1. Top / Hero", key: "hero_tagline", label: "Main Tagline", where: "Big italic line right under the Manna Cafe logo", sample: "God’s Provision in Every Cup" },
+  { group: "1. Top / Hero", key: "hero_desc", label: "Intro Paragraph", where: "Short description under the main tagline at top of page", sample: "Small-batch coffee, creamy cloud drinks, and bright fruit lemonades — harvested and brewed fresh from our crops to your cup in Kaysuyo, Alfonso, Cavite." },
+  { group: "1. Top / Hero", key: "hero_verse_preview", label: "Bible Verse Preview", where: "Small quote card in the top Hero section", sample: "“I will rain down bread from heaven for you. The people are to go out each day and gather enough for that day.”" },
+  { group: "1. Top / Hero", key: "hero_location", label: "Short Location Chip", where: "Small pill badge beside the hero hours & starting price", sample: "Kaysuyo Road, Alfonso" },
+  { group: "1. Top / Hero", key: "hero_price_from", label: "Starting Price Chip", where: "Small pill badge showing lowest drink price at top", sample: "Drinks from ₱65" },
+  { group: "1. Top / Hero", key: "hero_photo_title", label: "Storefront Photo Title", where: "Bold caption overlaid on the big cafe photo at top", sample: "Under the string lights" },
+  { group: "1. Top / Hero", key: "hero_photo_sub", label: "Storefront Photo Subtitle", where: "Smaller address line below the storefront photo title", sample: "066 Purok 2, Kaysuyo Road, Alfonso" },
+  { group: "1. Top / Hero", key: "hero_photo", label: "Storefront Photo", where: "Main large photo on the right side of the top Hero section", sample: "Current storefront photo", isImage: true },
+  { group: "2. Our Story", key: "story_eyebrow", label: "Story Small Label", where: "Green uppercase label above “Exodus 16:4 — Why Manna?”", sample: "The Story Behind Our Name" },
+  { group: "2. Our Story", key: "story_title", label: "Story Main Heading", where: "Large title of the Our Story section", sample: "Exodus 16:4 — Why “Manna”?" },
+  { group: "2. Our Story", key: "story_intro", label: "Story Intro Line", where: "Sentence right below the Our Story heading", sample: "Every cup carries the name on our logo. Here is the scripture and the meaning behind it, so you know what we stand for." },
+  { group: "2. Our Story", key: "meaning1_title", label: "Story Card 1 Title", where: "First card heading in the Our Story section", sample: "“What is it?”" },
+  { group: "2. Our Story", key: "meaning1_text", label: "Story Card 1 Text", where: "Paragraph inside the first Our Story card", sample: "In Hebrew, the word manna comes from the phrase man hu’ — literally “What is it?” When the Israelites woke to fine white flakes covering the desert ground, they asked one another in wonder, and that question became its name." },
+  { group: "2. Our Story", key: "meaning2_title", label: "Story Card 2 Title", where: "Middle card heading in the Our Story section", sample: "Daily Provision" },
+  { group: "2. Our Story", key: "meaning2_text", label: "Story Card 2 Text", where: "Paragraph inside the middle Our Story card", sample: "God didn’t give a year’s supply all at once — He provided enough for each day. Manna is a quiet reminder to slow down, receive today’s blessings with gratitude, and trust that tomorrow’s grace will arrive right on time." },
+  { group: "2. Our Story", key: "meaning3_title", label: "Story Card 3 Title", where: "Right card heading in the Our Story section", sample: "From Our Crops to Your Cup" },
+  { group: "2. Our Story", key: "meaning3_text", label: "Story Card 3 Text", where: "Paragraph inside the right Our Story card", sample: "Inspired by that daily faithfulness, we brew your coffee straight from our own crops in Alfonso, Cavite. Every sip is meant to feel like a small gift of rest — freshly poured, shared warmly, and blessed every day." },
+  { group: "3. Menu", key: "best_title", label: "Best Sellers Heading", where: "Title above the featured best-seller drink cards", sample: "Best Sellers" },
+  { group: "3. Menu", key: "best_desc", label: "Best Sellers Subtitle", where: "Short sentence under the Best Sellers heading", sample: "The cups guests come back for again and again. Tap + to add straight to your basket." },
+  { group: "3. Menu", key: "menu_title", label: "Menu Section Heading", where: "Main title above the category tabs & drink list", sample: "Our Menu" },
+  { group: "3. Menu", key: "menu_desc", label: "Menu Section Subtitle", where: "Short sentence right under “Our Menu”", sample: "Hot & iced coffees, velvety frappes, 22oz fresh lemonades, and creamy cloud series." },
+  { group: "4. Gallery", key: "moments_title", label: "Gallery Heading", where: "Title above the “Moments at Manna” photo cards", sample: "Moments at Manna" },
+  { group: "4. Gallery", key: "moments_desc", label: "Gallery Subtitle", where: "Short line right under “Moments at Manna”", sample: "Layered berry clouds, iced lattes, and peaceful afternoons under the string lights." },
+  { group: "4. Gallery", key: "moment1_title", label: "Gallery Card 1 Title", where: "Bold title under the LEFT gallery photo", sample: "Weekend? Tara Manna!" },
+  { group: "4. Gallery", key: "moment1_desc", label: "Gallery Card 1 Caption", where: "Description under the LEFT gallery photo", sample: "Gather your favorites over iced coffee & matcha." },
+  { group: "4. Gallery", key: "moment1_photo", label: "Gallery Card 1 Photo", where: "LEFT photo in the Moments at Manna gallery", sample: "Current gallery photo 1", isImage: true },
+  { group: "4. Gallery", key: "moment2_title", label: "Gallery Card 2 Title", where: "Bold title under the RIGHT gallery photo", sample: "The Cloud Series" },
+  { group: "4. Gallery", key: "moment2_desc", label: "Gallery Card 2 Caption", where: "Description under the RIGHT gallery photo", sample: "Strawberry, Mango & Blueberry — ₱95 each." },
+  { group: "4. Gallery", key: "moment2_photo", label: "Gallery Card 2 Photo", where: "RIGHT photo in the Moments at Manna gallery", sample: "Current gallery photo 2", isImage: true },
+  { group: "5. Basket & Footer", key: "basket_title", label: "Basket Heading", where: "Main title of the “My Basket” checkout section", sample: "My Basket" },
+  { group: "5. Basket & Footer", key: "basket_desc", label: "Basket Subtitle", where: "Short instructions under “My Basket”", sample: "Review your drinks, add any sugar or ice preference, then send straight to our Messenger." },
+  { group: "5. Basket & Footer", key: "basket_hint", label: "Checkout Helper Note", where: "Small tip line below the “Order on Messenger” button", sample: "Press Send inside Messenger to finish. Manna Cafe will confirm your order and prep time there." },
+  { group: "5. Basket & Footer", key: "visit_title", label: "Visit Us Headline", where: "Large heading inside the dark “Visit Us” card", sample: "Drop by for a cup of grace." },
+  { group: "5. Basket & Footer", key: "visit_address", label: "Full Cafe Address", where: "Address line in Visit Us (also used by Copy Address button)", sample: "066 Purok 2, Kaysuyo Road, Alfonso, Cavite" },
+  { group: "5. Basket & Footer", key: "visit_messenger_note", label: "Messenger Inquiries Note", where: "Small note under Order & Inquiries in the Visit Us card", sample: "Quickest confirmation via Facebook Messenger" },
+  { group: "5. Basket & Footer", key: "messenger_url", label: "Facebook Messenger Link", where: "Target link when customers tap Order / Messenger buttons", sample: "https://m.me/61587005597528", isLink: true },
+  { group: "5. Basket & Footer", key: "footer_quote", label: "Footer Quote", where: "Quote shown at the very bottom dark footer bar", sample: "“What is it?” — Bread from heaven for every day. God’s provision in every cup." },
+  { group: "5. Basket & Footer", key: "footer_info", label: "Footer Address & Hours", where: "Bottom copyright/info line in the footer", sample: "066 Purok 2, Kaysuyo Road, Alfonso, Cavite · Open daily 12:00 NN – 9:30 PM" }
 ];
 
-function textSlotOptionsHTML() {
-  const groups = [...new Set(TEXT_SLOTS.map(s => s.group))];
-  return groups.map(g =>
-    `<optgroup label="${esc(g)}">${TEXT_SLOTS.filter(s => s.group === g).map(s =>
-      `<option value="${esc(s.key)}">${esc(s.label)}</option>`
-    ).join("")}</optgroup>`
-  ).join("");
+let liveTextValues = {};
+let activeTextGroup = "All";
+let activeTextType = "All";
+let textSlotSearch = "";
+let selectedTextSlotKey = TEXT_SLOTS[0].key;
+
+function getSlotType(s) {
+  return s.isImage ? "PHOTO" : s.isLink ? "LINK" : "TEXT";
+}
+
+function getSlotCurrentValue(slot) {
+  return liveTextValues[slot.key] || slot.sample;
+}
+
+function getSlotLabel(key) {
+  const s = TEXT_SLOTS.find(x => x.key === key);
+  return s ? `${s.label} (${s.group.replace(/^\d+\.\s*/, "")})` : key;
+}
+
+function renderTextSlotPicker() {
+  const grid = $("slotGrid");
+  const pills = $("slotFilterPills");
+  const typePills = $("slotTypePills");
+  if (!grid || !pills) return;
+
+  const groups = ["All", ...new Set(TEXT_SLOTS.map(s => s.group))];
+  pills.innerHTML = groups.map(g => {
+    const cnt = g === "All" ? TEXT_SLOTS.length : TEXT_SLOTS.filter(s => s.group === g).length;
+    return `<button type="button" class="filter-pill${activeTextGroup === g ? " on" : ""}" data-text-group="${esc(g)}">${esc(g)} (${cnt})</button>`;
+  }).join("");
+
+  if (typePills) {
+    const types = [
+      { id: "All", label: "All Types" },
+      { id: "TEXT", label: "Text Only" },
+      { id: "PHOTO", label: "Photos" },
+      { id: "LINK", label: "Links" }
+    ];
+    typePills.innerHTML = types.map(t =>
+      `<button type="button" class="type-mini-pill${activeTextType === t.id ? " on" : ""}" data-text-type="${t.id}">${t.label}</button>`
+    ).join("");
+  }
+
+  const q = textSlotSearch.trim().toLowerCase();
+  const list = TEXT_SLOTS.filter(s => {
+    const gOk = activeTextGroup === "All" || s.group === activeTextGroup;
+    const tOk = activeTextType === "All" || getSlotType(s) === activeTextType;
+    const cur = getSlotCurrentValue(s);
+    const qOk = !q ||
+      s.label.toLowerCase().includes(q) ||
+      s.where.toLowerCase().includes(q) ||
+      s.group.toLowerCase().includes(q) ||
+      cur.toLowerCase().includes(q) ||
+      s.key.toLowerCase().includes(q);
+    return gOk && tOk && qOk;
+  });
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">No matching website text found. Try another word or filter.</div>`;
+    return;
+  }
+
+  const cardHTML = s => {
+    const typeLabel = getSlotType(s);
+    const typeClass = s.isImage ? "photo" : s.isLink ? "link" : "";
+    const cur = getSlotCurrentValue(s);
+    const isOn = s.key === selectedTextSlotKey;
+    return `<button type="button" class="slot-card${isOn ? " on" : ""}" data-pick-slot="${esc(s.key)}">
+      <div class="slot-card-top">
+        <span class="slot-group-tag">${esc(s.group.replace(/^\d+\.\s*/, ""))}</span>
+        <span class="slot-type-pill ${typeClass}">${typeLabel}</span>
+      </div>
+      <strong>${esc(s.label)}</strong>
+      <span class="slot-where">${esc(s.where)}</span>
+      <span class="slot-current">${s.isImage ? "Image slot — click to replace photo link" : esc(cur)}</span>
+    </button>`;
+  };
+
+  // Group clearly by page section headers
+  const orderedGroups = [...new Set(list.map(s => s.group))];
+  grid.innerHTML = orderedGroups.map(g => {
+    const items = list.filter(s => s.group === g);
+    const grpNum = (g.match(/^(\d+)/) || ["", "1"])[1];
+    return `<div class="cat-section-head grp-${grpNum}">
+      <span>${esc(g)}</span>
+      <small>${items.length} item${items.length === 1 ? "" : "s"}</small>
+    </div>` + items.map(cardHTML).join("");
+  }).join("");
+}
+
+function updateSelectedSlotEditor(prefillInput = true) {
+  const slot = TEXT_SLOTS.find(s => s.key === selectedTextSlotKey) || TEXT_SLOTS[0];
+  const cur = getSlotCurrentValue(slot);
+  if ($("fSlot")) $("fSlot").value = slot.key;
+  if ($("editorSlotTitle")) $("editorSlotTitle").textContent = slot.label;
+  if ($("editorSlotWhere")) $("editorSlotWhere").textContent = `${slot.group} · ${slot.where}`;
+  if ($("baBefore")) $("baBefore").textContent = slot.isImage ? "Current website photo" : cur;
+
+  if ($("fTextWrap")) $("fTextWrap").style.display = slot.isImage ? "none" : "flex";
+  if ($("fDetails")) {
+    $("fDetails").required = !slot.isImage;
+    if (prefillInput) $("fDetails").value = slot.isImage ? "" : cur;
+  }
+  if ($("baPreviewWrap")) $("baPreviewWrap").style.display = slot.isImage ? "none" : "grid";
+  if ($("baAfter")) $("baAfter").textContent = ($("fDetails")?.value || cur).trim() || "(empty)";
+
+  if ($("fTextImgWrap")) $("fTextImgWrap").style.display = slot.isImage ? "flex" : "none";
+  if ($("fImage")) {
+    $("fImage").required = false;
+    if (prefillInput) $("fImage").value = "";
+  }
+  if ($("fPreview") && prefillInput) $("fPreview").style.display = "none";
 }
 
 const $ = id => document.getElementById(id);
@@ -900,12 +1401,19 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 // Action Mode Builder
 let mode = "new";
 let formUploadedDataUrl = "";
+let formUploadedOrigUrl = "";
 function categoryOptionsHTML() {
   return CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("") +
     `<option value="__new__">+ New Category…</option>`;
 }
 function drinkOptionsHTML() {
-  return ALL_DRINKS.map(d => `<option value="${esc(d.name)}||${esc(d.cat)}||${d.price}||${esc(d.tag)}">${esc(d.name)} — ${esc(d.cat)} (₱${d.price})</option>`).join("");
+  return CATEGORIES.map(cat => {
+    const items = ALL_DRINKS.filter(d => d.cat === cat);
+    if (!items.length) return "";
+    return `<optgroup label="${esc(cat)} (${items.length})">${items.map(d =>
+      `<option value="${esc(d.name)}||${esc(d.cat)}||${d.price}||${esc(d.tag)}">${esc(d.name)} — ₱${d.price}</option>`
+    ).join("")}</optgroup>`;
+  }).join("");
 }
 
 function renderForm() {
@@ -1025,8 +1533,13 @@ function renderForm() {
         <textarea id="fDetails" rows="2" required placeholder="e.g. Drop by this Saturday for our new Cloud Series!"></textarea>
       </div>
       <div class="field full">
-        <label for="fImage">Poster Photo Link from Google Drive (Optional)</label>
-        <input id="fImage" type="url" placeholder="https://drive.google.com/file/d/.../view">
+        <label>Poster Photo (Optional — No Google Drive needed)</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button class="btn btn-dark btn-sm" type="button" id="fUploadBtn">📁 Upload Poster from Device</button>
+          <input id="fUploadFile" type="file" accept="image/*" hidden>
+          <span id="fUploadInfo" style="font-size:0.78rem;color:var(--muted);">Or paste an image URL below</span>
+        </div>
+        <input id="fImage" type="url" placeholder="Optional: https://... image link" style="margin-top:6px;">
         <img id="fPreview" class="img-preview" alt="Poster preview">
       </div>`;
   } else if (mode === "spotlight") {
@@ -1055,25 +1568,56 @@ function renderForm() {
         </select>
       </div>
       <div class="field full">
-        <label for="fImage">Poster Photo Link from Google Drive (Optional)</label>
-        <input id="fImage" type="url" placeholder="https://drive.google.com/file/d/.../view">
+        <label>Spotlight Poster Photo (Optional — No Google Drive needed)</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button class="btn btn-dark btn-sm" type="button" id="fUploadBtn">📁 Upload Poster from Device</button>
+          <input id="fUploadFile" type="file" accept="image/*" hidden>
+          <span id="fUploadInfo" style="font-size:0.78rem;color:var(--muted);">Or paste an image URL below</span>
+        </div>
+        <input id="fImage" type="url" placeholder="Optional: https://... image link" style="margin-top:6px;">
         <img id="fPreview" class="img-preview" alt="Poster preview">
       </div>`;
   } else if (mode === "text") {
     f.innerHTML = `
-      <div class="field full">
-        <label for="fSlot">Which part of the website do you want to edit? *</label>
-        <select id="fSlot">${textSlotOptionsHTML()}</select>
-        <small id="fSlotHint">Currently says: “${esc(TEXT_SLOTS[0].sample)}”</small>
+      <input type="hidden" id="fSlot" value="${esc(selectedTextSlotKey)}">
+      <div class="slot-picker">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <label style="font-size:0.84rem;font-weight:700;color:var(--roast);">Step 1 — Tap the part of your website you want to edit</label>
+          <small style="font-size:0.74rem;color:var(--muted);">${loadedHtmlText ? "Showing live text from loaded index.html" : "Load index.html in Tab 2 to pull your latest saved text"}</small>
+        </div>
+        <input id="slotSearch" class="slot-search" type="search" placeholder="Search what you see on the website (e.g. tagline, address, Exodus, ₱65, footer)…" value="${esc(textSlotSearch)}">
+        <div class="slot-filter-row">
+          <div class="pill-row" id="slotFilterPills"></div>
+          <div class="slot-type-pills" id="slotTypePills"></div>
+        </div>
+        <div class="slot-grid" id="slotGrid"></div>
       </div>
-      <div class="field full" id="fTextWrap">
-        <label for="fDetails">New Text *</label>
-        <textarea id="fDetails" rows="3" required placeholder="Type the new text to display on your website…"></textarea>
-      </div>
-      <div class="field full" id="fTextImgWrap" style="display:none;">
-        <label for="fImage">New Google Drive Photo Link *</label>
-        <input id="fImage" type="url" placeholder="https://drive.google.com/file/d/.../view">
-        <img id="fPreview" class="img-preview" alt="Photo preview">
+      <div class="slot-editor" id="slotEditorBox">
+        <div class="slot-editor-head">
+          <div>
+            <strong id="editorSlotTitle">Main Tagline</strong><br>
+            <small id="editorSlotWhere"></small>
+          </div>
+          <span class="badge text">Step 2 · Edit</span>
+        </div>
+        <div class="field full" id="fTextWrap">
+          <label for="fDetails">New Text (edit directly below) *</label>
+          <textarea id="fDetails" rows="3" required placeholder="Type the new text to display on your website…"></textarea>
+        </div>
+        <div class="before-after" id="baPreviewWrap">
+          <div class="ba-box"><span>Before (Current on website)</span><div id="baBefore"></div></div>
+          <div class="ba-box after"><span>After (New text)</span><div id="baAfter"></div></div>
+        </div>
+        <div class="field full" id="fTextImgWrap" style="display:none;">
+          <label>New Photo (Upload from Device or paste URL)</label>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button class="btn btn-dark btn-sm" type="button" id="fUploadBtn">📁 Upload Photo from Device</button>
+            <input id="fUploadFile" type="file" accept="image/*" hidden>
+            <span id="fUploadInfo" style="font-size:0.78rem;color:var(--muted);">Or paste an image URL below</span>
+          </div>
+          <input id="fImage" type="url" placeholder="Optional: https://... image link" style="margin-top:6px;">
+          <img id="fPreview" class="img-preview" alt="Photo preview">
+        </div>
       </div>`;
   } else if (mode === "hours") {
     f.innerHTML = `
@@ -1135,15 +1679,26 @@ function renderForm() {
       const file = fUpFile.files[0];
       fUpFile.value = "";
       if (!file) return;
+      const info = $("fUploadInfo");
+      if (info) info.textContent = "Processing photo…";
+      fUpBtn.disabled = true;
       try {
-        const { dataUrl, kb } = await compressImageFile(file);
-        formUploadedDataUrl = dataUrl;
+        const keepBg = (mode === "announcement" || mode === "spotlight" || mode === "text");
+        const res = await processUploadedImage(file, msg => {
+          if (info) info.textContent = msg;
+        }, false, keepBg);
+        formUploadedDataUrl = res.dataUrl;
+        formUploadedOrigUrl = res.origDataUrl || "";
         if ($("fImage")) $("fImage").value = "";
-        if ($("fPreview")) { $("fPreview").src = dataUrl; $("fPreview").style.display = "block"; }
-        if ($("fUploadInfo")) $("fUploadInfo").textContent = `✓ Ready: ${file.name} (${kb} KB) — saved directly in index.html`;
-        toast(`Photo ready (${kb} KB)!`);
+        if ($("fPreview")) { $("fPreview").src = res.dataUrl; $("fPreview").style.display = "block"; }
+        const tag = res.bgRemoved ? `BG removed (${res.methodLabel})` : "full photo";
+        if (info) info.textContent = `✓ Ready: ${file.name} · ${tag} · ${res.kb} KB`;
+        toast(res.bgRemoved ? `Photo ready with no BG (${res.kb} KB)!` : `Photo ready (${res.kb} KB)!`);
       } catch (err) {
+        if (info) info.textContent = err.message || "Could not process that image.";
         toast(err.message || "Could not load that image.");
+      } finally {
+        fUpBtn.disabled = false;
       }
     });
   }
@@ -1159,18 +1714,35 @@ function renderForm() {
       $("hoursTimeWrap").style.display = hm.value === "closed" ? "none" : "flex";
     });
   }
-  const slotSel = $("fSlot");
-  if (slotSel) {
-    slotSel.addEventListener("change", () => {
-      const slot = TEXT_SLOTS.find(s => s.key === slotSel.value);
-      if (!slot) return;
-      $("fSlotHint").textContent = slot.isImage
-        ? "Paste a shared Google Drive image link (Anyone with the link → Viewer)."
-        : `Currently says: “${slot.sample}”`;
-      $("fTextWrap").style.display = slot.isImage ? "none" : "flex";
-      $("fDetails").required = !slot.isImage;
-      $("fTextImgWrap").style.display = slot.isImage ? "flex" : "none";
-      $("fImage").required = Boolean(slot.isImage);
+  if ($("slotGrid")) {
+    renderTextSlotPicker();
+    updateSelectedSlotEditor(true);
+    $("slotSearch").addEventListener("input", () => {
+      textSlotSearch = $("slotSearch").value;
+      renderTextSlotPicker();
+    });
+    $("slotFilterPills").addEventListener("click", e => {
+      const p = e.target.closest("[data-text-group]");
+      if (!p) return;
+      activeTextGroup = p.dataset.textGroup;
+      renderTextSlotPicker();
+    });
+    $("slotTypePills").addEventListener("click", e => {
+      const tp = e.target.closest("[data-text-type]");
+      if (!tp) return;
+      activeTextType = tp.dataset.textType;
+      renderTextSlotPicker();
+    });
+    $("slotGrid").addEventListener("click", e => {
+      const card = e.target.closest("[data-pick-slot]");
+      if (!card) return;
+      selectedTextSlotKey = card.dataset.pickSlot;
+      renderTextSlotPicker();
+      updateSelectedSlotEditor(true);
+      $("slotEditorBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    $("fDetails").addEventListener("input", () => {
+      if ($("baAfter")) $("baAfter").textContent = $("fDetails").value.trim() || "(empty)";
     });
   }
 }
@@ -1194,6 +1766,7 @@ $("updateForm").addEventListener("submit", e => {
     const title = $("fTitle").value.trim();
     if (formUploadedDataUrl) {
       pendingPhotoEdits[photoKey(cat, title)] = formUploadedDataUrl;
+      if (formUploadedOrigUrl) originalUploadCache[photoKey(cat, title)] = formUploadedOrigUrl;
       renderPhotoManager();
       updateBuilderPhotoStatus();
     }
@@ -1202,6 +1775,7 @@ $("updateForm").addEventListener("submit", e => {
     const [name, cat] = $("fPickDrink").value.split("||");
     if (formUploadedDataUrl) {
       pendingPhotoEdits[photoKey(cat, name)] = formUploadedDataUrl;
+      if (formUploadedOrigUrl) originalUploadCache[photoKey(cat, name)] = formUploadedOrigUrl;
       renderPhotoManager();
       updateBuilderPhotoStatus();
     }
@@ -1210,7 +1784,9 @@ $("updateForm").addEventListener("submit", e => {
     const [name, cat] = $("fPickDrink").value.split("||");
     if (formUploadedDataUrl) {
       pendingPhotoEdits[photoKey(cat, name)] = formUploadedDataUrl;
+      if (formUploadedOrigUrl) originalUploadCache[photoKey(cat, name)] = formUploadedOrigUrl;
       formUploadedDataUrl = "";
+      formUploadedOrigUrl = "";
       renderPhotoManager();
       updateBuilderPhotoStatus();
       renderForm();
@@ -1224,13 +1800,23 @@ $("updateForm").addEventListener("submit", e => {
     const [name, cat] = $("fPickDrink").value.split("||");
     row = [mode, name, cat, "", "", "", ""];
   } else if (mode === "announcement") {
-    row = ["announcement", $("fTitle").value.trim(), $("fDetails").value.trim(), "", $("fImage").value.trim(), "", ""];
+    const imgVal = formUploadedDataUrl || $("fImage").value.trim();
+    formUploadedDataUrl = "";
+    formUploadedOrigUrl = "";
+    row = ["announcement", $("fTitle").value.trim(), $("fDetails").value.trim(), "", imgVal, "", ""];
   } else if (mode === "spotlight") {
-    row = ["spotlight", $("fTitle").value.trim(), $("fDetails").value.trim(), String(Number($("fPrice").value)), $("fImage").value.trim(), $("fTag").value, $("fStatus").value];
+    const imgVal = formUploadedDataUrl || $("fImage").value.trim();
+    formUploadedDataUrl = "";
+    formUploadedOrigUrl = "";
+    row = ["spotlight", $("fTitle").value.trim(), $("fDetails").value.trim(), String(Number($("fPrice").value)), imgVal, $("fTag").value, $("fStatus").value];
   } else if (mode === "text") {
     const slot = TEXT_SLOTS.find(s => s.key === $("fSlot").value);
     if (slot && slot.isImage) {
-      row = ["text", slot.key, "", "", $("fImage").value.trim(), "", ""];
+      const imgVal = formUploadedDataUrl || $("fImage").value.trim();
+      if (!imgVal) return toast("Upload a photo or paste an image link first.");
+      formUploadedDataUrl = "";
+      formUploadedOrigUrl = "";
+      row = ["text", slot.key, "", "", imgVal, "", ""];
     } else {
       row = ["text", $("fSlot").value, $("fDetails").value.trim(), "", "", "", ""];
     }
@@ -1259,12 +1845,12 @@ function renderQueue() {
     if (price) extras.push(`₱${price}`);
     if (tag) extras.push(`Tag: ${tag}`);
     if (status) extras.push(`Status: ${status}`);
-    if (image) extras.push("Has photo link");
-    const previewUrl = convertDriveUrl(image);
+    if (image) extras.push(image.startsWith("data:") ? "Uploaded photo ready" : "Has photo link");
+    const previewUrl = image && image.startsWith("data:") ? image : convertDriveUrl(image);
     return `<div class="queue-item">
       ${previewUrl ? `<img class="queue-thumb" src="${esc(previewUrl)}" alt="${esc(title)}">` : ""}
       <div class="queue-item-left">
-        <div><span class="badge ${esc(type)}">${esc(type)}</span><strong>${esc(title)}</strong></div>
+        <div><span class="badge ${esc(type)}">${esc(type)}</span><strong>${esc(type === "text" ? getSlotLabel(title) : title)}</strong></div>
         <p>${esc(extras.join(" · "))}</p>
       </div>
       <button class="btn btn-danger" type="button" data-del="${i}">Delete</button>
@@ -1318,19 +1904,39 @@ $("downloadCsvBtn").addEventListener("click", () => {
 
 // Shared index.html state (used by Tab 2 Item Photos & Tab 3 Connect Google Sheet)
 let loadedHtmlText = "";
+let loadedFileHandle = null; // FileSystemFileHandle (Chrome/Edge direct save without download)
 let basePhotos = {}; // photos parsed from loaded index.html
 let pendingPhotoEdits = {}; // map of `${cat}::${name}` -> new data URL / https URL / null (removed)
+let originalUploadCache = {}; // map of `${cat}::${name}` -> unedited data URL for quick revert
 let activePhotoCat = "All";
 let openUrlKey = "";
 let uploadTargetDrink = null;
+let bgModulePromise = null;
 
 function setupDropZone(zoneEl, fileInputEl) {
-  zoneEl.addEventListener("click", () => fileInputEl.click());
+  zoneEl.addEventListener("click", async () => {
+    if (window.showOpenFilePicker) {
+      try {
+        const [handle] = await window.showOpenFilePicker({
+          types: [{ description: "HTML file", accept: { "text/html": [".html", ".htm"] } }],
+          multiple: false
+        });
+        const file = await handle.getFile();
+        loadedFileHandle = handle;
+        readHtmlFile(file);
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    fileInputEl.click();
+  });
   zoneEl.addEventListener("dragover", e => { e.preventDefault(); zoneEl.classList.add("drag"); });
   zoneEl.addEventListener("dragleave", () => zoneEl.classList.remove("drag"));
   zoneEl.addEventListener("drop", e => {
     e.preventDefault();
     zoneEl.classList.remove("drag");
+    loadedFileHandle = null;
     if (e.dataTransfer.files[0]) readHtmlFile(e.dataTransfer.files[0]);
   });
 }
@@ -1369,6 +1975,17 @@ function readHtmlFile(file) {
         if (parsedPhotos && typeof parsedPhotos === "object") basePhotos = parsedPhotos;
       } catch (e) {}
     }
+    liveTextValues = {};
+    try {
+      const doc = new DOMParser().parseFromString(text, "text/html");
+      doc.querySelectorAll("[data-edit]").forEach(el => {
+        const k = el.getAttribute("data-edit");
+        const v = (el.textContent || "").replace(/\s+/g, " ").trim();
+        if (k && v) liveTextValues[k] = v;
+      });
+      const msgMatch = text.match(/let\s+messengerUrl\s*=\s*"([^"]+)"/);
+      if (msgMatch) liveTextValues.messenger_url = msgMatch[1];
+    } catch (e) {}
     const loadedLabel = `✓ Loaded: ${file.name} (${ALL_DRINKS.length} drinks · ${Object.keys(basePhotos).length} saved photos)`;
     dz.classList.add("ready");
     pdz.classList.add("ready");
@@ -1444,7 +2061,10 @@ function renderPhotoManager() {
     { id: "All", label: `All (${ALL_DRINKS.length})` },
     { id: "__missing__", label: `Missing Photo (${missingCount})` },
     { id: "__has__", label: `Has Photo (${withPhotoCount})` },
-    ...CATEGORIES.map(c => ({ id: c, label: c }))
+    ...CATEGORIES.map(c => {
+      const cCnt = ALL_DRINKS.filter(d => d.cat === c).length;
+      return { id: c, label: `${c} (${cCnt})` };
+    })
   ];
   $("photoFilterPills").innerHTML = pills.map(p =>
     `<button type="button" class="filter-pill${activePhotoCat === p.id ? " on" : ""}" data-photo-cat="${esc(p.id)}">${esc(p.label)}</button>`
@@ -1462,7 +2082,7 @@ function renderPhotoManager() {
   });
 
   $("photoEmpty").hidden = list.length > 0;
-  $("photoGrid").innerHTML = list.map(d => {
+  const renderPhotoCard = d => {
     const k = photoKey(d.cat, d.name);
     const isPending = Object.prototype.hasOwnProperty.call(pendingPhotoEdits, k);
     const pendingVal = pendingPhotoEdits[k];
@@ -1476,8 +2096,10 @@ function renderPhotoManager() {
     else if (effective) { chipClass = ""; chipText = base.startsWith("data:") ? "Saved Photo" : "Saved Link"; }
 
     const isUrlOpen = openUrlKey === k;
+    const canCutBg = Boolean(effective && effective.startsWith("data:"));
+    const hasOrig = Boolean(originalUploadCache[k] && effective && effective !== originalUploadCache[k]);
     return `<article class="photo-card${isPending ? " changed" : ""}">
-      <div class="photo-thumb-box">
+      <div class="photo-thumb-box${effective ? "" : " is-empty"}">
         <span class="photo-chip ${chipClass}">${chipText}</span>
         ${effective
           ? `<img src="${esc(effective)}" alt="${esc(d.name)}">`
@@ -1490,6 +2112,12 @@ function renderPhotoManager() {
       <div class="photo-card-actions">
         <button class="btn btn-dark" type="button" data-upload-key="${esc(k)}">📁 Upload</button>
         <button class="btn btn-outline" type="button" data-url-toggle="${esc(k)}">🔗 Link</button>
+        ${canCutBg
+          ? `<button class="btn btn-outline btn-cut" type="button" data-cut-bg="${esc(k)}" title="Remove background">✂</button>`
+          : ""}
+        ${hasOrig
+          ? `<button class="btn btn-outline btn-cut" type="button" data-restore-orig="${esc(k)}" title="Restore original photo">Orig</button>`
+          : ""}
         ${(effective || isPending)
           ? `<button class="btn btn-danger btn-icon-del" type="button" data-photo-del="${esc(k)}" title="${isPending ? "Revert change" : "Remove photo"}">${isPending ? "↩" : "🗑"}</button>`
           : ""}
@@ -1502,39 +2130,272 @@ function renderPhotoManager() {
         </div>
       </div>` : ""}
     </article>`;
+  };
+
+  const orderedCats = CATEGORIES.filter(c => list.some(d => d.cat === c));
+  $("photoGrid").innerHTML = orderedCats.map(c => {
+    const items = list.filter(d => d.cat === c);
+    const totalInCat = ALL_DRINKS.filter(d => d.cat === c);
+    const withInCat = totalInCat.filter(d => Boolean(getEffectivePhoto(d.cat, d.name))).length;
+    return `<div class="cat-section-head">
+      <span>${esc(c)}</span>
+      <small>${withInCat} / ${totalInCat.length} have photos</small>
+    </div>` + items.map(renderPhotoCard).join("");
   }).join("");
 }
 
-function compressImageFile(file) {
+// ===== Automatic Background Removal + Auto-Crop Pipeline =====
+function setBgProgress(text, kind = "") {
+  const el = $("bgProgress");
+  if (!el) return;
+  if (!text) { el.className = "bg-progress"; el.textContent = ""; return; }
+  el.className = "bg-progress show" + (kind ? " " + kind : "");
+  el.textContent = text;
+}
+
+if ($("bgMethodSelect")) {
+  $("bgMethodSelect").addEventListener("change", () => {
+    $("bgTolWrap").style.display = $("bgMethodSelect").value === "solid" ? "inline-flex" : "none";
+  });
+}
+if ($("bgTolSlider")) {
+  $("bgTolSlider").addEventListener("input", () => {
+    $("bgTolVal").textContent = $("bgTolSlider").value;
+  });
+}
+
+function loadImageElement(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("Unsupported or unreadable image."));
+    img.src = src;
+  });
+}
+
+function fileToDataUrl(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
     reader.onerror = () => reject(new Error("Could not read file."));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error("Unsupported image format."));
-      img.onload = () => {
-        const MAX = 720;
-        let w = img.naturalWidth || img.width;
-        let h = img.naturalHeight || img.height;
-        if (w > MAX || h > MAX) {
-          if (w >= h) { h = Math.round(h * MAX / w); w = MAX; }
-          else { w = Math.round(w * MAX / h); h = MAX; }
-        }
-        const canvas = document.createElement("canvas");
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#f4ece0";
-        ctx.fillRect(0, 0, w, h);
-        ctx.drawImage(img, 0, 0, w, h);
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
-        const kb = Math.round((dataUrl.length * 3 / 4) / 1024);
-        resolve({ dataUrl, kb });
-      };
-      img.src = String(reader.result);
-    };
     reader.readAsDataURL(file);
   });
+}
+
+function drawToCanvas(img, maxDim) {
+  let w = img.naturalWidth || img.width;
+  let h = img.naturalHeight || img.height;
+  if (w > maxDim || h > maxDim) {
+    if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+    else { w = Math.round(w * maxDim / h); h = maxDim; }
+  }
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, w);
+  c.height = Math.max(1, h);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c;
+}
+
+function canvasToBlob(canvas, type = "image/png", quality = 0.92) {
+  return new Promise(resolve => canvas.toBlob(resolve, type, quality));
+}
+
+function encodeTransparentCanvas(canvas, quality = 0.86) {
+  let url = canvas.toDataURL("image/webp", quality);
+  if (!url.startsWith("data:image/webp")) url = canvas.toDataURL("image/png");
+  return url;
+}
+
+function dataUrlKb(url) {
+  return Math.max(1, Math.round((url.length * 3 / 4) / 1024));
+}
+
+// Removes outer transparent margin and scales nicely to maxDim
+function finalizeCutoutCanvas(srcCanvas, maxDim = 560, autoCrop = true) {
+  const w = srcCanvas.width, h = srcCanvas.height;
+  let sx = 0, sy = 0, sw = w, sh = h;
+  if (autoCrop) {
+    const data = srcCanvas.getContext("2d").getImageData(0, 0, w, h).data;
+    let minX = w, minY = h, maxX = -1, maxY = -1;
+    for (let y = 0; y < h; y++) {
+      const rowOff = y * w * 4;
+      for (let x = 0; x < w; x++) {
+        if (data[rowOff + x * 4 + 3] > 18) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX >= minX && maxY >= minY) {
+      const bw = maxX - minX + 1;
+      const bh = maxY - minY + 1;
+      const pad = Math.round(Math.max(bw, bh) * 0.04);
+      sx = Math.max(0, minX - pad);
+      sy = Math.max(0, minY - pad);
+      sw = Math.min(w - sx, bw + pad * 2);
+      sh = Math.min(h - sy, bh + pad * 2);
+    }
+  }
+  let dw = sw, dh = sh;
+  if (dw > maxDim || dh > maxDim) {
+    if (dw >= dh) { dh = Math.round(dh * maxDim / dw); dw = maxDim; }
+    else { dw = Math.round(dw * maxDim / dh); dh = maxDim; }
+  }
+  const out = document.createElement("canvas");
+  out.width = Math.max(1, dw);
+  out.height = Math.max(1, dh);
+  out.getContext("2d").drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, out.width, out.height);
+  return out;
+}
+
+// Fast offline solid/plain background removal via border flood-fill + soft feathering
+function removeSolidBackgroundCanvas(srcCanvas, tolerance = 38) {
+  const w = srcCanvas.width, h = srcCanvas.height;
+  const ctx = srcCanvas.getContext("2d");
+  const imgData = ctx.getImageData(0, 0, w, h);
+  const d = imgData.data;
+
+  // Estimate dominant border background color using median of edge samples
+  const rs = [], gs = [], bs = [];
+  const step = Math.max(1, Math.floor(Math.max(w, h) / 60));
+  for (let x = 0; x < w; x += step) {
+    let i1 = x * 4, i2 = ((h - 1) * w + x) * 4;
+    if (d[i1 + 3] > 200) { rs.push(d[i1]); gs.push(d[i1 + 1]); bs.push(d[i1 + 2]); }
+    if (d[i2 + 3] > 200) { rs.push(d[i2]); gs.push(d[i2 + 1]); bs.push(d[i2 + 2]); }
+  }
+  for (let y = 0; y < h; y += step) {
+    let i1 = y * w * 4, i2 = (y * w + (w - 1)) * 4;
+    if (d[i1 + 3] > 200) { rs.push(d[i1]); gs.push(d[i1 + 1]); bs.push(d[i1 + 2]); }
+    if (d[i2 + 3] > 200) { rs.push(d[i2]); gs.push(d[i2 + 1]); bs.push(d[i2 + 2]); }
+  }
+  const med = arr => {
+    if (!arr.length) return 255;
+    arr.sort((a, b) => a - b);
+    return arr[arr.length >> 1];
+  };
+  const bgR = med(rs), bgG = med(gs), bgB = med(bs);
+
+  const dist = (idx, r, g, b) => {
+    const dr = d[idx] - r, dg = d[idx + 1] - g, db = d[idx + 2] - b;
+    return Math.sqrt(0.299 * dr * dr + 0.587 * dg * dg + 0.114 * db * db);
+  };
+
+  const hard = tolerance;
+  const soft = tolerance + 22;
+  const visited = new Uint8Array(w * h);
+  const queue = new Int32Array(w * h);
+  let head = 0, tail = 0;
+
+  const tryPush = p => {
+    if (visited[p]) return;
+    const idx = p * 4;
+    if (d[idx + 3] === 0 || dist(idx, bgR, bgG, bgB) <= soft) {
+      visited[p] = 1;
+      queue[tail++] = p;
+    }
+  };
+
+  for (let x = 0; x < w; x++) { tryPush(x); tryPush((h - 1) * w + x); }
+  for (let y = 0; y < h; y++) { tryPush(y * w); tryPush(y * w + (w - 1)); }
+
+  while (head < tail) {
+    const p = queue[head++];
+    const idx = p * 4;
+    const dd = dist(idx, bgR, bgG, bgB);
+    if (dd <= hard) {
+      d[idx + 3] = 0;
+    } else if (dd <= soft) {
+      const alphaScale = (dd - hard) / (soft - hard);
+      d[idx + 3] = Math.round(d[idx + 3] * alphaScale * alphaScale);
+    }
+    const x = p % w, y = (p - x) / w;
+    if (x > 0) tryPush(p - 1);
+    if (x < w - 1) tryPush(p + 1);
+    if (y > 0) tryPush(p - w);
+    if (y < h - 1) tryPush(p + w);
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+  return srcCanvas;
+}
+
+async function loadAiBgModule() {
+  if (!bgModulePromise) {
+    bgModulePromise = import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1/+esm").catch(err => {
+      bgModulePromise = null;
+      throw err;
+    });
+  }
+  return bgModulePromise;
+}
+
+async function processUploadedImage(fileOrDataUrl, onProgress, forceRemoveBg = false, forceKeepBg = false) {
+  const report = msg => {
+    if (onProgress) onProgress(msg);
+    setBgProgress(msg);
+  };
+  const shouldRemoveBg = !forceKeepBg && (forceRemoveBg || ($("autoBgToggle") ? $("autoBgToggle").checked : true));
+  const method = $("bgMethodSelect") ? $("bgMethodSelect").value : "ai";
+  const tol = $("bgTolSlider") ? Number($("bgTolSlider").value) : 38;
+  const autoCrop = $("autoCropToggle") ? $("autoCropToggle").checked : true;
+
+  const rawDataUrl = typeof fileOrDataUrl === "string" ? fileOrDataUrl : await fileToDataUrl(fileOrDataUrl);
+  const img = await loadImageElement(rawDataUrl);
+
+  // Keep a small original JPEG/WebP backup in memory for quick revert
+  const origCanvas = drawToCanvas(img, 720);
+  const origDataUrl = origCanvas.toDataURL("image/jpeg", 0.84);
+
+  if (!shouldRemoveBg) {
+    setBgProgress("");
+    return { dataUrl: origDataUrl, origDataUrl, kb: dataUrlKb(origDataUrl), bgRemoved: false, methodLabel: "Original" };
+  }
+
+  // Try AI cutout first when selected, automatically falling back to fast solid-BG removal
+  if (method === "ai") {
+    try {
+      report("Loading AI background remover (first time downloads model once)…");
+      const mod = await loadAiBgModule();
+      const inputCanvas = drawToCanvas(img, 960);
+      const inputBlob = await canvasToBlob(inputCanvas, "image/png", 0.92);
+      const resultBlob = await mod.removeBackground(inputBlob, {
+        progress: (key, current, total) => {
+          if (total > 0) {
+            const pct = Math.min(100, Math.round((current / total) * 100));
+            const label = String(key || "").includes("fetch") ? "Downloading AI model" : "Removing background";
+            report(`${label}… ${pct}%`);
+          }
+        }
+      });
+      const resUrl = URL.createObjectURL(resultBlob);
+      try {
+        const cutImg = await loadImageElement(resUrl);
+        const cutCanvas = drawToCanvas(cutImg, 960);
+        const finalCanvas = finalizeCutoutCanvas(cutCanvas, 560, autoCrop);
+        const dataUrl = encodeTransparentCanvas(finalCanvas, 0.86);
+        const kb = dataUrlKb(dataUrl);
+        setBgProgress(`✓ Background removed (AI Cutout) · ${kb} KB transparent`, "ok");
+        return { dataUrl, origDataUrl, kb, bgRemoved: true, methodLabel: "AI Cutout" };
+      } finally {
+        URL.revokeObjectURL(resUrl);
+      }
+    } catch (err) {
+      console.warn("AI background removal unavailable, falling back to solid-BG mode:", err);
+      report("AI model unavailable offline — using Fast Solid-BG removal…");
+    }
+  }
+
+  // Fast offline solid/plain background remover
+  const workCanvas = drawToCanvas(img, 760);
+  removeSolidBackgroundCanvas(workCanvas, tol);
+  const finalCanvas = finalizeCutoutCanvas(workCanvas, 560, autoCrop);
+  const dataUrl = encodeTransparentCanvas(finalCanvas, 0.86);
+  const kb = dataUrlKb(dataUrl);
+  const fallbackNote = method === "ai" ? " (offline fallback — adjust Fast Solid-BG if needed)" : "";
+  setBgProgress(`✓ Background removed (Solid-BG)${fallbackNote} · ${kb} KB`, "ok");
+  return { dataUrl, origDataUrl, kb, bgRemoved: true, methodLabel: "Solid-BG" };
 }
 
 $("photoSearchInput").addEventListener("input", renderPhotoManager);
@@ -1572,6 +2433,38 @@ $("photoGrid").addEventListener("click", e => {
     toast(`Link set for ${name}!`);
     return;
   }
+  const cut = e.target.closest("[data-cut-bg]");
+  if (cut) {
+    const k = cut.dataset.cutBg;
+    const sep = k.indexOf("::");
+    const cat = k.slice(0, sep), name = k.slice(sep + 2);
+    const src = originalUploadCache[k] || getEffectivePhoto(cat, name);
+    if (!src || !src.startsWith("data:")) {
+      return toast("Upload a photo file first to remove its background.");
+    }
+    cut.disabled = true;
+    processUploadedImage(src, null, true).then(res => {
+      if (!originalUploadCache[k]) originalUploadCache[k] = src;
+      pendingPhotoEdits[k] = res.dataUrl;
+      renderPhotoManager();
+      toast(`Background removed for ${name} (${res.kb} KB)!`);
+    }).catch(err => {
+      setBgProgress(err.message || "Could not remove background.", "err");
+      toast(err.message || "Could not remove background.");
+    });
+    return;
+  }
+  const origBtn = e.target.closest("[data-restore-orig]");
+  if (origBtn) {
+    const k = origBtn.dataset.restoreOrig;
+    if (originalUploadCache[k]) {
+      pendingPhotoEdits[k] = originalUploadCache[k];
+      renderPhotoManager();
+      const name = k.slice(k.indexOf("::") + 2);
+      toast(`Restored original photo for ${name}`);
+    }
+    return;
+  }
   const del = e.target.closest("[data-photo-del]");
   if (del) {
     const k = del.dataset.photoDel;
@@ -1601,14 +2494,16 @@ $("itemPhotoFileInput").addEventListener("change", async () => {
   if (!file || !uploadTargetDrink) return;
   const k = uploadTargetDrink;
   uploadTargetDrink = null;
+  const name = k.slice(k.indexOf("::") + 2);
   try {
-    const { dataUrl, kb } = await compressImageFile(file);
-    pendingPhotoEdits[k] = dataUrl;
+    const res = await processUploadedImage(file);
+    if (res.origDataUrl) originalUploadCache[k] = res.origDataUrl;
+    pendingPhotoEdits[k] = res.dataUrl;
     openUrlKey = "";
     renderPhotoManager();
-    const name = k.slice(k.indexOf("::") + 2);
-    toast(`Added photo for ${name} (${kb} KB)!`);
+    toast(res.bgRemoved ? `No-BG photo ready for ${name} (${res.kb} KB)!` : `Added photo for ${name} (${res.kb} KB)!`);
   } catch (err) {
+    setBgProgress(err.message || "Could not process that image.", "err");
     toast(err.message || "Could not load that image.");
   }
 });
@@ -1626,35 +2521,372 @@ function updateBuilderPhotoStatus() {
   el.innerHTML = `<strong>${count} uploaded photo change${count === 1 ? "" : "s"} ready!</strong> No Google Drive needed — go to <strong>2. Item Photos</strong> to review and click <strong>Download Updated index.html</strong>.`;
 }
 
-function downloadUpdatedPhotosHtml() {
-  if (!loadedHtmlText) {
-    showStatus($("photoStatus"), "warn", "Please load your current <strong>index.html</strong> file above first, then click Download again. Your selected photos are still ready!");
-    $("photoDropZone").scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
-  }
-  const updated = applyPhotosToHtml(loadedHtmlText);
-  if (!updated) {
-    showStatus($("photoStatus"), "err", "Could not find <code>const photos = { ... };</code> inside that file. Make sure you loaded Manna Cafe's <strong>index.html</strong>.");
-    return;
-  }
-  const savedCount = Object.keys(pendingPhotoEdits).length;
-  loadedHtmlText = updated;
-  basePhotos = buildUpdatedPhotosObject();
-  pendingPhotoEdits = {};
-  renderPhotoManager();
+// ===== Direct Local Save, GitHub Live Publish & Auto-Open Webpage =====
+const GH_STORE_KEY = "mannaAdminGhCfg";
+const GH_TOKEN_KEY = "mannaAdminGhToken";
 
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  const CHUNK = 0x8000;
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(binary);
+}
+
+function base64ToUtf8(b64) {
+  const binary = atob(b64.replace(/\s+/g, ""));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new TextDecoder("utf-8").decode(bytes);
+}
+
+function getGhConfig() {
+  return {
+    repo: ($("ghRepoInput")?.value || "JustineBautista/MannaCafe").trim(),
+    branch: ($("ghBranchInput")?.value || "master").trim(),
+    liveUrl: ($("ghLiveUrlInput")?.value || "https://justinebautista.github.io/MannaCafe/").trim(),
+    token: ($("ghTokenInput")?.value || "").trim(),
+    remember: Boolean($("ghRememberToken")?.checked)
+  };
+}
+
+function refreshGhBadge() {
+  const badge = $("ghStatusBadge");
+  if (!badge) return;
+  const { token, repo } = getGhConfig();
+  if (token && /^[\w.-]+\/[\w.-]+$/.test(repo)) {
+    badge.className = "publish-pill ready";
+    badge.textContent = "✓ Ready to publish live";
+  } else {
+    badge.className = "publish-pill";
+    badge.textContent = "Token needed";
+  }
+}
+
+function loadGhSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(GH_STORE_KEY) || "{}");
+    if (saved.repo) $("ghRepoInput").value = saved.repo;
+    if (saved.branch) $("ghBranchInput").value = saved.branch;
+    if (saved.liveUrl) $("ghLiveUrlInput").value = saved.liveUrl;
+    const tok = localStorage.getItem(GH_TOKEN_KEY) || "";
+    if (tok) $("ghTokenInput").value = tok;
+  } catch (e) {}
+  refreshGhBadge();
+}
+
+function saveGhSettings(showToastMsg = true) {
+  const cfg = getGhConfig();
+  try {
+    localStorage.setItem(GH_STORE_KEY, JSON.stringify({
+      repo: cfg.repo, branch: cfg.branch, liveUrl: cfg.liveUrl
+    }));
+    if (cfg.remember && cfg.token) localStorage.setItem(GH_TOKEN_KEY, cfg.token);
+    else if (!cfg.remember) localStorage.removeItem(GH_TOKEN_KEY);
+  } catch (e) {}
+  refreshGhBadge();
+  if (showToastMsg) toast("Publish settings saved!");
+}
+
+function openWebpageAfterUpdate(url) {
+  if ($("autoOpenSiteToggle") && !$("autoOpenSiteToggle").checked) return;
+  const sep = url.includes("?") ? "&" : "?";
+  try { window.open(`${url}${sep}v=${Date.now()}`, "_blank", "noopener"); } catch (e) {}
+}
+
+async function saveHtmlTextLocally(updated, statusEl, summaryMsg, openUrl = "index.html") {
+  // Prefer overwriting the loaded file directly (Chrome/Edge File System Access API)
+  if (loadedFileHandle && loadedFileHandle.createWritable) {
+    try {
+      const writable = await loadedFileHandle.createWritable();
+      await writable.write(updated);
+      await writable.close();
+      showStatus(statusEl, "ok", `✓ Saved directly into <strong>index.html</strong> (${summaryMsg})! <a href="${esc(openUrl)}" target="_blank" style="color:inherit;font-weight:800;text-decoration:underline;margin-left:6px;">Open Webpage ↗</a>`);
+      toast("Saved directly to index.html!");
+      openWebpageAfterUpdate(openUrl);
+      return true;
+    } catch (err) {
+      console.warn("Direct file write failed, falling back to download:", err);
+    }
+  }
   const blob = new Blob([updated], { type: "text/html;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "index.html";
   a.click();
   URL.revokeObjectURL(a.href);
-  showStatus($("photoStatus"), "ok", `✓ Downloaded updated <strong>index.html</strong> with ${savedCount ? savedCount + " new photo change(s)" : "your current photos"}! Replace your old index.html with this file.`);
+  showStatus(statusEl, "ok", `✓ Downloaded updated <strong>index.html</strong> (${summaryMsg})! Replace your old file, then <a href="${esc(openUrl)}" target="_blank" style="color:inherit;font-weight:800;text-decoration:underline;">Open Webpage ↗</a>.`);
   toast("Downloaded updated index.html!");
+  openWebpageAfterUpdate(openUrl);
+  return true;
 }
 
-$("downloadPhotosHtmlBtn").addEventListener("click", downloadUpdatedPhotosHtml);
-$("saveBarDownloadBtn").addEventListener("click", downloadUpdatedPhotosHtml);
+function applyAllUpdatesToHtml(html, queueRows = [], photoEdits = {}, overrideSheetUrl = null) {
+  let updated = html;
+  const menuLit = findObjectLiteral(updated, "menu");
+  const photosLit = findObjectLiteral(updated, "photos");
+  const embLit = findArrayLiteral(updated, "EMBEDDED_UPDATES");
+
+  let menuObj = menuLit ? JSON.parse(menuLit.text) : null;
+  let photosObj = photosLit ? JSON.parse(photosLit.text) : null;
+  let embArr = embLit ? JSON.parse(embLit.text) : [];
+  let appliedCount = 0;
+
+  const normalizeTag = raw => {
+    const t = String(raw || "").trim().toLowerCase();
+    if (!t) return null;
+    if (["b", "best", "best seller", "bestseller"].includes(t)) return "B";
+    if (["m", "must", "must try", "must-try", "musttry"].includes(t)) return "M";
+    if (["none", "clear", "-", "no"].includes(t)) return "";
+    return null;
+  };
+
+  // 1. Apply Tab 2 pending photo edits directly into `photos`
+  if (photosObj && photoEdits && Object.keys(photoEdits).length > 0) {
+    for (const [k, val] of Object.entries(photoEdits)) {
+      const sep = k.indexOf("::");
+      const name = sep >= 0 ? k.slice(sep + 2) : k;
+      if (val === null) {
+        delete photosObj[k];
+        if (countDrinksWithSameName(name) <= 1 && Object.prototype.hasOwnProperty.call(photosObj, name)) {
+          delete photosObj[name];
+        }
+      } else if (val) {
+        photosObj[k] = val;
+      }
+      appliedCount++;
+    }
+  }
+
+  // 2. Apply every Tab 1 queue update
+  for (const r of (queueRows || [])) {
+    const [typeRaw, titleRaw, detailsRaw, priceRaw, imageRaw, colFRaw, colGRaw] = r;
+    const kind = String(typeRaw || "").trim().toLowerCase();
+    const title = String(titleRaw || "").trim();
+    const details = String(detailsRaw || "").trim();
+    const priceNum = Number(String(priceRaw || "").replace(/[₱,]/g, "").trim());
+    const image = imageRaw && imageRaw.startsWith("data:") ? imageRaw : convertDriveUrl(imageRaw || "");
+    const colF = String(colFRaw || "").trim();
+    const colG = String(colGRaw || "").trim().toLowerCase();
+    if (!kind || (!title && kind !== "hours")) continue;
+
+    if (kind === "menu" && menuObj) {
+      const targetCat = Object.keys(menuObj).find(c => c.toLowerCase() === details.toLowerCase()) || details || "New";
+      if (!menuObj[targetCat]) menuObj[targetCat] = [];
+      const items = menuObj[targetCat];
+      const idx = items.findIndex(it => it.split("|")[0].toLowerCase() === title.toLowerCase());
+      const parsedTag = normalizeTag(colF);
+      if (idx >= 0) {
+        const parts = items[idx].split("|");
+        const nextPrice = priceNum > 0 ? Math.round(priceNum) : Number(parts[1]);
+        const nextTag = parsedTag === null ? (parts[2] || "") : parsedTag;
+        items[idx] = `${parts[0]}|${nextPrice}${nextTag ? "|" + nextTag : ""}`;
+        if (image && photosObj) photosObj[photoKey(targetCat, parts[0])] = image;
+        appliedCount++;
+      } else if (priceNum > 0) {
+        const nextTag = parsedTag || "";
+        items.push(`${title}|${Math.round(priceNum)}${nextTag ? "|" + nextTag : ""}`);
+        if (image && photosObj) photosObj[photoKey(targetCat, title)] = image;
+        appliedCount++;
+      }
+      if (colG === "soldout" || colG === "sold out") {
+        embArr = embArr.filter(x => !(["soldout", "available"].includes((x[0] || "").toLowerCase()) && (x[1] || "").toLowerCase() === title.toLowerCase() && ((x[2] || "").toLowerCase() === targetCat.toLowerCase() || !x[2])));
+        embArr.push(["soldout", title, targetCat, "", "", "", ""]);
+      }
+    } else if (kind === "remove" && menuObj) {
+      for (const cat of Object.keys(menuObj)) {
+        if (details && cat.toLowerCase() !== details.toLowerCase()) continue;
+        menuObj[cat] = menuObj[cat].filter(it => it.split("|")[0].toLowerCase() !== title.toLowerCase());
+      }
+      embArr = embArr.filter(x => !(["soldout", "available"].includes((x[0] || "").toLowerCase()) && (x[1] || "").toLowerCase() === title.toLowerCase() && (!details || (x[2] || "").toLowerCase() === details.toLowerCase())));
+      appliedCount++;
+    } else if ((kind === "image" || kind === "photo") && photosObj && image) {
+      photosObj[details ? photoKey(details, title) : title] = image;
+      appliedCount++;
+    } else if (kind === "soldout" || kind === "available") {
+      embArr = embArr.filter(x => !(["soldout", "available"].includes((x[0] || "").toLowerCase()) && (x[1] || "").toLowerCase() === title.toLowerCase() && ((x[2] || "").toLowerCase() === details.toLowerCase() || !details)));
+      if (kind === "soldout") embArr.push(["soldout", title, details, "", "", "", ""]);
+      appliedCount++;
+    } else if (kind === "text") {
+      embArr = embArr.filter(x => !((x[0] || "").toLowerCase() === "text" && (x[1] || "").toLowerCase() === title.toLowerCase()));
+      embArr.push(["text", title, details, "", image || "", "", ""]);
+      appliedCount++;
+    } else if (kind === "hours") {
+      embArr = embArr.filter(x => (x[0] || "").toLowerCase() !== "hours");
+      embArr.push(["hours", title, details, "", "", "", ""]);
+      appliedCount++;
+    } else if (kind === "spotlight") {
+      embArr = embArr.filter(x => (x[0] || "").toLowerCase() !== "spotlight");
+      embArr.push(["spotlight", title, details, priceNum > 0 ? String(Math.round(priceNum)) : "", image || "", colF, colG]);
+      appliedCount++;
+    } else if (kind === "announcement") {
+      embArr.push(["announcement", title, details, "", image || "", "", ""]);
+      appliedCount++;
+    }
+  }
+
+  // Write back in reverse offset order so earlier slices never shift indices
+  const replacements = [];
+  if (menuObj && menuLit) {
+    const lines = ["{"];
+    const cats = Object.entries(menuObj);
+    cats.forEach(([c, items], i) => {
+      lines.push(`  ${JSON.stringify(c)}: ${JSON.stringify(items)}${i < cats.length - 1 ? "," : ""}`);
+    });
+    lines.push("}");
+    replacements.push({ start: menuLit.start, end: menuLit.end, text: lines.join("\n") });
+  }
+  if (photosObj && photosLit) {
+    replacements.push({ start: photosLit.start, end: photosLit.end, text: formatPhotosJS(photosObj) });
+  }
+  if (embLit) {
+    replacements.push({ start: embLit.start, end: embLit.end, text: JSON.stringify(embArr, null, 2) });
+  }
+  replacements.sort((a, b) => b.start - a.start);
+  for (const rep of replacements) {
+    updated = updated.slice(0, rep.start) + rep.text + updated.slice(rep.end);
+  }
+
+  if (overrideSheetUrl !== null) {
+    const re = /const SHEET_URL = "[^"]*";/;
+    if (!re.test(updated)) return null;
+    updated = updated.replace(re, `const SHEET_URL = "${overrideSheetUrl}";`);
+    appliedCount++;
+  }
+
+  return { updated, menuObj, photosObj, embArr, appliedCount };
+}
+
+function syncLocalStateFromUpdated(res) {
+  if (!res) return;
+  loadedHtmlText = res.updated;
+  if (res.menuObj) rebuildMenuLists(res.menuObj);
+  if (res.photosObj) basePhotos = res.photosObj;
+  pendingPhotoEdits = {};
+  queue = [];
+  saveQueue();
+  renderForm();
+  renderPhotoManager();
+}
+
+async function publishToGitHub(statusEl, overrideSheetUrl = null) {
+  saveGhSettings(false);
+  const { repo, branch, liveUrl, token } = getGhConfig();
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) {
+    $("ghPublishBox").open = true;
+    return showStatus(statusEl, "err", "Enter your GitHub repo as <strong>owner/repo</strong> (for example <code>JustineBautista/MannaCafe</code>).");
+  }
+  if (!token) {
+    $("ghPublishBox").open = true;
+    $("ghTokenInput").focus();
+    return showStatus(statusEl, "warn", "Add your fine-grained GitHub token in <strong>2. Item Photos → Direct Live Publish Setup</strong> once, then click <strong>Publish Live</strong> again.");
+  }
+
+  const photoChanges = Object.keys(pendingPhotoEdits).length;
+  const queueChanges = queue.length;
+  if (!photoChanges && !queueChanges && overrideSheetUrl === null) {
+    return showStatus(statusEl, "warn", "No pending updates, menu changes, or photos to publish yet.");
+  }
+
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28"
+  };
+  const apiUrl = `https://api.github.com/repos/${repo}/contents/index.html`;
+
+  showStatus(statusEl, "warn", "Connecting to GitHub and fetching latest <strong>index.html</strong>…");
+  try {
+    const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+    if (!getRes.ok) {
+      const errJson = await getRes.json().catch(() => ({}));
+      throw new Error(errJson.message || `GitHub returned HTTP ${getRes.status}`);
+    }
+    const meta = await getRes.json();
+    const latestHtml = base64ToUtf8(meta.content || "");
+    const res = applyAllUpdatesToHtml(latestHtml, queue, pendingPhotoEdits, overrideSheetUrl);
+    if (!res) throw new Error("Could not patch index.html from GitHub.");
+
+    const msgParts = [];
+    if (queueChanges > 0) msgParts.push(`${queueChanges} site update(s)`);
+    if (photoChanges > 0) msgParts.push(`${photoChanges} photo(s)`);
+    if (overrideSheetUrl !== null) msgParts.push("Google Sheet URL");
+
+    showStatus(statusEl, "warn", "Uploading updated <strong>index.html</strong> straight to GitHub Pages…");
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers: { ...headers, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: `Manna Cafe Admin: publish ${msgParts.join(", ")}`,
+        content: utf8ToBase64(res.updated),
+        sha: meta.sha,
+        branch
+      })
+    });
+    if (!putRes.ok) {
+      const errJson = await putRes.json().catch(() => ({}));
+      throw new Error(errJson.message || `GitHub upload failed (HTTP ${putRes.status})`);
+    }
+
+    syncLocalStateFromUpdated(res);
+    if (overrideSheetUrl !== null) {
+      try { localStorage.setItem("mannaAdminSheetUrl", overrideSheetUrl); } catch (e) {}
+      $("checkUrlInput").value = overrideSheetUrl;
+    }
+
+    const targetUrl = /^https?:\/\//.test(liveUrl) ? liveUrl : `https://justinebautista.github.io/MannaCafe/`;
+    showStatus(statusEl, "ok", `🚀 Published live to <strong>${esc(repo)}</strong> (${esc(msgParts.join(", "))})! GitHub Pages updates in ~30–60s. <a href="${esc(targetUrl)}" target="_blank" style="color:inherit;font-weight:800;text-decoration:underline;margin-left:6px;">Open Live Webpage ↗</a>`);
+    toast("Published live! Opening webpage…");
+    openWebpageAfterUpdate(targetUrl);
+  } catch (err) {
+    showStatus(statusEl, "err", `Could not publish to GitHub: <strong>${esc(err.message || err)}</strong>. Check that your token has <strong>Contents: Read and write</strong> permission for <code>${esc(repo)}</code>.`);
+  }
+}
+
+$("ghSaveSettingsBtn").addEventListener("click", () => saveGhSettings(true));
+$("ghTokenInput").addEventListener("input", refreshGhBadge);
+$("ghRepoInput").addEventListener("input", refreshGhBadge);
+$("ghClearTokenBtn").addEventListener("click", () => {
+  $("ghTokenInput").value = "";
+  try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
+  refreshGhBadge();
+  toast("Saved token cleared");
+});
+loadGhSettings();
+
+async function saveAllLocally(statusEl, overrideSheetUrl = null) {
+  if (!loadedHtmlText) {
+    showStatus(statusEl, "warn", "Please load your current <strong>index.html</strong> in <strong>2. Item Photos</strong> first — or click <strong>🚀 Publish All Live</strong> to update GitHub directly!");
+    document.querySelector('[data-tab="photos"]').click();
+    $("photoDropZone").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  const photoChanges = Object.keys(pendingPhotoEdits).length;
+  const queueChanges = queue.length;
+  const res = applyAllUpdatesToHtml(loadedHtmlText, queue, pendingPhotoEdits, overrideSheetUrl);
+  if (!res) {
+    return showStatus(statusEl, "err", "Could not patch that file. Make sure you loaded Manna Cafe's <strong>index.html</strong>.");
+  }
+  syncLocalStateFromUpdated(res);
+  if (overrideSheetUrl !== null) {
+    try { localStorage.setItem("mannaAdminSheetUrl", overrideSheetUrl); } catch (e) {}
+    $("checkUrlInput").value = overrideSheetUrl;
+  }
+  const parts = [];
+  if (queueChanges) parts.push(`${queueChanges} update(s)`);
+  if (photoChanges) parts.push(`${photoChanges} photo(s)`);
+  if (overrideSheetUrl !== null) parts.push("Google Sheet URL");
+  await saveHtmlTextLocally(res.updated, statusEl, parts.join(", ") || "current site", "index.html");
+}
+
+$("downloadPhotosHtmlBtn").addEventListener("click", () => saveAllLocally($("photoStatus")));
+$("saveBarDownloadBtn").addEventListener("click", () => saveAllLocally($("photoStatus")));
+$("publishPhotosBtn").addEventListener("click", () => publishToGitHub($("photoStatus")));
+$("saveBarPublishBtn").addEventListener("click", () => publishToGitHub($("photoStatus")));
+$("publishAllBtn").addEventListener("click", () => publishToGitHub($("builderPublishStatus")));
+$("saveAllLocalBtn").addEventListener("click", () => saveAllLocally($("builderPublishStatus")));
 
 $("undoPhotosBtn").addEventListener("click", () => {
   pendingPhotoEdits = {};
@@ -1693,40 +2925,25 @@ function showStatus(el, kind, msg) {
   el.innerHTML = msg;
 }
 
-$("patchBtn").addEventListener("click", () => {
+$("patchPublishBtn").addEventListener("click", () => {
+  const url = $("sheetUrlInput").value.trim();
+  const st = $("patchStatus");
+  if (url && !/^https:\/\/[^\s"'<>`\\]+$/.test(url)) {
+    return showStatus(st, "err", "Please paste a valid link starting with <strong>https://</strong>.");
+  }
+  publishToGitHub(st, url);
+});
+
+$("patchBtn").addEventListener("click", async () => {
   const url = $("sheetUrlInput").value.trim();
   const st = $("patchStatus");
   if (url && !/^https:\/\/[^\s"'<>`\\]+$/.test(url)) {
     return showStatus(st, "err", "Please paste a valid link starting with <strong>https://</strong>.");
   }
   if (!loadedHtmlText) {
-    return showStatus(st, "warn", "Please pick your current <strong>index.html</strong> file first.");
+    return showStatus(st, "warn", "Please pick your current <strong>index.html</strong> file first — or click <strong>🚀 Publish Connected Site Live</strong>.");
   }
-  const re = /const SHEET_URL = "[^"]*";/;
-  if (!re.test(loadedHtmlText)) {
-    return showStatus(st, "err", "Could not find the Google Sheet setting inside that file. Make sure you chose Manna Cafe's <strong>index.html</strong>.");
-  }
-  let updated = loadedHtmlText.replace(re, `const SHEET_URL = "${url}";`);
-  if (Object.keys(pendingPhotoEdits).length > 0) {
-    const withPhotos = applyPhotosToHtml(updated);
-    if (withPhotos) {
-      updated = withPhotos;
-      basePhotos = buildUpdatedPhotosObject();
-      pendingPhotoEdits = {};
-      renderPhotoManager();
-    }
-  }
-  loadedHtmlText = updated;
-  try { localStorage.setItem("mannaAdminSheetUrl", url); } catch (e) {}
-  $("checkUrlInput").value = url;
-
-  const blob = new Blob([updated], { type: "text/html;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "index.html";
-  a.click();
-  URL.revokeObjectURL(a.href);
-  showStatus(st, "ok", "✓ Done! Your connected <strong>index.html</strong> has been downloaded. Upload or replace your old index.html with this new file.");
+  await saveAllLocally(st, url);
 });
 
 // TAB 3: Live Sheet Checker
@@ -1767,7 +2984,7 @@ $("checkBtn").addEventListener("click", async () => {
       const [type, title, details, price, img, tag, status] = row.map(x => (x || "").trim());
       const parts = [details, price ? `₱${price}` : "", tag ? `Tag: ${tag}` : "", status ? `Status: ${status}` : "", img ? "Photo linked" : ""].filter(Boolean);
       const thumb = convertDriveUrl(img);
-      return `<div class="queue-item">${thumb ? `<img class="queue-thumb" src="${esc(thumb)}" alt="${esc(title || "")}">` : ""}<div class="queue-item-left"><span class="badge ${esc((type || "").toLowerCase())}">${esc(type || "row")}</span><strong>${esc(title || "(no title)")}</strong><p>${esc(parts.join(" · "))}</p></div></div>`;
+      return `<div class="queue-item">${thumb ? `<img class="queue-thumb" src="${esc(thumb)}" alt="${esc(title || "")}">` : ""}<div class="queue-item-left"><span class="badge ${esc((type || "").toLowerCase())}">${esc(type || "row")}</span><strong>${esc((type || "").toLowerCase() === "text" ? getSlotLabel(title) : (title || "(no title)"))}</strong><p>${esc(parts.join(" · "))}</p></div></div>`;
     }).join("");
   } catch (err) {
     showStatus(st, "err", "Could not read that link. Make sure it is published via <strong>File → Share → Publish to web → CSV</strong> (and that you're connected to the internet).");
