@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Manna Cafe · Easy Website Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #17120e;
+    --roast: #5c341d;
+    --gold: #e7b55c;
+    --gold-bg: #fbf0d9;
+    --cream: #faf5ec;
+    --oat: #f2e8d8;
+    --paper: #fffdf9;
+    --forest: #2f4632;
+    --forest-bg: #e6efe6;
+    --berry: #8e2c3d;
+    --berry-bg: #f8e4e7;
+    --ink: #1f1712;
+    --muted: #6c5b4f;
+    --line: #e7dac6;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-pill: 999px;
+    --shadow: 0 10px 28px rgba(23, 18, 14, 0.08);
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-script: 'Caveat', cursive;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: 64px;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .top-bar {
+    background: var(--espresso);
+    color: var(--cream);
+    padding: 20px 18px;
+    border-bottom: 3px solid var(--gold);
+  }
+  .wrap { width: min(100% - 28px, 1020px); margin-inline: auto; }
+  .brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand-lockup { display: flex; align-items: baseline; gap: 12px; }
+  .brand-lockup .script { font-family: var(--font-script); font-size: 2.2rem; line-height: 1; color: var(--cream); }
+  .brand-lockup .tag {
+    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); background: rgba(231,181,92,0.14); padding: 5px 10px;
+    border-radius: var(--radius-pill); border: 1px solid rgba(231,181,92,0.35);
+  }
+  .top-sub { font-size: 0.88rem; color: rgba(250,245,236,0.78); margin-top: 6px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 20px;
+  }
+  .tab-btn {
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    color: var(--roast);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 11px 18px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.18s;
+  }
+  .tab-btn:hover { border-color: var(--gold); }
+  .tab-btn.on {
+    background: var(--espresso);
+    color: var(--gold);
+    border-color: var(--espresso);
+    box-shadow: var(--shadow);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.on { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .card h2 {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    color: var(--espresso);
+    margin-bottom: 6px;
+  }
+  .card .lead { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+
+  /* Action Picker Grid */
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .act-card {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: var(--cream);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+    transition: all 0.16s;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .act-card:hover { border-color: var(--roast); transform: translateY(-2px); }
+  .act-card.on {
+    background: var(--espresso);
+    color: var(--cream);
+    border-color: var(--espresso);
+  }
+  .act-card .ico { font-size: 1.25rem; }
+  .act-card strong { font-size: 0.9rem; }
+  .act-card small { font-size: 0.74rem; opacity: 0.74; }
+
+  /* Form */
+  .form-box {
+    background: var(--oat);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--roast);
+  }
+  .field small { font-size: 0.74rem; color: var(--muted); }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    font-size: 0.92rem;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--roast);
+    box-shadow: 0 0 0 3px rgba(231, 181, 92, 0.28);
+  }
+  .img-preview {
+    margin-top: 8px;
+    max-width: 180px;
+    max-height: 180px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    display: none;
+    background: #fff;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn {
+    border: 0;
+    border-radius: var(--radius-pill);
+    padding: 11px 20px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    transition: transform 0.16s, background-color 0.16s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-gold { background: linear-gradient(135deg, #efc470, #dc9e3b); color: var(--espresso); }
+  .btn-dark { background: var(--espresso); color: var(--cream); }
+  .btn-forest { background: var(--forest); color: #fff; }
+  .btn-outline { background: var(--paper); color: var(--roast); border: 1.5px solid var(--line); }
+  .btn-danger { background: var(--berry-bg); color: var(--berry); border: 1px solid #ecc6cc; padding: 6px 12px; font-size: 0.78rem; }
+  .btn-sm { padding: 8px 14px; font-size: 0.8rem; }
+
+  /* Queue List */
+  .queue-list { display: grid; gap: 10px; margin: 14px 0; }
+  .queue-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--cream);
+  }
+  .queue-item-left { min-width: 0; flex: 1; }
+  .badge {
+    display: inline-block;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    margin-right: 8px;
+  }
+  .badge.menu { background: #fff; color: var(--roast); border: 1px solid var(--line); }
+  .badge.soldout { background: var(--berry-bg); color: var(--berry); }
+  .badge.available { background: var(--forest-bg); color: var(--forest); }
+  .badge.announcement, .badge.spotlight { background: var(--gold-bg); color: #7a4a10; }
+  .badge.text { background: #efe8f6; color: #4c2d6e; }
+  .badge.hours { background: #e8eff5; color: #2b4660; }
+  .badge.remove { background: #eceae7; color: var(--muted); }
+  .queue-item strong { font-size: 0.94rem; }
+  .queue-item p { font-size: 0.8rem; color: var(--muted); margin-top: 2px; word-break: break-word; }
+
+  /* Steps */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .step-card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 18px;
+  }
+  .step-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--espresso); color: var(--gold);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+  .step-card h3 { font-size: 0.98rem; margin-bottom: 6px; }
+  .step-card p { font-size: 0.84rem; color: var(--muted); }
+
+  .drop-zone {
+    border: 2px dashed var(--line);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    text-align: center;
+    background: var(--cream);
+    cursor: pointer;
+    transition: border-color 0.16s, background-color 0.16s;
+  }
+  .drop-zone:hover, .drop-zone.drag { border-color: var(--gold); background: var(--gold-bg); }
+  .drop-zone.ready { border-color: var(--forest); background: var(--forest-bg); }
+
+  .status-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    font-size: 0.88rem;
+    display: none;
+  }
+  .status-box.ok { display: block; background: var(--forest-bg); color: var(--forest); border: 1px solid #bcd4bd; }
+  .status-box.warn { display: block; background: var(--gold-bg); color: #7a4a10; border: 1px solid #e7cb95; }
+  .status-box.err { display: block; background: var(--berry-bg); color: var(--berry); border: 1px solid #e5b8bf; }
+
+  .empty-box {
+    text-align: center;
+    padding: 26px;
+    border: 1.5px dashed var(--line);
+    border-radius: var(--radius-md);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--espresso);
+    color: var(--gold);
+    padding: 11px 22px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: 0.88rem;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s;
+    z-index: 99;
+    white-space: nowrap;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .help-note {
+    margin-top: 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    border-radius: 0 10px 10px 0;
+  }
+
+  @media (max-width: 720px) {
+    .form-grid, .steps-grid { grid-template-columns: 1fr; }
+    .action-grid { grid-template-columns: repeat(2, 1fr); }
+    .card { padding: 18px; }
+    .queue-item { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="wrap">
+    <div class="brand-row">
+      <div class="brand-lockup">
+        <span class="script">Manna Cafe</span>
+        <span class="tag">Easy Website Manager</span>
+      </div>
+      <a class="btn btn-gold btn-sm" href="index.html" target="_blank">View Website ↗</a>
+    </div>
+    <p class="top-sub">No coding needed. Pick what you want to change, copy to your Google Sheet, and your website updates automatically.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Manager sections">
+    <button class="tab-btn on" type="button" data-tab="builder">1. Make Updates</button>
+    <button class="tab-btn" type="button" data-tab="connect">2. Connect Google Sheet</button>
+    <button class="tab-btn" type="button" data-tab="checker">3. Test My Live Sheet</button>
+  </nav>
+
+  <!-- TAB 1: VISUAL UPDATE BUILDER -->
+  <section class="tab-panel on" id="tab-builder">
+    <div class="card">
+      <h2>What would you like to update today?</h2>
+      <p class="lead">Tap an action below, fill in the simple fields, and click <strong>Add to Update List</strong>.</p>
+
+      <div class="action-grid" id="actionGrid">
+        <button class="act-card on" type="button" data-mode="new">
+          <span class="ico">➕</span><strong>Add New Drink</strong><small>New flavor or category</small>
+        </button>
+        <button class="act-card" type="button" data-mode="price">
+          <span class="ico">💲</span><strong>Update Price / Badge</strong><small>Edit an existing drink</small>
+        </button>
+        <button class="act-card" type="button" data-mode="soldout">
+          <span class="ico">🚫</span><strong>Mark Sold Out</strong><small>Greys out on the menu</small>
+        </button>
+        <button class="act-card" type="button" data-mode="available">
+          <span class="ico">✅</span><strong>Back in Stock</strong><small>Turn ordering back on</small>
+        </button>
+        <button class="act-card" type="button" data-mode="announcement">
+          <span class="ico">📢</span><strong>Announcement</strong><small>Promo or notice banner</small>
+        </button>
+        <button class="act-card" type="button" data-mode="spotlight">
+          <span class="ico">⭐</span><strong>Spotlight Drink</strong><small>Featured hero drink</small>
+        </button>
+        <button class="act-card" type="button" data-mode="hours">
+          <span class="ico">🕛</span><strong>Change Hours</strong><small>Holiday hours or closed</small>
+        </button>
+        <button class="act-card" type="button" data-mode="text">
+          <span class="ico">✏️</span><strong>Edit Website Text</strong><small>Tagline, story, address, photos</small>
+        </button>
+        <button class="act-card" type="button" data-mode="remove">
+          <span class="ico">🗑️</span><strong>Remove Drink</strong><small>Hide from the menu</small>
+        </button>
+      </div>
+
+      <form class="form-box" id="updateForm">
+        <div class="form-grid" id="formFields"></div>
+        <div class="btn-row">
+          <button class="btn btn-dark" type="submit">Add to Update List</button>
+          <button class="btn btn-outline btn-sm" type="button" id="resetFormBtn">Reset Fields</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;">
+        <h2 style="margin:0;">Your Ready Updates (<span id="qCount">0</span>)</h2>
+        <button class="btn btn-danger" type="button" id="clearQueueBtn">Clear List</button>
+      </div>
+      <p class="lead">Click <strong>Copy for Google Sheets</strong>, then open your Google Sheet, click the next empty row in <strong>Column A</strong>, and press <strong>Ctrl + V</strong> (or Paste).</p>
+
+      <div id="queueBox"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-gold" type="button" id="copySheetBtn">📋 Copy for Google Sheets</button>
+        <button class="btn btn-forest" type="button" id="downloadCsvBtn">⬇ Download as CSV</button>
+      </div>
+
+      <div class="help-note">
+        <strong>Tip for photos:</strong> Upload any drink photo or poster to Google Drive → Right-click → <strong>Share</strong> → <strong>Anyone with the link (Viewer)</strong> → Copy link and paste it in the Photo box.
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: EASY ONE-TIME GOOGLE SHEET CONNECTOR -->
+  <section class="tab-panel" id="tab-connect">
+    <div class="card">
+      <h2>Connect Your Google Sheet (One Time Only)</h2>
+      <p class="lead">No coding or terminal needed. Follow these 3 quick steps and download your ready-to-upload <strong>index.html</strong>.</p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Open Google Sheets</h3>
+          <p>Upload <strong>Manna-Cafe-Website-Manager.xlsx</strong> to Google Drive and open it in Google Sheets. Keep <strong>Updates</strong> as the first tab.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Publish as CSV</h3>
+          <p>Click <strong>File → Share → Publish to web</strong>. Pick <strong>Updates</strong> + <strong>Comma-separated values (.csv)</strong>, click <strong>Publish</strong>, and copy the link.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Save Into index.html</h3>
+          <p>Select your <strong>index.html</strong> below, paste the link, and download your updated website file. Replace your old one — done!</p>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <div class="field" style="margin-bottom:16px;">
+          <label for="sheetUrlInput">Step A — Paste your published Google Sheet CSV link</label>
+          <input id="sheetUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+        </div>
+
+        <div class="field" style="margin-bottom:14px;">
+          <label>Step B — Choose your current <code>index.html</code> file</label>
+          <div class="drop-zone" id="dropZone">
+            <input type="file" id="htmlFileInput" accept=".html,.htm" hidden>
+            <strong id="dropLabel">Click here to choose index.html (or drag &amp; drop it)</strong>
+            <p style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Your file stays 100% on your computer — nothing is uploaded anywhere.</p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-gold" type="button" id="patchBtn">⬇ Download Connected index.html</button>
+        </div>
+        <div class="status-box" id="patchStatus"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: LIVE SHEET TESTER -->
+  <section class="tab-panel" id="tab-checker">
+    <div class="card">
+      <h2>Test My Live Google Sheet</h2>
+      <p class="lead">Check if your published Google Sheet CSV link is working and preview what visitors will see on your site.</p>
+
+      <div class="form-box">
+        <div class="field">
+          <label for="checkUrlInput">Published Google Sheet CSV link</label>
+          <input id="checkUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-dark" type="button" id="checkBtn">Check My Sheet Now</button>
+        </div>
+        <div class="status-box" id="checkStatus"></div>
+        <div id="checkResults" class="queue-list" style="margin-top:16px;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const LIVE_MENU = {
+  "Hot Coffee": ["Vanilla Mocha|69","Caramel Latte|69","Hazelnut White Mocha|69","Caramel Macchiato|69","Salted Caramel Latte|69","Salted Spanish Latte|69|B","Americano|69","Matcha Latte|69","Hot Chocolate|69"],
+  "Iced Coffee": ["Oreo Latte|89|M","Vanilla Mocha|89","Caramel Latte|89","Caramel Macchiato|89","Hazelnut White Mocha|89","Salted Spanish Latte|89|B","Salted Caramel Latte|89","Cheesecake Latte|89|M","Americano|89"],
+  "Coffee Frappe": ["Mocha Frappe|99","Caramel Frappe|99|M","Mocha Chip Frappe|99|B","White Mocha Frappe|99","Salted Caramel Frappe|99","Cheesecake Coffee Jelly Frappe|109"],
+  "Non-Coffee Frappe": ["Matcha Cream Frappe|99|B","Chocolate Chip Frappe|99","Oreo Cheesecake Frappe|99|B","Strawberry Cream Frappe|99","Blueberry Cream Frappe|99|M","Caramel Cream Frappe|99","Mango Cream Frappe|99"],
+  "Fresh Lemonade (22oz)": ["Classic Lemonade|65","Yakult Lemonade|80","Cucumber Lemonade|75|B","Blueberry Lemonade|75|M","Lychee Lemonade|75","Green Apple Lemonade|75|B","Kiwi Lemonade|75"],
+  "Non-Coffee": ["Blueberry Cloud|95","Strawberry Cloud|95|B","Iced Matcha Latte|95","Iced Strawberry Matcha|95","Iced Blueberry Matcha|95","Iced Chocolate|89|M","Mango Cloud|95","Mango Matcha|95","Iced Oreo Cocoa Cream|95"]
+};
+const CATEGORIES = Object.keys(LIVE_MENU);
+const ALL_DRINKS = Object.entries(LIVE_MENU).flatMap(([cat, items]) => items.map(raw => {
+  const [name, price, tag] = raw.split("|");
+  return { cat, name, price: Number(price), tag: tag || "" };
+}));
+
+const TEXT_SLOTS = [
+  { group: "Hero & Top", key: "hero_tagline", label: "Hero Tagline", sample: "God’s Provision in Every Cup" },
+  { group: "Hero & Top", key: "hero_desc", label: "Hero Description", sample: "Small-batch coffee, creamy cloud drinks, and bright fruit lemonades…" },
+  { group: "Hero & Top", key: "hero_verse_preview", label: "Hero Verse Preview", sample: "“I will rain down bread from heaven for you…”" },
+  { group: "Hero & Top", key: "hero_location", label: "Hero Short Location", sample: "Kaysuyo Road, Alfonso" },
+  { group: "Hero & Top", key: "hero_price_from", label: "Hero Starting Price Text", sample: "Drinks from ₱65" },
+  { group: "Hero & Top", key: "hero_photo_title", label: "Storefront Photo Title", sample: "Under the string lights" },
+  { group: "Hero & Top", key: "hero_photo_sub", label: "Storefront Photo Subtitle", sample: "066 Purok 2, Kaysuyo Road, Alfonso" },
+  { group: "Hero & Top", key: "hero_photo", label: "Storefront Photo (Image)", sample: "Google Drive photo link", isImage: true },
+  { group: "Our Story (Exodus 16:4)", key: "story_eyebrow", label: "Story Top Label", sample: "The Story Behind Our Name" },
+  { group: "Our Story (Exodus 16:4)", key: "story_title", label: "Story Heading", sample: "Exodus 16:4 — Why “Manna”?" },
+  { group: "Our Story (Exodus 16:4)", key: "story_intro", label: "Story Intro Sentence", sample: "Every cup carries the name on our logo…" },
+  { group: "Our Story (Exodus 16:4)", key: "meaning1_title", label: "Story Card 1 Title", sample: "“What is it?”" },
+  { group: "Our Story (Exodus 16:4)", key: "meaning1_text", label: "Story Card 1 Text", sample: "In Hebrew, the word manna comes from man hu’…" },
+  { group: "Our Story (Exodus 16:4)", key: "meaning2_title", label: "Story Card 2 Title", sample: "Daily Provision" },
+  { group: "Our Story (Exodus 16:4)", key: "meaning2_text", label: "Story Card 2 Text", sample: "God didn’t give a year’s supply all at once…" },
+  { group: "Our Story (Exodus 16:4)", key: "meaning3_title", label: "Story Card 3 Title", sample: "From Our Crops to Your Cup" },
+  { group: "Our Story (Exodus 16:4)", key: "meaning3_text", label: "Story Card 3 Text", sample: "Inspired by that daily faithfulness…" },
+  { group: "Menu & Sections", key: "best_title", label: "Best Sellers Heading", sample: "Best Sellers" },
+  { group: "Menu & Sections", key: "best_desc", label: "Best Sellers Subtitle", sample: "The cups guests come back for again and again…" },
+  { group: "Menu & Sections", key: "menu_title", label: "Menu Heading", sample: "Our Menu" },
+  { group: "Menu & Sections", key: "menu_desc", label: "Menu Subtitle", sample: "Hot & iced coffees, velvety frappes…" },
+  { group: "Gallery & Moments", key: "moments_title", label: "Gallery Heading", sample: "Moments at Manna" },
+  { group: "Gallery & Moments", key: "moments_desc", label: "Gallery Subtitle", sample: "Layered berry clouds, iced lattes…" },
+  { group: "Gallery & Moments", key: "moment1_title", label: "Gallery Photo 1 Title", sample: "Weekend? Tara Manna!" },
+  { group: "Gallery & Moments", key: "moment1_desc", label: "Gallery Photo 1 Caption", sample: "Gather your favorites over iced coffee & matcha." },
+  { group: "Gallery & Moments", key: "moment1_photo", label: "Gallery Photo 1 (Image)", sample: "Google Drive photo link", isImage: true },
+  { group: "Gallery & Moments", key: "moment2_title", label: "Gallery Photo 2 Title", sample: "The Cloud Series" },
+  { group: "Gallery & Moments", key: "moment2_desc", label: "Gallery Photo 2 Caption", sample: "Strawberry, Mango & Blueberry — ₱95 each." },
+  { group: "Gallery & Moments", key: "moment2_photo", label: "Gallery Photo 2 (Image)", sample: "Google Drive photo link", isImage: true },
+  { group: "Basket, Visit & Footer", key: "basket_title", label: "Basket Heading", sample: "My Basket" },
+  { group: "Basket, Visit & Footer", key: "basket_desc", label: "Basket Subtitle", sample: "Review your drinks, add any sugar or ice preference…" },
+  { group: "Basket, Visit & Footer", key: "basket_hint", label: "Checkout Helper Note", sample: "Press Send inside Messenger to finish…" },
+  { group: "Basket, Visit & Footer", key: "visit_title", label: "Visit Us Headline", sample: "Drop by for a cup of grace." },
+  { group: "Basket, Visit & Footer", key: "visit_address", label: "Full Cafe Address", sample: "066 Purok 2, Kaysuyo Road, Alfonso, Cavite" },
+  { group: "Basket, Visit & Footer", key: "visit_messenger_note", label: "Order & Inquiries Note", sample: "Quickest confirmation via Facebook Messenger" },
+  { group: "Basket, Visit & Footer", key: "messenger_url", label: "Facebook Messenger Link", sample: "https://m.me/61587005597528" },
+  { group: "Basket, Visit & Footer", key: "footer_quote", label: "Footer Quote", sample: "“What is it?” — Bread from heaven for every day…" },
+  { group: "Basket, Visit & Footer", key: "footer_info", label: "Footer Address & Hours Line", sample: "066 Purok 2, Kaysuyo Road, Alfonso, Cavite · Open daily 12:00 NN – 9:30 PM" }
+];
+
+function textSlotOptionsHTML() {
+  const groups = [...new Set(TEXT_SLOTS.map(s => s.group))];
+  return groups.map(g =>
+    `<optgroup label="${esc(g)}">${TEXT_SLOTS.filter(s => s.group === g).map(s =>
+      `<option value="${esc(s.key)}">${esc(s.label)}</option>`
+    ).join("")}</optgroup>`
+  ).join("");
+}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[ch]));
+
+let toastTimer;
+function toast(msg) {
+  $("toast").textContent = msg;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2000);
+}
+
+function convertDriveUrl(url) {
+  url = (url || "").trim();
+  if (!/^https:\/\/[^\s"'<>`\\]+$/.test(url)) return "";
+  const id = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
+  return id ? `https://drive.google.com/thumbnail?id=${id[1]}&sz=w800` : url;
+}
+
+// Persistent state
+let queue = [];
+try { queue = JSON.parse(localStorage.getItem("mannaAdminQueue")) || []; } catch (e) { queue = []; }
+const savedSheetUrl = localStorage.getItem("mannaAdminSheetUrl") || "";
+if (savedSheetUrl) {
+  $("sheetUrlInput").value = savedSheetUrl;
+  $("checkUrlInput").value = savedSheetUrl;
+}
+
+function saveQueue() {
+  try { localStorage.setItem("mannaAdminQueue", JSON.stringify(queue)); } catch (e) {}
+  renderQueue();
+}
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("on", b === btn));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("on", p.id === "tab-" + btn.dataset.tab));
+  });
+});
+
+// Action Mode Builder
+let mode = "new";
+function categoryOptionsHTML() {
+  return CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("") +
+    `<option value="__new__">+ New Category…</option>`;
+}
+function drinkOptionsHTML() {
+  return ALL_DRINKS.map(d => `<option value="${esc(d.name)}||${esc(d.cat)}||${d.price}||${esc(d.tag)}">${esc(d.name)} — ${esc(d.cat)} (₱${d.price})</option>`).join("");
+}
+
+function renderForm() {
+  const f = $("formFields");
+  if (mode === "new") {
+    f.innerHTML = `
+      <div class="field">
+        <label for="fTitle">Drink Name *</label>
+        <input id="fTitle" required placeholder="e.g. Biscoff Latte">
+      </div>
+      <div class="field">
+        <label for="fPrice">Price (₱) *</label>
+        <input id="fPrice" type="number" min="1" required placeholder="e.g. 109">
+      </div>
+      <div class="field">
+        <label for="fCat">Category *</label>
+        <select id="fCat">${categoryOptionsHTML()}</select>
+      </div>
+      <div class="field" id="newCatWrap" style="display:none;">
+        <label for="fNewCat">New Category Name *</label>
+        <input id="fNewCat" placeholder="e.g. Seasonal Specials">
+      </div>
+      <div class="field">
+        <label for="fStatus">Starting Stock</label>
+        <select id="fStatus">
+          <option value="">Available</option>
+          <option value="soldout">Sold Out</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fTag">Badge (Optional)</label>
+        <select id="fTag">
+          <option value="">No badge</option>
+          <option value="B">Best Seller (B)</option>
+          <option value="M">Must Try (M)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fImage">Photo Link from Google Drive (Optional)</label>
+        <input id="fImage" type="url" placeholder="https://drive.google.com/file/d/.../view">
+        <img id="fPreview" class="img-preview" alt="Photo preview">
+      </div>`;
+  } else if (mode === "price") {
+    f.innerHTML = `
+      <div class="field full">
+        <label for="fPickDrink">Pick Existing Drink *</label>
+        <select id="fPickDrink">${drinkOptionsHTML()}</select>
+      </div>
+      <div class="field">
+        <label for="fPrice">New Price (₱) *</label>
+        <input id="fPrice" type="number" min="1" required value="${ALL_DRINKS[0].price}">
+      </div>
+      <div class="field">
+        <label for="fTag">Badge</label>
+        <select id="fTag">
+          <option value="">Keep current badge</option>
+          <option value="B">Best Seller (B)</option>
+          <option value="M">Must Try (M)</option>
+          <option value="none">Remove badge</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="fImage">New Photo Link (Optional)</label>
+        <input id="fImage" type="url" placeholder="Leave blank to keep current photo">
+        <img id="fPreview" class="img-preview" alt="Photo preview">
+      </div>`;
+  } else if (mode === "soldout" || mode === "available" || mode === "remove") {
+    const labelMap = {
+      soldout: "Which drink is Sold Out?",
+      available: "Which drink is Back in Stock?",
+      remove: "Which drink do you want to Remove?"
+    };
+    f.innerHTML = `
+      <div class="field full">
+        <label for="fPickDrink">${labelMap[mode]}</label>
+        <select id="fPickDrink">${drinkOptionsHTML()}</select>
+        <small>${mode === "soldout" ? "Customers will see a SOLD OUT badge and won't be able to add it." : mode === "available" ? "Turns ordering back on for this drink." : "Hides this drink from the menu completely."}</small>
+      </div>`;
+  } else if (mode === "announcement") {
+    f.innerHTML = `
+      <div class="field full">
+        <label for="fTitle">Headline *</label>
+        <input id="fTitle" required placeholder="e.g. Weekend Promo!">
+      </div>
+      <div class="field full">
+        <label for="fDetails">Message *</label>
+        <textarea id="fDetails" rows="2" required placeholder="e.g. Drop by this Saturday for our new Cloud Series!"></textarea>
+      </div>
+      <div class="field full">
+        <label for="fImage">Poster Photo Link from Google Drive (Optional)</label>
+        <input id="fImage" type="url" placeholder="https://drive.google.com/file/d/.../view">
+        <img id="fPreview" class="img-preview" alt="Poster preview">
+      </div>`;
+  } else if (mode === "spotlight") {
+    f.innerHTML = `
+      <div class="field">
+        <label for="fTitle">Featured Drink Name *</label>
+        <input id="fTitle" required placeholder="e.g. Biscoff Cookie Frappe">
+      </div>
+      <div class="field">
+        <label for="fPrice">Price (₱) *</label>
+        <input id="fPrice" type="number" min="1" required placeholder="e.g. 119">
+      </div>
+      <div class="field full">
+        <label for="fDetails">Short Description *</label>
+        <textarea id="fDetails" rows="2" required placeholder="e.g. Rich espresso blended with Biscoff butter and whipped cream."></textarea>
+      </div>
+      <div class="field">
+        <label for="fTag">Category (Optional)</label>
+        <select id="fTag">${CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select>
+      </div>
+      <div class="field">
+        <label for="fStatus">Stock</label>
+        <select id="fStatus">
+          <option value="">Available</option>
+          <option value="soldout">Sold Out</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="fImage">Poster Photo Link from Google Drive (Optional)</label>
+        <input id="fImage" type="url" placeholder="https://drive.google.com/file/d/.../view">
+        <img id="fPreview" class="img-preview" alt="Poster preview">
+      </div>`;
+  } else if (mode === "text") {
+    f.innerHTML = `
+      <div class="field full">
+        <label for="fSlot">Which part of the website do you want to edit? *</label>
+        <select id="fSlot">${textSlotOptionsHTML()}</select>
+        <small id="fSlotHint">Currently says: “${esc(TEXT_SLOTS[0].sample)}”</small>
+      </div>
+      <div class="field full" id="fTextWrap">
+        <label for="fDetails">New Text *</label>
+        <textarea id="fDetails" rows="3" required placeholder="Type the new text to display on your website…"></textarea>
+      </div>
+      <div class="field full" id="fTextImgWrap" style="display:none;">
+        <label for="fImage">New Google Drive Photo Link *</label>
+        <input id="fImage" type="url" placeholder="https://drive.google.com/file/d/.../view">
+        <img id="fPreview" class="img-preview" alt="Photo preview">
+      </div>`;
+  } else if (mode === "hours") {
+    f.innerHTML = `
+      <div class="field">
+        <label for="fHoursMode">Hours Type</label>
+        <select id="fHoursMode">
+          <option value="open">Special / Normal Hours</option>
+          <option value="closed">Closed Today</option>
+        </select>
+      </div>
+      <div class="field" id="hoursTimeWrap">
+        <label>Open &amp; Close Time</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input id="fOpen" type="time" value="12:00">
+          <span>to</span>
+          <input id="fClose" type="time" value="21:30">
+        </div>
+      </div>
+      <div class="field full">
+        <label for="fDetails">Display Message (shown on website)</label>
+        <input id="fDetails" placeholder="e.g. Holiday Hours · 2:00 PM – 9:00 PM">
+      </div>`;
+  }
+
+  const catSel = $("fCat");
+  if (catSel) {
+    catSel.addEventListener("change", () => {
+      $("newCatWrap").style.display = catSel.value === "__new__" ? "flex" : "none";
+      $("fNewCat").required = catSel.value === "__new__";
+    });
+  }
+  const pickSel = $("fPickDrink");
+  if (pickSel && mode === "price") {
+    pickSel.addEventListener("change", () => {
+      const [, , price] = pickSel.value.split("||");
+      $("fPrice").value = price;
+    });
+  }
+  const imgInput = $("fImage");
+  if (imgInput) {
+    imgInput.addEventListener("input", () => {
+      const prev = $("fPreview");
+      const url = convertDriveUrl(imgInput.value);
+      if (url) { prev.src = url; prev.style.display = "block"; }
+      else { prev.style.display = "none"; }
+    });
+  }
+  const hm = $("fHoursMode");
+  if (hm) {
+    hm.addEventListener("change", () => {
+      $("hoursTimeWrap").style.display = hm.value === "closed" ? "none" : "flex";
+    });
+  }
+  const slotSel = $("fSlot");
+  if (slotSel) {
+    slotSel.addEventListener("change", () => {
+      const slot = TEXT_SLOTS.find(s => s.key === slotSel.value);
+      if (!slot) return;
+      $("fSlotHint").textContent = slot.isImage
+        ? "Paste a shared Google Drive image link (Anyone with the link → Viewer)."
+        : `Currently says: “${slot.sample}”`;
+      $("fTextWrap").style.display = slot.isImage ? "none" : "flex";
+      $("fDetails").required = !slot.isImage;
+      $("fTextImgWrap").style.display = slot.isImage ? "flex" : "none";
+      $("fImage").required = Boolean(slot.isImage);
+    });
+  }
+}
+
+document.querySelectorAll(".act-card").forEach(btn => {
+  btn.addEventListener("click", () => {
+    mode = btn.dataset.mode;
+    document.querySelectorAll(".act-card").forEach(b => b.classList.toggle("on", b === btn));
+    renderForm();
+  });
+});
+$("resetFormBtn").addEventListener("click", renderForm);
+
+$("updateForm").addEventListener("submit", e => {
+  e.preventDefault();
+  let row = ["", "", "", "", "", "", ""];
+
+  if (mode === "new") {
+    const cat = $("fCat").value === "__new__" ? $("fNewCat").value.trim() : $("fCat").value;
+    if (!cat) return toast("Please enter a category name.");
+    row = ["menu", $("fTitle").value.trim(), cat, String(Number($("fPrice").value)), $("fImage").value.trim(), $("fTag").value, $("fStatus").value];
+  } else if (mode === "price") {
+    const [name, cat] = $("fPickDrink").value.split("||");
+    row = ["menu", name, cat, String(Number($("fPrice").value)), $("fImage").value.trim(), $("fTag").value, ""];
+  } else if (mode === "soldout" || mode === "available" || mode === "remove") {
+    const [name, cat] = $("fPickDrink").value.split("||");
+    row = [mode, name, cat, "", "", "", ""];
+  } else if (mode === "announcement") {
+    row = ["announcement", $("fTitle").value.trim(), $("fDetails").value.trim(), "", $("fImage").value.trim(), "", ""];
+  } else if (mode === "spotlight") {
+    row = ["spotlight", $("fTitle").value.trim(), $("fDetails").value.trim(), String(Number($("fPrice").value)), $("fImage").value.trim(), $("fTag").value, $("fStatus").value];
+  } else if (mode === "text") {
+    const slot = TEXT_SLOTS.find(s => s.key === $("fSlot").value);
+    if (slot && slot.isImage) {
+      row = ["text", slot.key, "", "", $("fImage").value.trim(), "", ""];
+    } else {
+      row = ["text", $("fSlot").value, $("fDetails").value.trim(), "", "", "", ""];
+    }
+  } else if (mode === "hours") {
+    const closed = $("fHoursMode").value === "closed";
+    const range = closed ? "closed" : `${$("fOpen").value}-${$("fClose").value}`;
+    row = ["hours", range, $("fDetails").value.trim() || (closed ? "Closed today" : ""), "", "", "", ""];
+  }
+
+  queue.push(row);
+  saveQueue();
+  renderForm();
+  toast("Added to your update list!");
+});
+
+function renderQueue() {
+  $("qCount").textContent = queue.length;
+  if (!queue.length) {
+    $("queueBox").innerHTML = `<div class="empty-box">No updates yet. Choose an action above to build your first update!</div>`;
+    return;
+  }
+  $("queueBox").innerHTML = `<div class="queue-list">${queue.map((r, i) => {
+    const [type, title, details, price, image, tag, status] = r;
+    const extras = [];
+    if (details) extras.push(details);
+    if (price) extras.push(`₱${price}`);
+    if (tag) extras.push(`Tag: ${tag}`);
+    if (status) extras.push(`Status: ${status}`);
+    if (image) extras.push("Has photo link");
+    return `<div class="queue-item">
+      <div class="queue-item-left">
+        <div><span class="badge ${esc(type)}">${esc(type)}</span><strong>${esc(title)}</strong></div>
+        <p>${esc(extras.join(" · "))}</p>
+      </div>
+      <button class="btn btn-danger" type="button" data-del="${i}">Delete</button>
+    </div>`;
+  }).join("")}</div>`;
+}
+
+document.addEventListener("click", e => {
+  const del = e.target.closest("[data-del]");
+  if (del) {
+    queue.splice(Number(del.dataset.del), 1);
+    saveQueue();
+    toast("Removed from list");
+  }
+});
+
+$("clearQueueBtn").addEventListener("click", () => {
+  if (!queue.length) return;
+  queue = [];
+  saveQueue();
+  toast("List cleared");
+});
+
+function csvCell(v) {
+  const s = String(v ?? "");
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+$("copySheetBtn").addEventListener("click", () => {
+  if (!queue.length) return toast("Add at least one update first.");
+  const tsv = queue.map(r => r.map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t")).join("\n");
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(tsv).then(() => toast("Copied! Paste into Column A of Google Sheets."), () => prompt("Copy these rows:", tsv));
+  } else {
+    prompt("Copy these rows:", tsv);
+  }
+});
+
+$("downloadCsvBtn").addEventListener("click", () => {
+  if (!queue.length) return toast("Add at least one update first.");
+  const header = ["type", "title", "details", "price", "image", "tag", "status"];
+  const csv = [header, ...queue].map(r => r.map(csvCell).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "manna-cafe-updates.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast("Downloaded manna-cafe-updates.csv!");
+});
+
+// TAB 2: Zero-Code index.html Patcher
+let loadedHtmlText = "";
+const dz = $("dropZone");
+const fileInput = $("htmlFileInput");
+dz.addEventListener("click", () => fileInput.click());
+dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("drag"); });
+dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
+dz.addEventListener("drop", e => {
+  e.preventDefault();
+  dz.classList.remove("drag");
+  if (e.dataTransfer.files[0]) readHtmlFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener("change", () => {
+  if (fileInput.files[0]) readHtmlFile(fileInput.files[0]);
+});
+
+function readHtmlFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    loadedHtmlText = String(reader.result || "");
+    dz.classList.add("ready");
+    $("dropLabel").textContent = `✓ Loaded: ${file.name}`;
+    toast("index.html loaded!");
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+function showStatus(el, kind, msg) {
+  el.className = "status-box " + kind;
+  el.innerHTML = msg;
+}
+
+$("patchBtn").addEventListener("click", () => {
+  const url = $("sheetUrlInput").value.trim();
+  const st = $("patchStatus");
+  if (url && !/^https:\/\/[^\s"'<>`\\]+$/.test(url)) {
+    return showStatus(st, "err", "Please paste a valid link starting with <strong>https://</strong>.");
+  }
+  if (!loadedHtmlText) {
+    return showStatus(st, "warn", "Please pick your current <strong>index.html</strong> file first.");
+  }
+  const re = /const SHEET_URL = "[^"]*";/;
+  if (!re.test(loadedHtmlText)) {
+    return showStatus(st, "err", "Could not find the Google Sheet setting inside that file. Make sure you chose Manna Cafe's <strong>index.html</strong>.");
+  }
+  const updated = loadedHtmlText.replace(re, `const SHEET_URL = "${url}";`);
+  try { localStorage.setItem("mannaAdminSheetUrl", url); } catch (e) {}
+  $("checkUrlInput").value = url;
+
+  const blob = new Blob([updated], { type: "text/html;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showStatus(st, "ok", "✓ Done! Your connected <strong>index.html</strong> has been downloaded. Upload or replace your old index.html with this new file.");
+});
+
+// TAB 3: Live Sheet Checker
+function readCSV(text) {
+  const rows = [[""]];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], row = rows[rows.length - 1];
+    if (c === '"') {
+      if (quoted && text[i + 1] === '"') { row[row.length - 1] += '"'; i++; }
+      else quoted = !quoted;
+    } else if (c === "," && !quoted) row.push("");
+    else if (c === "\n" && !quoted) rows.push([""]);
+    else if (c !== "\r") row[row.length - 1] += c;
+  }
+  return rows.slice(1).filter(r => r.some(x => (x || "").trim() !== ""));
+}
+
+$("checkBtn").addEventListener("click", async () => {
+  const url = $("checkUrlInput").value.trim();
+  const st = $("checkStatus");
+  const res = $("checkResults");
+  res.innerHTML = "";
+  if (!url.startsWith("https://")) {
+    return showStatus(st, "err", "Please paste your published Google Sheet CSV link (starting with https://).");
+  }
+  showStatus(st, "warn", "Checking your Google Sheet…");
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const text = await r.text();
+    const rows = readCSV(text);
+    if (!rows.length) {
+      return showStatus(st, "warn", "Connected! Your Sheet is currently empty (no update rows below Row 1).");
+    }
+    showStatus(st, "ok", `✓ Live Sheet connected! Found <strong>${rows.length}</strong> active update row(s).`);
+    res.innerHTML = rows.map(row => {
+      const [type, title, details, price, img, tag, status] = row.map(x => (x || "").trim());
+      const parts = [details, price ? `₱${price}` : "", tag ? `Tag: ${tag}` : "", status ? `Status: ${status}` : "", img ? "Photo linked" : ""].filter(Boolean);
+      return `<div class="queue-item"><div class="queue-item-left"><span class="badge ${esc((type || "").toLowerCase())}">${esc(type || "row")}</span><strong>${esc(title || "(no title)")}</strong><p>${esc(parts.join(" · "))}</p></div></div>`;
+    }).join("");
+  } catch (err) {
+    showStatus(st, "err", "Could not read that link. Make sure it is published via <strong>File → Share → Publish to web → CSV</strong> (and that you're connected to the internet).");
+  }
+});
+
+// Init
+renderForm();
+renderQueue();
+</script>
+</body>
+</html>
