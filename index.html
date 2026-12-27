@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#17120e">
 <meta name="description" content="Manna Cafe in Kaysuyo, Alfonso, Cavite. God's provision in every cup — inspired by Exodus 16:4. Browse our menu, discover the meaning of Manna, and order ahead via Messenger.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Manna Cafe">
+<meta property="og:title" content="Manna Cafe · Exodus 16:4 — Alfonso, Cavite">
+<meta property="og:description" content="Fresh coffee, frappes, and fruit lemonades in Kaysuyo, Alfonso, Cavite. Browse the menu and order ahead via Messenger.">
 <title>Manna Cafe · Exodus 16:4 — Alfonso, Cavite</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,8 +164,8 @@
   .btn-outline:hover { border-color: var(--roast); background: rgba(92, 52, 29, 0.04); }
   .btn-sm { padding: 9px 16px; font-size: 0.84rem; }
 
-  /* Sample Banner */
-  .sample-banner {
+  /* Cafe Banner */
+  .site-banner {
     background: #100c09;
     color: rgba(245, 223, 178, 0.85);
     text-align: center;
@@ -171,7 +174,7 @@
     padding: 7px 16px;
     border-bottom: 1px solid rgba(231, 181, 92, 0.18);
   }
-  .sample-banner strong { color: var(--gold); font-weight: 600; }
+  .site-banner strong { color: var(--gold); font-weight: 600; }
 
   /* Sticky Navbar */
   .nav-wrap {
@@ -296,6 +299,26 @@
     align-items: center;
   }
   .hero-grid > * { min-width: 0; }
+  @keyframes heroRise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes heroFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-copy > * {
+      animation: heroRise 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-copy > :nth-child(2) { animation-delay: 0.06s; }
+    .hero-copy > :nth-child(3) { animation-delay: 0.12s; }
+    .hero-copy > :nth-child(4) { animation-delay: 0.18s; }
+    .hero-copy > :nth-child(5) { animation-delay: 0.24s; }
+    .hero-copy > :nth-child(6) { animation-delay: 0.3s; }
+    .hero-copy > :nth-child(7) { animation-delay: 0.36s; }
+    .hero-photo-wrap { animation: heroFloat 7s ease-in-out 0.7s infinite; }
+  }
   .status-pill {
     display: inline-flex;
     align-items: center;
@@ -642,7 +665,7 @@
     color: var(--muted);
     line-height: 1.62;
   }
-  .sample-banner { overflow-wrap: anywhere; }
+  .site-banner { overflow-wrap: anywhere; }
   html, body { max-width: 100%; overflow-x: hidden; }
   .spotlight-grid > *, .basket-grid > *, .visit-card > * { min-width: 0; }
   .meaning-card .hebrew {
@@ -1664,14 +1687,15 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal, .reveal.is-hidden { opacity: 1; transform: none; transition: none; }
+    .hero-copy > *, .hero-photo-wrap { animation: none; }
     .status-dot { animation: none; }
   }
 </style>
 </head>
 <body>
 
-<div class="sample-banner">
-  <strong>Sample design concept</strong> — Not the official Manna Cafe website.
+<div class="site-banner">
+  <strong>Fresh from our crops to your cup</strong> · Proudly brewed in Kaysuyo, Alfonso, Cavite
 </div>
 
 <!-- Reusable SVG Drink Icons -->
@@ -1726,7 +1750,7 @@
       <a href="#menu">Menu</a>
       <a href="#visit">Visit</a>
     </div>
-    <button class="nav-cart" id="navCartBtn" type="button" aria-label="Open basket drawer">
+    <button class="nav-cart" id="navCartBtn" type="button" aria-label="Open basket drawer" aria-expanded="false" aria-controls="drawer">
       <span aria-hidden="true">🛒</span>
       <span class="cart-label">Basket</span>
       <span class="cart-badge tabular" id="navCount">0</span>
@@ -1737,7 +1761,7 @@
 <!-- Hero Section -->
 <header class="hero" id="top">
   <div class="container hero-grid">
-    <div>
+    <div class="hero-copy">
       <div class="status-pill" id="statusPill">
         <span class="status-dot" aria-hidden="true"></span>
         <span id="statusText">Checking hours…</span>
@@ -1983,7 +2007,7 @@
     <div class="section-head">
       <span class="eyebrow">Order Ahead</span>
       <h2 data-edit="basket_title">My Basket</h2>
-      <p data-edit="basket_desc">Review your drinks, add any sugar or ice preference, then send straight to our Messenger.</p>
+      <p data-edit="basket_desc">Review your drinks and preferences. Your order will be copied so you can paste it into Messenger.</p>
     </div>
 
     <div class="basket-grid">
@@ -2042,7 +2066,7 @@
           </div>
         </div>
 
-        <p class="checkout-hint" data-edit="basket_hint">Press <strong>Send</strong> inside Messenger to finish. Manna Cafe will confirm your order and prep time there.</p>
+        <p class="checkout-hint" data-edit="basket_hint">Paste your copied order into the Messenger chat and press <strong>Send</strong> to place it.</p>
 
         <details class="preview-box" id="previewBox">
           <summary>Preview Messenger message</summary>
@@ -2115,13 +2139,12 @@
     </div>
     <div class="footer-bottom">
       <p data-edit="footer_info">066 Purok 2, Kaysuyo Road, Alfonso, Cavite · Open daily 12:00 NN – 9:30 PM</p>
-      <p style="margin-top:6px;">Sample website design only — not the official Manna Cafe website.</p>
     </div>
   </div>
 </footer>
 
 <!-- Floating Basket Pill -->
-<button id="float" type="button" hidden aria-label="View basket">
+<button id="float" type="button" hidden aria-label="View basket" aria-expanded="false" aria-controls="drawer">
   <span>🛒 <span class="f-count tabular" id="floatCount">0</span></span>
   <span class="tabular" id="floatTotal">₱0</span>
   <span>View basket →</span>
@@ -2129,7 +2152,7 @@
 
 <!-- Slide-Over Basket Drawer -->
 <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
-<aside class="drawer" id="drawer" aria-label="Basket drawer" aria-hidden="true">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Basket drawer" aria-hidden="true" tabindex="-1" inert>
   <div class="drawer-head">
     <h3>My Basket</h3>
     <button class="drawer-close" id="drawerClose" type="button" aria-label="Close basket">×</button>
@@ -2258,11 +2281,34 @@ function toast(text) {
 }
 
 // Cart state
-let cart = {};
-try { cart = JSON.parse(localStorage.getItem("mannaCart")) || {}; } catch (e) { cart = {}; }
+function restoreCart() {
+  let saved;
+  try {
+    saved = JSON.parse(localStorage.getItem("mannaCart") || "{}");
+  } catch (error) {
+    console.warn("Could not restore the saved basket.", error);
+    return {};
+  }
+  if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
+
+  return Object.fromEntries(Object.entries(saved).flatMap(([key, item]) => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return [];
+    const cat = typeof item.cat === "string" ? item.cat.trim() : "";
+    const name = typeof item.name === "string" ? item.name.trim() : "";
+    const qty = Number(item.qty);
+    const price = Number(item.price);
+    if (!cat || !name || key !== cartKey(cat, name) || !Number.isSafeInteger(qty) || qty < 1 || !Number.isFinite(price) || price <= 0) return [];
+    return [[key, { cat, name, qty, price }]];
+  }));
+}
+let cart = restoreCart();
 
 function saveAndRenderCart() {
-  try { localStorage.setItem("mannaCart", JSON.stringify(cart)); } catch (e) {}
+  try {
+    localStorage.setItem("mannaCart", JSON.stringify(cart));
+  } catch (error) {
+    console.warn("Could not save the basket in this browser.", error);
+  }
   renderCartUI();
   renderBest();
   renderFeatureAction();
@@ -2546,17 +2592,31 @@ function validateOrder() {
 }
 
 // Drawer helpers
+let drawerReturnFocus = null;
 function openDrawer() {
+  if ($("drawer").classList.contains("open")) return;
+  drawerReturnFocus = document.activeElement;
+  $("drawer").removeAttribute("inert");
   $("drawer").classList.add("open");
   $("drawerBackdrop").classList.add("open");
   $("drawer").setAttribute("aria-hidden", "false");
+  $("navCartBtn").setAttribute("aria-expanded", "true");
+  $("float").setAttribute("aria-expanded", "true");
   document.body.style.overflow = "hidden";
+  $("drawerClose").focus();
 }
 function closeDrawer() {
+  if (!$("drawer").classList.contains("open")) return;
   $("drawer").classList.remove("open");
   $("drawerBackdrop").classList.remove("open");
   $("drawer").setAttribute("aria-hidden", "true");
+  $("drawer").setAttribute("inert", "");
+  $("navCartBtn").setAttribute("aria-expanded", "false");
+  $("float").setAttribute("aria-expanded", "false");
   document.body.style.overflow = "";
+  const returnFocus = drawerReturnFocus;
+  drawerReturnFocus = null;
+  if (returnFocus instanceof HTMLElement && returnFocus.isConnected && !returnFocus.hidden) returnFocus.focus();
 }
 
 $("navCartBtn").onclick = openDrawer;
@@ -2566,10 +2626,33 @@ $("drawerContinue").onclick = closeDrawer;
 $("drawerBackdrop").onclick = closeDrawer;
 $("drawerCheckoutBtn").onclick = closeDrawer;
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && $("drawer").classList.contains("open")) closeDrawer();
+  if (!$("drawer").classList.contains("open")) return;
+  if (e.key === "Escape") {
+    closeDrawer();
+    return;
+  }
+  if (e.key !== "Tab") return;
+
+  const focusable = [...$("drawer").querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    .filter(el => el.getClientRects().length);
+  if (!focusable.length) {
+    e.preventDefault();
+    $("drawer").focus();
+    return;
+  }
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
 });
 
 // Event delegation for add/inc/dec/filter/jump/zoom
+let verseSwitchTimer;
 document.addEventListener("click", e => {
   const act = e.target.closest("[data-action]");
   if (act) {
@@ -2613,7 +2696,8 @@ document.addEventListener("click", e => {
     });
     const qEl = $("verseQuote");
     qEl.classList.add("switching");
-    setTimeout(() => {
+    clearTimeout(verseSwitchTimer);
+    verseSwitchTimer = setTimeout(() => {
       $("verseLabel").textContent = data.label;
       qEl.textContent = data.text;
       $("verseNote").textContent = data.note;
@@ -2691,7 +2775,18 @@ function copyText(text, okMsg, fallbackPrompt) {
 
 $("send").onclick = () => {
   if (!validateOrder()) return;
-  window.location.href = messengerUrl + "?text=" + encodeURIComponent(buildMessage());
+  const text = buildMessage();
+  const box = $("order");
+  box.value = text;
+  box.hidden = false;
+
+  const messengerWindow = window.open(messengerUrl, "_blank");
+  if (messengerWindow) messengerWindow.opener = null;
+
+  copyText(text, "Order copied. Paste it into Messenger and tap Send.", () => {
+    box.select();
+    toast("Order ready below. Copy it, then paste it into Messenger.");
+  });
 };
 
 $("copy").onclick = () => {
