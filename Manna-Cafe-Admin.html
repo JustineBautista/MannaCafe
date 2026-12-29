@@ -844,6 +844,49 @@
   @media (max-width: 480px) {
     .photo-grid { grid-template-columns: 1fr; }
   }
+
+  /* Easier-to-use layer */
+  body { padding-bottom: 130px; }
+  .tabs { position: sticky; top: 0; z-index: 45; background: var(--cream); padding: 10px 0; margin: 8px 0 14px; flex-wrap: nowrap; }
+  .tab-btn { flex: 1; justify-content: center; min-height: 48px; padding: 8px; }
+  .builder { display: grid; grid-template-columns: 240px minmax(0,1fr); gap: 18px; align-items: start; }
+  .action-groups { margin: 0; gap: 16px; }
+  .action-group { background: none; border: 0; padding: 0; }
+  .action-group-title { text-transform: none; letter-spacing: 0; font-size: .85rem; }
+  .action-group-grid { grid-template-columns: 1fr; gap: 6px; }
+  .act-card { flex-direction: row; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px; }
+  .act-card:hover { transform: none; }
+  .act-card small { display: none; }
+  .field label { font-size: .9rem; }
+  .field input, .field select, .field textarea, .drink-find { font-size: 16px; min-height: 48px; }
+  .drink-find { width: 100%; padding: 10px 13px; border: 1.5px solid var(--roast); border-radius: 12px; background: var(--paper); }
+  .btn { min-height: 44px; }
+  .more { margin: 14px 0; }
+  .more > summary { cursor: pointer; font-weight: 700; color: var(--roast); padding: 10px 0; }
+  #photoSaveBar { display: none !important; }
+  #dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: min(100% - 20px, 640px); z-index: 60; display: flex; align-items: center; gap: 10px; background: var(--espresso); color: var(--cream); padding: 10px 12px 10px 18px; border-radius: var(--radius-lg); box-shadow: 0 14px 36px rgba(23,18,14,.35); }
+  #dock[hidden] { display: none; }
+  #dock strong { flex: 1; }
+  #toast { bottom: 100px; white-space: normal; width: max-content; max-width: 90%; }
+  @media (max-width: 720px) {
+    .builder { grid-template-columns: 1fr; }
+    .action-group-grid { grid-template-columns: 1fr 1fr; }
+    .act-card strong { font-size: .82rem; }
+    .tab-btn { font-size: .78rem; }
+  }
+  .q-note { font-size: .82rem; color: var(--muted); margin: 8px 0; }
+  .q-cat { font-weight: 800; margin: 20px 0 4px; }
+  .q-row { display: grid; grid-template-columns: minmax(0,1fr) 100px auto auto; gap: 8px; align-items: center; padding: 8px; border-bottom: 1px solid var(--line); }
+  .q-row.edited { background: var(--gold-bg); border-radius: 10px; }
+  .q-row input { width: 100%; min-height: 44px; font-size: 16px; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); }
+  .q-row button { min-height: 44px; padding: 6px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); font-weight: 700; font-size: .84rem; }
+  .q-row button[data-q="soldout"][aria-pressed="true"] { background: var(--berry); border-color: var(--berry); color: #fff; }
+  .q-row button[data-q="available"][aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: #fff; }
+  @media (max-width: 560px) {
+    .q-row { grid-template-columns: 1fr 1fr 1fr; }
+    .q-row strong { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) { .top-bar { padding: 10px 0; } .top-sub, .brand-lockup .tag { display: none; } .brand-row { flex-wrap: nowrap; } .brand-lockup .script { font-size: 1.8rem; white-space: nowrap; } }
 </style>
 </head>
 <body>
@@ -857,67 +900,79 @@
       </div>
       <a class="btn btn-gold btn-sm" href="index.html" target="_blank">View Website ↗</a>
     </div>
-    <p class="top-sub">No coding needed. Pick what you want to change, copy to your Google Sheet, and your website updates automatically.</p>
+    <p class="top-sub">Pick what you want to change, then publish it to your website.</p>
   </div>
 </header>
 
 <main class="wrap">
-  <nav class="tabs" role="tablist" aria-label="Manager sections">
-    <button class="tab-btn on" type="button" data-tab="builder">1. Make Updates</button>
-    <button class="tab-btn" type="button" data-tab="photos">2. Item Photos</button>
-    <button class="tab-btn" type="button" data-tab="connect">3. Connect Google Sheet</button>
-    <button class="tab-btn" type="button" data-tab="checker">4. Test My Live Sheet</button>
+  <nav class="tabs" aria-label="Manager sections">
+    <button class="tab-btn on" type="button" data-tab="quick">⚡ Quick edit</button>
+    <button class="tab-btn" type="button" data-tab="builder">📝 More changes</button>
+    <button class="tab-btn" type="button" data-tab="photos">📷 Drink photos</button>
+    <button class="tab-btn" type="button" data-tab="settings">⚙️ Setup</button>
   </nav>
 
   <!-- TAB 1: VISUAL UPDATE BUILDER -->
-  <section class="tab-panel on" id="tab-builder">
+  <section class="tab-panel on" id="tab-quick">
     <div class="card">
-      <h2>What would you like to update today?</h2>
-      <p class="lead">Tap an action below, fill in the simple fields, and click <strong>Add to Update List</strong>.</p>
+      <h2>Prices and stock</h2>
+      <p class="lead">Type a new price, or tap Sold out or In stock. Then press <strong>Publish</strong> at the bottom. Tap a button again to undo it.</p>
+      <input type="search" class="drink-find" id="quickFind" placeholder="Find an item, e.g. matcha or fries" aria-label="Find an item">
+      <div class="pill-row" id="quickKinds" style="margin-top:10px"></div>
+      <p class="q-note" id="quickNote" role="status">Checking your live menu…</p>
+      <div id="quickList"></div>
+    </div>
+  </section>
 
+  <section class="tab-panel" id="tab-builder">
+    <div class="card">
+      <h2>What do you want to change?</h2>
+      <p class="lead">Choose a task, fill in the details, then press <strong>Add to list</strong>. Nothing goes live until you publish.</p>
+
+      <div class="builder">
       <div class="action-groups" id="actionGrid">
         <div class="action-group">
-          <div class="action-group-title">☕ Menu &amp; Drinks</div>
+          <div class="action-group-title">☕ Drinks</div>
           <div class="action-group-grid">
             <button class="act-card on" type="button" data-mode="new">
-              <span class="ico">➕</span><strong>Add New Drink</strong><small>New flavor or category</small>
+              <span class="ico">➕</span><strong>Add a drink</strong><small>New flavor or category</small>
             </button>
             <button class="act-card" type="button" data-mode="price">
-              <span class="ico">💲</span><strong>Update Price / Badge</strong><small>Edit an existing drink</small>
+              <span class="ico">💲</span><strong>Change price or badge</strong><small>Edit an existing drink</small>
             </button>
             <button class="act-card" type="button" data-mode="photo">
-              <span class="ico">🖼️</span><strong>Add / Change Photo</strong><small>Image for any drink</small>
+              <span class="ico">🖼️</span><strong>Change a photo</strong><small>Image for any drink</small>
             </button>
             <button class="act-card" type="button" data-mode="soldout">
-              <span class="ico">🚫</span><strong>Mark Sold Out</strong><small>Greys out on the menu</small>
+              <span class="ico">🚫</span><strong>Mark sold out</strong><small>Greys out on the menu</small>
             </button>
             <button class="act-card" type="button" data-mode="available">
-              <span class="ico">✅</span><strong>Back in Stock</strong><small>Turn ordering back on</small>
+              <span class="ico">✅</span><strong>Back in stock</strong><small>Turn ordering back on</small>
             </button>
             <button class="act-card" type="button" data-mode="remove">
-              <span class="ico">🗑️</span><strong>Remove Drink</strong><small>Hide from the menu</small>
+              <span class="ico">🗑️</span><strong>Remove a drink</strong><small>Hide from the menu</small>
             </button>
           </div>
         </div>
         <div class="action-group">
-          <div class="action-group-title">📢 Promos, Spotlight &amp; Hours</div>
+          <div class="action-group-title">📢 News and hours</div>
           <div class="action-group-grid">
             <button class="act-card" type="button" data-mode="announcement">
-              <span class="ico">📢</span><strong>Announcement</strong><small>Promo or notice banner</small>
+              <span class="ico">📢</span><strong>Post an announcement</strong><small>Promo or notice banner</small>
             </button>
             <button class="act-card" type="button" data-mode="spotlight">
-              <span class="ico">⭐</span><strong>Spotlight Drink</strong><small>Featured hero drink</small>
+              <span class="ico">⭐</span><strong>Feature a drink</strong><small>Featured hero drink</small>
             </button>
             <button class="act-card" type="button" data-mode="hours">
-              <span class="ico">🕛</span><strong>Change Hours</strong><small>Holiday hours or closed</small>
+              <span class="ico">🕛</span><strong>Change hours</strong><small>Holiday hours or closed</small>
             </button>
           </div>
         </div>
         <div class="action-group">
-          <div class="action-group-title">✏️ Website Page Text &amp; Banners</div>
+          <div class="action-group-title">✏️ Website</div>
           <div class="action-group-grid">
             <button class="act-card" type="button" data-mode="text">
-              <span class="ico">✏️</span><strong>Edit Website Text</strong><small>Tagline, story, address, photos</small>
+              <span class="ico">✏️</span><strong>Edit website text</strong><small>Tagline, story, address, photos</small>
             </button>
           </div>
         </div>
@@ -926,34 +981,32 @@
       <form class="form-box" id="updateForm">
         <div class="form-grid" id="formFields"></div>
         <div class="btn-row">
-          <button class="btn btn-dark" type="submit">Add to Update List</button>
+          <button class="btn btn-dark" type="submit">Add to list</button>
           <button class="btn btn-outline btn-sm" type="button" id="resetFormBtn">Reset Fields</button>
         </div>
       </form>
+      </div>
     </div>
 
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;">
-        <h2 style="margin:0;">Your Ready Updates (<span id="qCount">0</span>)</h2>
+        <h2 style="margin:0;">Changes waiting to publish (<span id="qCount">0</span>)</h2>
         <button class="btn btn-danger" type="button" id="clearQueueBtn">Clear List</button>
       </div>
-      <p class="lead">Click <strong>Publish All Live &amp; Open</strong> to push every update straight to your live website — <strong>no Google Sheets or Google Drive needed!</strong> (Or save locally into <code>index.html</code>.)</p>
+      <p class="lead">Check the list, then publish. You can delete anything you added by mistake.</p>
 
       <div id="queueBox"></div>
 
       <div class="btn-row">
-        <button class="btn btn-forest" type="button" id="publishAllBtn">🚀 Publish All Live &amp; Open</button>
-        <button class="btn btn-gold" type="button" id="saveAllLocalBtn">💾 Save All to index.html &amp; Open</button>
-        <button class="btn btn-outline btn-sm" type="button" id="copySheetBtn">📋 Copy for Google Sheets</button>
-        <button class="btn btn-outline btn-sm" type="button" id="downloadCsvBtn">⬇ Export CSV</button>
+        <button class="btn btn-forest" type="button" id="publishAllBtn">🚀 Publish to website</button>
+        </div>
+      <details class="more"><summary>Other ways to save</summary><div class="btn-row"><button class="btn btn-gold" type="button" id="saveAllLocalBtn">💾 Save All to index.html &amp; Open</button></div></details><div>
       </div>
 
       <div class="status-box" id="builderPublishStatus"></div>
       <div class="status-box" id="builderPhotoStatus"></div>
 
-      <div class="help-note">
-        <strong>Fully automated:</strong> Menu items, prices, sold out, back in stock, announcements, spotlight, hours, website text, and item photos all publish directly into <strong>index.html</strong>. Use Tab 2 (<strong>2. Item Photos</strong>) for bulk photo uploads with auto background removal and to set up your one-time GitHub token.
-      </div>
+      
     </div>
   </section>
 
@@ -986,13 +1039,67 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <button class="btn btn-dark btn-sm" type="button" id="publishPhotosBtn">🚀 Publish Live &amp; Open</button>
           <button class="btn btn-gold btn-sm" type="button" id="downloadPhotosHtmlBtn">💾 Save &amp; Open Site</button>
-          <button class="btn btn-outline btn-sm" type="button" id="sendPhotoLinksBtn">📋 Sheet Links</button>
         </div>
       </div>
 
-      <details class="publish-box" id="ghPublishBox">
+      
+
+      <details class="more"><summary>Photo settings (background removal is on)</summary><div class="bg-bar" aria-label="Auto background removal settings">
+        <div class="bg-bar-controls">
+          <label class="bg-toggle">
+            <input type="checkbox" id="autoBgToggle" checked>
+            <span>✨ Auto-remove background</span>
+          </label>
+          <select id="bgMethodSelect" class="bg-mode-select" aria-label="Background removal method">
+            <option value="ai">AI Cutout (any photo)</option>
+            <option value="solid">Fast Solid-BG (offline)</option>
+          </select>
+          <label class="bg-tol-wrap" id="bgTolWrap" style="display:none;">
+            <span>Strength</span>
+            <input type="range" id="bgTolSlider" min="15" max="85" value="38">
+            <span id="bgTolVal">38</span>
+          </label>
+          <label class="bg-toggle">
+            <input type="checkbox" id="autoCropToggle" checked>
+            <span>Auto-crop drink</span>
+          </label>
+        </div>
+        <div id="bgProgress" class="bg-progress" role="status" aria-live="polite"></div>
+      </div></details>
+
+      <div class="photo-toolbar">
+        <input id="photoSearchInput" class="photo-search" type="search" placeholder="Search drink name or category…">
+        <div class="pill-row" id="photoFilterPills"></div>
+      </div>
+
+      <div class="photo-grid" id="photoGrid"></div>
+      <div class="empty-box" id="photoEmpty" hidden>No drinks match your search or filter.</div>
+
+      <div class="photo-save-bar" id="photoSaveBar" hidden>
+        <div><strong id="saveBarText">0 unsaved photo changes</strong> · Push live or save directly to your site</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-outline btn-sm" type="button" id="undoPhotosBtn">Undo</button>
+          <button class="btn btn-gold btn-sm" type="button" id="saveBarDownloadBtn">💾 Save &amp; Open</button>
+          <button class="btn btn-forest btn-sm" type="button" id="saveBarPublishBtn">🚀 Publish Live</button>
+        </div>
+      </div>
+
+      <input type="file" id="htmlFileInput" accept=".html,.htm" hidden>
+      <input type="file" id="itemPhotoFileInput" accept="image/*" hidden>
+
+      <div class="help-note">
+        <strong>Two easy ways to save:</strong>
+        <br>• <strong>Direct Upload (no Google Drive needed):</strong> Load <code>index.html</code> above, click <strong>Upload</strong> on any drink, then click <strong>Download Updated index.html</strong> and replace your old file.
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: EASY ONE-TIME GOOGLE SHEET CONNECTOR -->
+  <section class="tab-panel" id="tab-settings">
+<div class="card"><h2>One-time publish setup</h2><p class="lead">Do this once on your computer or phone. After that, the Publish button updates your live website.</p>
+<details class="publish-box" id="ghPublishBox">
         <summary>
-          <span>🚀 Direct Live Publish Setup (GitHub Pages — No manual download/replace)</span>
+          <span>🚀 Website publish key (GitHub)</span>
           <span class="publish-pill" id="ghStatusBadge">Token needed</span>
         </summary>
         <div class="publish-grid">
@@ -1025,125 +1132,11 @@
           <button class="btn btn-forest btn-sm" type="button" id="ghSaveSettingsBtn">Save Publish Settings</button>
         </div>
         <div class="status-box" id="ghPublishStatus"></div>
-      </details>
-
-      <div class="bg-bar" aria-label="Auto background removal settings">
-        <div class="bg-bar-controls">
-          <label class="bg-toggle">
-            <input type="checkbox" id="autoBgToggle" checked>
-            <span>✨ Auto-remove background</span>
-          </label>
-          <select id="bgMethodSelect" class="bg-mode-select" aria-label="Background removal method">
-            <option value="ai">AI Cutout (any photo)</option>
-            <option value="solid">Fast Solid-BG (offline)</option>
-          </select>
-          <label class="bg-tol-wrap" id="bgTolWrap" style="display:none;">
-            <span>Strength</span>
-            <input type="range" id="bgTolSlider" min="15" max="85" value="38">
-            <span id="bgTolVal">38</span>
-          </label>
-          <label class="bg-toggle">
-            <input type="checkbox" id="autoCropToggle" checked>
-            <span>Auto-crop drink</span>
-          </label>
-        </div>
-        <div id="bgProgress" class="bg-progress" role="status" aria-live="polite"></div>
-      </div>
-
-      <div class="photo-toolbar">
-        <input id="photoSearchInput" class="photo-search" type="search" placeholder="Search drink name or category…">
-        <div class="pill-row" id="photoFilterPills"></div>
-      </div>
-
-      <div class="photo-grid" id="photoGrid"></div>
-      <div class="empty-box" id="photoEmpty" hidden>No drinks match your search or filter.</div>
-
-      <div class="photo-save-bar" id="photoSaveBar" hidden>
-        <div><strong id="saveBarText">0 unsaved photo changes</strong> · Push live or save directly to your site</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button class="btn btn-outline btn-sm" type="button" id="undoPhotosBtn">Undo</button>
-          <button class="btn btn-gold btn-sm" type="button" id="saveBarDownloadBtn">💾 Save &amp; Open</button>
-          <button class="btn btn-forest btn-sm" type="button" id="saveBarPublishBtn">🚀 Publish Live</button>
-        </div>
-      </div>
-
-      <input type="file" id="itemPhotoFileInput" accept="image/*" hidden>
-
-      <div class="help-note">
-        <strong>Two easy ways to save:</strong>
-        <br>• <strong>Direct Upload (no Google Drive needed):</strong> Load <code>index.html</code> above, click <strong>Upload</strong> on any drink, then click <strong>Download Updated index.html</strong> and replace your old file.
-        <br>• <strong>Google Sheets Link:</strong> Click <strong>Paste Link</strong> on any drink with a shared Google Drive / HTTPS photo URL, then click <strong>Add Link Photos to Sheet List</strong> and paste into your Google Sheet.
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 3: EASY ONE-TIME GOOGLE SHEET CONNECTOR -->
-  <section class="tab-panel" id="tab-connect">
-    <div class="card">
-      <h2>Connect Your Google Sheet (One Time Only)</h2>
-      <p class="lead">No coding or terminal needed. Follow these 3 quick steps and download your ready-to-upload <strong>index.html</strong>.</p>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <h3>Open Google Sheets</h3>
-          <p>Upload <strong>Manna-Cafe-Website-Manager.xlsx</strong> to Google Drive and open it in Google Sheets. Keep <strong>Updates</strong> as the first tab.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <h3>Publish as CSV</h3>
-          <p>Click <strong>File → Share → Publish to web</strong>. Pick <strong>Updates</strong> + <strong>Comma-separated values (.csv)</strong>, click <strong>Publish</strong>, and copy the link.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <h3>Save Into index.html</h3>
-          <p>Select your <strong>index.html</strong> below, paste the link, and download your updated website file. Replace your old one — done!</p>
-        </div>
-      </div>
-
-      <div class="form-box">
-        <div class="field" style="margin-bottom:16px;">
-          <label for="sheetUrlInput">Step A — Paste your published Google Sheet CSV link</label>
-          <input id="sheetUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
-        </div>
-
-        <div class="field" style="margin-bottom:14px;">
-          <label>Step B — Choose your current <code>index.html</code> file</label>
-          <div class="drop-zone" id="dropZone">
-            <input type="file" id="htmlFileInput" accept=".html,.htm" hidden>
-            <strong id="dropLabel">Click here to choose index.html (or drag &amp; drop it)</strong>
-            <p style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Your file stays 100% on your computer — nothing is uploaded anywhere.</p>
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn btn-forest" type="button" id="patchPublishBtn">🚀 Publish Connected Site Live</button>
-          <button class="btn btn-gold" type="button" id="patchBtn">💾 Save &amp; Open index.html</button>
-        </div>
-        <div class="status-box" id="patchStatus"></div>
-      </div>
-    </div>
-  </section>
+      </details></div>
+</section>
 
   <!-- TAB 4: LIVE SHEET TESTER -->
-  <section class="tab-panel" id="tab-checker">
-    <div class="card">
-      <h2>Test My Live Google Sheet</h2>
-      <p class="lead">Check if your published Google Sheet CSV link is working and preview what visitors will see on your site.</p>
-
-      <div class="form-box">
-        <div class="field">
-          <label for="checkUrlInput">Published Google Sheet CSV link</label>
-          <input id="checkUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-dark" type="button" id="checkBtn">Check My Sheet Now</button>
-        </div>
-        <div class="status-box" id="checkStatus"></div>
-        <div id="checkResults" class="queue-list" style="margin-top:16px;"></div>
-      </div>
-    </div>
-  </section>
+  
 </main>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1155,7 +1148,10 @@ const LIVE_MENU = {
   "Coffee Frappe": ["Mocha Frappe|99","Caramel Frappe|99|M","Mocha Chip Frappe|99|B","White Mocha Frappe|99","Salted Caramel Frappe|99","Cheesecake Coffee Jelly Frappe|109"],
   "Non-Coffee Frappe": ["Matcha Cream Frappe|99|B","Chocolate Chip Frappe|99","Oreo Cheesecake Frappe|99|B","Strawberry Cream Frappe|99","Blueberry Cream Frappe|99|M","Caramel Cream Frappe|99","Mango Cream Frappe|99"],
   "Fresh Lemonade (22oz)": ["Classic Lemonade|65","Yakult Lemonade|80","Cucumber Lemonade|75|B","Blueberry Lemonade|75|M","Lychee Lemonade|75","Green Apple Lemonade|75|B","Kiwi Lemonade|75"],
-  "Non-Coffee": ["Blueberry Cloud|95","Strawberry Cloud|95|B","Iced Matcha Latte|95","Iced Strawberry Matcha|95","Iced Blueberry Matcha|95","Iced Chocolate|89|M","Mango Cloud|95","Mango Matcha|95","Iced Oreo Cocoa Cream|95"]
+  "Non-Coffee": ["Blueberry Cloud|95","Strawberry Cloud|95|B","Iced Matcha Latte|95","Iced Strawberry Matcha|95","Iced Blueberry Matcha|95","Iced Chocolate|89|M","Mango Cloud|95","Mango Matcha|95","Iced Oreo Cocoa Cream|95"],
+  "Nachos": ["Nachos|75"],
+  "Waffle": ["Chocolate Waffle|65", "Caramel Waffle|65", "Strawberry Waffle|65", "Blueberry Waffle|65"],
+  "Fries": ["Cheese Fries|65", "Sour Cream Fries|65", "Barbecue Fries|65", "Chili Barbecue Fries|65"]
 };
 let CATEGORIES = Object.keys(LIVE_MENU);
 let ALL_DRINKS = Object.entries(LIVE_MENU).flatMap(([cat, items]) => items.map(raw => {
@@ -1379,11 +1375,6 @@ function convertDriveUrl(url) {
 // Persistent state
 let queue = [];
 try { queue = JSON.parse(localStorage.getItem("mannaAdminQueue")) || []; } catch (e) { queue = []; }
-const savedSheetUrl = localStorage.getItem("mannaAdminSheetUrl") || "";
-if (savedSheetUrl) {
-  $("sheetUrlInput").value = savedSheetUrl;
-  $("checkUrlInput").value = savedSheetUrl;
-}
 
 function saveQueue() {
   try { localStorage.setItem("mannaAdminQueue", JSON.stringify(queue)); } catch (e) {}
@@ -1507,7 +1498,7 @@ function renderForm() {
         <img id="fPreview" class="img-preview" alt="Photo preview">
       </div>
       <div class="field full">
-        <label for="fImage">Or paste an image URL (Optional, for Google Sheets)</label>
+        <label for="fImage">Or paste an image URL (Optional)</label>
         <input id="fImage" type="url" placeholder="Optional: https://...">
       </div>`;
   } else if (mode === "soldout" || mode === "available" || mode === "remove") {
@@ -1583,7 +1574,7 @@ function renderForm() {
       <div class="slot-picker">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
           <label style="font-size:0.84rem;font-weight:700;color:var(--roast);">Step 1 — Tap the part of your website you want to edit</label>
-          <small style="font-size:0.74rem;color:var(--muted);">${loadedHtmlText ? "Showing live text from loaded index.html" : "Load index.html in Tab 2 to pull your latest saved text"}</small>
+          <small style="font-size:0.74rem;color:var(--muted);">${loadedHtmlText ? "Showing live text from loaded index.html" : "Load index.html in Drink photos to pull your latest saved text"}</small>
         </div>
         <input id="slotSearch" class="slot-search" type="search" placeholder="Search what you see on the website (e.g. tagline, address, Exodus, ₱65, footer)…" value="${esc(textSlotSearch)}">
         <div class="slot-filter-row">
@@ -1790,7 +1781,7 @@ $("updateForm").addEventListener("submit", e => {
       renderPhotoManager();
       updateBuilderPhotoStatus();
       renderForm();
-      toast(`Photo saved for ${name}! Click "2. Item Photos" to download index.html.`);
+      toast(`Photo saved for ${name}! Click "Drink photos" to download index.html.`);
       return;
     }
     const imgUrl = $("fImage").value.trim();
@@ -1869,37 +1860,10 @@ document.addEventListener("click", e => {
 
 $("clearQueueBtn").addEventListener("click", () => {
   if (!queue.length) return;
+  if (!confirm("Delete all changes waiting to publish?")) return;
   queue = [];
   saveQueue();
   toast("List cleared");
-});
-
-function csvCell(v) {
-  const s = String(v ?? "");
-  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-}
-
-$("copySheetBtn").addEventListener("click", () => {
-  if (!queue.length) return toast("Add at least one update first.");
-  const tsv = queue.map(r => r.map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t")).join("\n");
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(tsv).then(() => toast("Copied! Paste into Column A of Google Sheets."), () => prompt("Copy these rows:", tsv));
-  } else {
-    prompt("Copy these rows:", tsv);
-  }
-});
-
-$("downloadCsvBtn").addEventListener("click", () => {
-  if (!queue.length) return toast("Add at least one update first.");
-  const header = ["type", "title", "details", "price", "image", "tag", "status"];
-  const csv = [header, ...queue].map(r => r.map(csvCell).join(",")).join("\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "manna-cafe-updates.csv";
-  a.click();
-  URL.revokeObjectURL(a.href);
-  toast("Downloaded manna-cafe-updates.csv!");
 });
 
 // Shared index.html state (used by Tab 2 Item Photos & Tab 3 Connect Google Sheet)
@@ -1941,10 +1905,8 @@ function setupDropZone(zoneEl, fileInputEl) {
   });
 }
 
-const dz = $("dropZone");
 const pdz = $("photoDropZone");
 const fileInput = $("htmlFileInput");
-setupDropZone(dz, fileInput);
 setupDropZone(pdz, fileInput);
 fileInput.addEventListener("change", () => {
   if (fileInput.files[0]) readHtmlFile(fileInput.files[0]);
@@ -1987,9 +1949,7 @@ function readHtmlFile(file) {
       if (msgMatch) liveTextValues.messenger_url = msgMatch[1];
     } catch (e) {}
     const loadedLabel = `✓ Loaded: ${file.name} (${ALL_DRINKS.length} drinks · ${Object.keys(basePhotos).length} saved photos)`;
-    dz.classList.add("ready");
     pdz.classList.add("ready");
-    $("dropLabel").textContent = `✓ Loaded: ${file.name}`;
     $("photoDropLabel").textContent = loadedLabel;
     showStatus($("photoStatus"), "ok", `✓ Loaded <strong>${esc(file.name)}</strong>! Existing embedded photos are shown below. Add or replace photos, then click <strong>Download Updated index.html</strong>.`);
     renderForm();
@@ -2518,7 +2478,7 @@ function updateBuilderPhotoStatus() {
     return;
   }
   el.className = "status-box ok";
-  el.innerHTML = `<strong>${count} uploaded photo change${count === 1 ? "" : "s"} ready!</strong> No Google Drive needed — go to <strong>2. Item Photos</strong> to review and click <strong>Download Updated index.html</strong>.`;
+  el.innerHTML = `<strong>${count} uploaded photo change${count === 1 ? "" : "s"} ready!</strong> No Google Drive needed — go to <strong>Drink photos</strong> to review and click <strong>Download Updated index.html</strong>.`;
 }
 
 // ===== Direct Local Save, GitHub Live Publish & Auto-Open Webpage =====
@@ -2781,7 +2741,7 @@ async function publishToGitHub(statusEl, overrideSheetUrl = null) {
   if (!token) {
     $("ghPublishBox").open = true;
     $("ghTokenInput").focus();
-    return showStatus(statusEl, "warn", "Add your fine-grained GitHub token in <strong>2. Item Photos → Direct Live Publish Setup</strong> once, then click <strong>Publish Live</strong> again.");
+    return showStatus(statusEl, "warn", "Add your fine-grained GitHub token in <strong>Setup</strong> once, then click <strong>Publish Live</strong> again.");
   }
   if (!/^(github_pat_|ghp_)/.test(token)) {
     $("ghPublishBox").open = true;
@@ -2838,7 +2798,6 @@ async function publishToGitHub(statusEl, overrideSheetUrl = null) {
     syncLocalStateFromUpdated(res);
     if (overrideSheetUrl !== null) {
       try { localStorage.setItem("mannaAdminSheetUrl", overrideSheetUrl); } catch (e) {}
-      $("checkUrlInput").value = overrideSheetUrl;
     }
 
     const targetUrl = /^https?:\/\//.test(liveUrl) ? liveUrl : `https://justinebautista.github.io/MannaCafe/`;
@@ -2863,7 +2822,7 @@ loadGhSettings();
 
 async function saveAllLocally(statusEl, overrideSheetUrl = null) {
   if (!loadedHtmlText) {
-    showStatus(statusEl, "warn", "Please load your current <strong>index.html</strong> in <strong>2. Item Photos</strong> first — or click <strong>🚀 Publish All Live</strong> to update GitHub directly!");
+    showStatus(statusEl, "warn", "Please load your current <strong>index.html</strong> in <strong>Drink photos</strong> first — or click <strong>🚀 Publish to website</strong> to update GitHub directly!");
     document.querySelector('[data-tab="photos"]').click();
     $("photoDropZone").scrollIntoView({ behavior: "smooth", block: "center" });
     return;
@@ -2877,7 +2836,6 @@ async function saveAllLocally(statusEl, overrideSheetUrl = null) {
   syncLocalStateFromUpdated(res);
   if (overrideSheetUrl !== null) {
     try { localStorage.setItem("mannaAdminSheetUrl", overrideSheetUrl); } catch (e) {}
-    $("checkUrlInput").value = overrideSheetUrl;
   }
   const parts = [];
   if (queueChanges) parts.push(`${queueChanges} update(s)`);
@@ -2900,24 +2858,6 @@ $("undoPhotosBtn").addEventListener("click", () => {
   toast("Undid all unsaved photo changes");
 });
 
-$("sendPhotoLinksBtn").addEventListener("click", () => {
-  let added = 0;
-  for (const [k, val] of Object.entries(pendingPhotoEdits)) {
-    if (typeof val === "string" && val.startsWith("https://")) {
-      const sep = k.indexOf("::");
-      const cat = k.slice(0, sep), name = k.slice(sep + 2);
-      queue.push(["image", name, cat, "", val, "", ""]);
-      added++;
-    }
-  }
-  if (!added) {
-    return toast("No Google Drive / HTTPS links to add. (Uploaded files save via Download index.html!)");
-  }
-  saveQueue();
-  toast(`Added ${added} photo link row(s) to Tab 1!`);
-  document.querySelector('[data-tab="builder"]').click();
-});
-
 window.addEventListener("beforeunload", e => {
   if (Object.keys(pendingPhotoEdits).length > 0) {
     e.preventDefault();
@@ -2930,76 +2870,188 @@ function showStatus(el, kind, msg) {
   el.innerHTML = msg;
 }
 
-$("patchPublishBtn").addEventListener("click", () => {
-  const url = $("sheetUrlInput").value.trim();
-  const st = $("patchStatus");
-  if (url && !/^https:\/\/[^\s"'<>`\\]+$/.test(url)) {
-    return showStatus(st, "err", "Please paste a valid link starting with <strong>https://</strong>.");
-  }
-  publishToGitHub(st, url);
-});
-
-$("patchBtn").addEventListener("click", async () => {
-  const url = $("sheetUrlInput").value.trim();
-  const st = $("patchStatus");
-  if (url && !/^https:\/\/[^\s"'<>`\\]+$/.test(url)) {
-    return showStatus(st, "err", "Please paste a valid link starting with <strong>https://</strong>.");
-  }
-  if (!loadedHtmlText) {
-    return showStatus(st, "warn", "Please pick your current <strong>index.html</strong> file first — or click <strong>🚀 Publish Connected Site Live</strong>.");
-  }
-  await saveAllLocally(st, url);
-});
-
-// TAB 3: Live Sheet Checker
-function readCSV(text) {
-  const rows = [[""]];
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i], row = rows[rows.length - 1];
-    if (c === '"') {
-      if (quoted && text[i + 1] === '"') { row[row.length - 1] += '"'; i++; }
-      else quoted = !quoted;
-    } else if (c === "," && !quoted) row.push("");
-    else if (c === "\n" && !quoted) rows.push([""]);
-    else if (c !== "\r") row[row.length - 1] += c;
-  }
-  return rows.slice(1).filter(r => r.some(x => (x || "").trim() !== ""));
-}
-
-$("checkBtn").addEventListener("click", async () => {
-  const url = $("checkUrlInput").value.trim();
-  const st = $("checkStatus");
-  const res = $("checkResults");
-  res.innerHTML = "";
-  if (!url.startsWith("https://")) {
-    return showStatus(st, "err", "Please paste your published Google Sheet CSV link (starting with https://).");
-  }
-  showStatus(st, "warn", "Checking your Google Sheet…");
-  try {
-    const r = await fetch(url);
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const text = await r.text();
-    const rows = readCSV(text);
-    if (!rows.length) {
-      return showStatus(st, "warn", "Connected! Your Sheet is currently empty (no update rows below Row 1).");
-    }
-    showStatus(st, "ok", `✓ Live Sheet connected! Found <strong>${rows.length}</strong> active update row(s).`);
-    res.innerHTML = rows.map(row => {
-      const [type, title, details, price, img, tag, status] = row.map(x => (x || "").trim());
-      const parts = [details, price ? `₱${price}` : "", tag ? `Tag: ${tag}` : "", status ? `Status: ${status}` : "", img ? "Photo linked" : ""].filter(Boolean);
-      const thumb = convertDriveUrl(img);
-      return `<div class="queue-item">${thumb ? `<img class="queue-thumb" src="${esc(thumb)}" alt="${esc(title || "")}">` : ""}<div class="queue-item-left"><span class="badge ${esc((type || "").toLowerCase())}">${esc(type || "row")}</span><strong>${esc((type || "").toLowerCase() === "text" ? getSlotLabel(title) : (title || "(no title)"))}</strong><p>${esc(parts.join(" · "))}</p></div></div>`;
-    }).join("");
-  } catch (err) {
-    showStatus(st, "err", "Could not read that link. Make sure it is published via <strong>File → Share → Publish to web → CSV</strong> (and that you're connected to the internet).");
-  }
-});
-
 // Init
 renderForm();
 renderQueue();
 renderPhotoManager();
+</script>
+<div id="dock" hidden>
+  <strong id="dockText"></strong>
+  <button class="btn btn-outline btn-sm" type="button" id="dockReview">Review</button>
+  <button class="btn btn-gold" type="button" id="dockPublish">Publish</button>
+</div>
+<script>
+const goTab = t => document.querySelector(`[data-tab="${t}"]`).click();
+function updateDock() {
+  const n = queue.length + Object.keys(pendingPhotoEdits).length;
+  $("dock").hidden = !n;
+  $("dockText").textContent = `${n} change${n === 1 ? "" : "s"} not published yet`;
+}
+[$("qCount"), $("saveBarText")].forEach(el => new MutationObserver(updateDock).observe(el, { childList: true }));
+updateDock();
+$("dockReview").addEventListener("click", () => {
+  goTab(queue.length ? "builder" : "photos");
+  $(queue.length ? "queueBox" : "photoGrid").scrollIntoView({ behavior: "smooth" });
+});
+$("dockPublish").addEventListener("click", () => {
+  goTab("builder");
+  publishToGitHub($("builderPublishStatus"));
+  $("builderPublishStatus").scrollIntoView({ block: "center" });
+});
+// Missing publish key: take the person straight to Setup
+new MutationObserver(() => {
+  if (!$("ghPublishBox").open || $("tab-settings").classList.contains("on")) return;
+  goTab("settings");
+  $("ghTokenInput").focus();
+  toast("Add your publish key first, then press Publish again.");
+}).observe($("ghPublishBox"), { attributes: true, attributeFilter: ["open"] });
+// Type to find a drink
+function addDrinkSearch() {
+  const sel = $("fPickDrink");
+  if (!sel || sel.dataset.search) return;
+  sel.dataset.search = "1";
+  const box = document.createElement("input");
+  box.type = "search";
+  box.className = "drink-find";
+  box.placeholder = "Type to find a drink, e.g. matcha";
+  box.setAttribute("aria-label", "Find a drink");
+  sel.before(box);
+  box.addEventListener("keydown", e => { if (e.key === "Enter") e.preventDefault(); });
+  box.addEventListener("input", () => {
+    const q = box.value.trim().toLowerCase();
+    sel.innerHTML = drinkOptionsHTML();
+    sel.querySelectorAll("option").forEach(o => {
+      if (!`${o.textContent} ${o.parentElement.label}`.toLowerCase().includes(q)) o.remove();
+    });
+    sel.querySelectorAll("optgroup").forEach(g => { if (!g.children.length) g.remove(); });
+    sel.required = true;
+    if (sel.value) sel.dispatchEvent(new Event("change"));
+  });
+}
+new MutationObserver(addDrinkSearch).observe($("formFields"), { childList: true });
+addDrinkSearch();
+document.querySelectorAll(".act-card").forEach(b => b.addEventListener("click", () => {
+  if (matchMedia("(max-width: 720px)").matches) $("updateForm").scrollIntoView({ behavior: "smooth" });
+}));
+</script>
+<script>
+let liveHtml = "";
+let quickSig = "";
+const same = (r, d) => r[1] === d.name && r[2] === d.cat;
+const isStock = r => r[0] === "soldout" || r[0] === "available";
+function publishedSoldOut(d) {
+  const lit = findArrayLiteral(loadedHtmlText || liveHtml, "EMBEDDED_UPDATES");
+  if (!lit) return false;
+  try { return JSON.parse(lit.text).some(r => r[0] === "soldout" && same(r, d)); } catch (e) { return false; }
+}
+let quickKind = "All";
+const isFood = cat => ["Nachos", "Waffle", "Fries"].includes(cat);
+const inKind = d => quickKind === "All" || (quickKind === "Sold out"
+  ? (queue.find(r => isStock(r) && same(r, d))?.[0] || (publishedSoldOut(d) ? "soldout" : "")) === "soldout"
+  : isFood(d.cat) === (quickKind === "Food"));
+function renderQuick() {
+  $("quickKinds").innerHTML = ["All", "Drinks", "Food", "Sold out"].map(k =>
+    `<button type="button" class="filter-pill${k === quickKind ? " on" : ""}" aria-pressed="${k === quickKind}" data-kind="${k}">${k}</button>`).join("");
+  quickSig = JSON.stringify(ALL_DRINKS);
+  const q = $("quickFind").value.trim().toLowerCase();
+  let last = "";
+  $("quickList").innerHTML = ALL_DRINKS.map((d, i) => {
+    if (!`${d.name} ${d.cat}`.toLowerCase().includes(q) || !inKind(d)) return "";
+    const head = d.cat !== last ? `<h3 class="q-cat">${esc(last = d.cat)}</h3>` : "";
+    return `${head}<div class="q-row" data-i="${i}">
+      <strong>${esc(d.name)}</strong>
+      <input type="number" min="1" inputmode="numeric" aria-label="Price of ${esc(d.name)} in pesos">
+      <button type="button" data-q="soldout">Sold out</button>
+      <button type="button" data-q="available">In stock</button>
+    </div>`;
+  }).join("") || `<div class="empty-box">Nothing to show here. Try another filter or a shorter word.</div>`;
+  paintQuick();
+}
+function paintQuick() {
+  document.querySelectorAll(".q-row").forEach(row => {
+    const d = ALL_DRINKS[row.dataset.i];
+    const price = queue.find(r => r[0] === "menu" && same(r, d));
+    const stock = queue.find(r => isStock(r) && same(r, d));
+    const now = stock ? stock[0] : publishedSoldOut(d) ? "soldout" : "available";
+    const input = row.querySelector("input");
+    if (input !== document.activeElement) input.value = price ? price[3] : d.price;
+    row.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.q === now));
+    row.classList.toggle("edited", Boolean(price || stock));
+  });
+}
+$("quickList").addEventListener("click", e => {
+  const b = e.target.closest("[data-q]");
+  if (!b) return;
+  const d = ALL_DRINKS[b.closest(".q-row").dataset.i];
+  const old = queue.find(r => isStock(r) && same(r, d));
+  const published = publishedSoldOut(d) ? "soldout" : "available";
+  queue = queue.filter(r => !(isStock(r) && same(r, d)));
+  // Without the live page we cannot know the current state, so always record the choice
+  const known = Boolean(loadedHtmlText || liveHtml);
+  if (!(old && old[0] === b.dataset.q) && !(known && b.dataset.q === published)) {
+    queue.push([b.dataset.q, d.name, d.cat, "", "", "", ""]);
+  }
+  saveQueue();
+  paintQuick();
+});
+$("quickList").addEventListener("change", e => {
+  if (!e.target.matches("input")) return;
+  const d = ALL_DRINKS[e.target.closest(".q-row").dataset.i];
+  const value = Math.round(Number(e.target.value));
+  if (!(value > 0)) { e.target.value = d.price; return toast("Enter a price above 0."); }
+  const at = queue.findIndex(r => r[0] === "menu" && same(r, d));
+  const row = at >= 0 ? queue.splice(at, 1)[0] : ["menu", d.name, d.cat, "", "", "", ""];
+  row[3] = String(value);
+  if (value !== d.price || row[4] || row[5] || row[6]) queue.push(row);
+  saveQueue();
+  paintQuick();
+});
+$("quickFind").addEventListener("input", renderQuick);
+$("quickKinds").addEventListener("click", e => {
+  const b = e.target.closest("[data-kind]");
+  if (b) { quickKind = b.dataset.kind; renderQuick(); }
+});
+new MutationObserver(() => quickSig === JSON.stringify(ALL_DRINKS) ? paintQuick() : renderQuick())
+  .observe($("qCount"), { childList: true });
+renderQuick();
+// Show the prices that are on the website right now
+fetch(`${getGhConfig().liveUrl}?v=${Date.now()}`)
+  .then(r => { if (!r.ok) throw new Error(); return r.text(); })
+  .then(text => {
+    if (loadedHtmlText) return;
+    rebuildMenuLists(JSON.parse(findObjectLiteral(text, "menu").text));
+    liveHtml = text;
+    renderForm(); renderPhotoManager(); renderQuick();
+    $("quickNote").textContent = "Showing the prices on your live website.";
+  })
+  .catch(() => { $("quickNote").textContent = "Could not reach your website, so these prices may be out of date. Check your internet and reload."; });
+</script>
+<script>
+// Hide Setup once a publish key is saved. Tap the "Manna Cafe" name 5 times to show it again.
+let showSetup = false;
+function hideSetup() {
+  let saved = "";
+  try { saved = localStorage.getItem(GH_TOKEN_KEY) || ""; } catch (e) {}
+  const hide = Boolean(saved) && !showSetup;
+  document.querySelector('[data-tab="settings"]').style.display = hide ? "none" : "";
+  if (hide && $("tab-settings").classList.contains("on")) goTab("quick");
+}
+["ghSaveSettingsBtn", "ghClearTokenBtn"].forEach(id => $(id).addEventListener("click", () => {
+  if (id === "ghSaveSettingsBtn") showSetup = false;
+  hideSetup();
+}));
+let taps = 0, tapTimer;
+document.querySelector(".brand-lockup .script").addEventListener("click", () => {
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(() => taps = 0, 1500);
+  if (++taps < 5) return;
+  taps = 0;
+  showSetup = true;
+  hideSetup();
+  goTab("settings");
+  $("ghPublishBox").open = true;
+});
+hideSetup();
 </script>
 </body>
 </html>
