@@ -2041,11 +2041,23 @@
             <select id="type">
               <option>Pick-up</option>
               <option>Dine-in</option>
+              <option>Delivery</option>
             </select>
           </div>
           <div class="field">
             <label for="time" id="timeLabel">Time (12 NN – 9:30 PM)</label>
             <input id="time" type="time" min="12:00" max="21:30">
+          </div>
+        </div>
+        <div id="deliveryFields" hidden>
+          <div class="field">
+            <label for="deliveryAddr">Delivery Address</label>
+            <input id="deliveryAddr" type="text" placeholder="House no., street, barangay, landmark" autocomplete="street-address">
+          </div>
+          <div class="field">
+            <label for="deliveryPhone">Contact Number</label>
+            <input id="deliveryPhone" type="tel" placeholder="e.g. 0917 123 4567" autocomplete="tel">
+            <p class="checkout-hint" style="margin-top:6px;text-align:left;">Delivery fee will be confirmed on Messenger.</p>
           </div>
         </div>
         <div class="field">
@@ -2573,7 +2585,14 @@ function buildMessage() {
   const lines = ["MANNA CAFE ORDER", ""];
   const who = $("who").value.trim();
   lines.push(`Name: ${who || "(your name)"}`);
-  lines.push(`Order type: ${$("type").value}`);
+  const orderType = $("type").value;
+  lines.push(`Order type: ${orderType}`);
+  if (orderType === "Delivery") {
+    const addr = $("deliveryAddr").value.trim();
+    const phone = $("deliveryPhone").value.trim();
+    lines.push(`Address: ${addr || "(your delivery address)"}`);
+    if (phone) lines.push(`Contact: ${phone}`);
+  }
   const t = $("time").value;
   if (t) {
     const [h, m] = t.split(":").map(Number);
@@ -2588,6 +2607,7 @@ function buildMessage() {
   const count = items.reduce((n, i) => n + i.qty, 0);
   const total = items.reduce((n, i) => n + i.qty * Number(i.price), 0);
   lines.push("", `Items: ${count}`, `TOTAL: ₱${total}`);
+  if (orderType === "Delivery") lines.push("(Delivery fee to be confirmed on Messenger)");
   if ($("memo").value.trim()) lines.push("", `Note: ${$("memo").value.trim()}`);
   return lines.join("\n");
 }
@@ -2620,6 +2640,11 @@ function validateOrder() {
   if (!$("who").value.trim()) {
     toast("Please enter your name.");
     $("who").focus();
+    return false;
+  }
+  if ($("type").value === "Delivery" && !$("deliveryAddr").value.trim()) {
+    toast("Please enter your delivery address.");
+    $("deliveryAddr").focus();
     return false;
   }
   const t = $("time").value;
@@ -2791,9 +2816,15 @@ $("resetFilters").addEventListener("click", () => {
   renderMenu();
 });
 
+function syncDeliveryFields() {
+  const isDelivery = $("type").value === "Delivery";
+  $("deliveryFields").hidden = !isDelivery;
+}
+
 // Form live preview
-["who", "type", "time", "memo"].forEach(id => {
-  $(id).addEventListener("input", () => {
+["who", "type", "time", "deliveryAddr", "deliveryPhone", "memo"].forEach(id => {
+  const handler = () => {
+    if (id === "type") syncDeliveryFields();
     $("msgPreview").textContent = buildMessage();
     if (id === "memo") {
       const lower = $("memo").value.toLowerCase();
@@ -2801,8 +2832,11 @@ $("resetFilters").addEventListener("click", () => {
         b.classList.toggle("on", lower.includes(b.dataset.note.toLowerCase()));
       });
     }
-  });
+  };
+  $(id).addEventListener("input", handler);
+  if (id === "type") $(id).addEventListener("change", handler);
 });
+syncDeliveryFields();
 
 // Checkout actions
 function copyText(text, okMsg, fallbackPrompt) {
